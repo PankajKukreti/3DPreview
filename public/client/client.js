@@ -1,7 +1,8 @@
 // client.js: the page a client opens by link. It is put together from the same pieces as your tool.
 import { look, CSS, BODY, ICON } from './page.js';
 import * as real from './real3d.js';
-import { cut, png, asPng, picture } from '../pictures.js';
+import { cut, png, asPng, asCanvas, picture } from '../pictures.js';
+import { makeBackdrop } from '../backdrop.js';
 import { makeGallery, LIFE_IDS, viewOf } from '../gallery.js';
 import { makeDownloads, makePanel } from '../panel.js';
 import { bareSide } from '../sides.js';
@@ -12,11 +13,12 @@ const wait = ms => new Promise(r => setTimeout(r, ms)), el = (tag, props = {}, .
 export function mount(host, give) {
   const root = host.shadowRoot || host.attachShadow({ mode: 'open' }); root.innerHTML = `<style>${look()}</style><style>${CSS}</style>${BODY}`; const $ = id => root.getElementById(id);
   let now = null, live = false, viewer = null, able = null, again = 0, checkT;
-  const ids = () => ['3d', ...LIFE_IDS.filter(id => now.life[id]), 'angle', ...(now.sides || []).filter(id => live || !now.pics || now.pics[id])];
+  const ids = () => ['angle', '3d', ...LIFE_IDS.filter(id => now.life[id]), ...(now.sides || []).filter(id => live || !now.pics || now.pics[id])];
   let sayT; const say = t => { $('tip').classList.remove('on'); $('say').textContent = t; $('say').classList.add('on'); clearTimeout(sayT); sayT = setTimeout(() => $('say').classList.remove('on'), 4000); };
-  const image = async id => now.life[id] || now.pics?.[id] ? asPng(now.life[id] || now.pics[id]) : png(cut(viewer, 2000, viewOf(id)));
+  const image = async id => now.life[id] ? asPng(now.life[id]) : png(backdrop.on(now.pics?.[id] ? await asCanvas(now.pics[id]) : cut(viewer, 2000, viewOf(id))));
   const get = makeDownloads($, { product: () => now, ids, image, ready: () => !!now.pics || live, client: () => give.client, say, pdf: async () => { if (now.pdf) return now.pdf(); if (!live) throw new Error('Please wait a moment, then try again.'); const { savePdf } = await import('../pdf.js'); return savePdf(viewer, now, await now.sheet(), { ...give.maker, blob: true }, () => { }); } });
-  const gallery = makeGallery($, { product: () => now, ids, viewer: () => viewer, live: () => live, setMode: (m, dir) => viewer.setMode(m, 'closed', dir), one: (name, id, free) => get.one(name, () => free ? png(cut(viewer, 2000)) : image(id)), shown: check, bare: side => bareSide(now, side), size: () => now.size, sized: () => !!now.size, person: () => !live && now.shape === 'booth' && now.look?.person !== false, front: async () => live ? viewer.draw(1400, 1400, { view: 'front', transparent: true, person: false }) : picture(now.pics['3d']), say });
+  const gallery = makeGallery($, { product: () => now, ids, viewer: () => viewer, live: () => live, setMode: (m, dir) => viewer.setMode(m, 'closed', dir), one: (name, id, free) => get.one(name, () => free ? png(backdrop.on(cut(viewer, 2000))) : image(id)), shown: check, bare: side => bareSide(now, side), size: () => now.size, person: () => !live && now.shape === 'booth' && now.look?.person !== false, front: async () => live ? viewer.draw(1400, 1400, { view: 'front', transparent: true, person: false }) : picture(now.pics['3d']), say });
+  const backdrop = makeBackdrop($, { viewer: () => live ? viewer : null, sheet: () => now?.sheet(), changed: () => { if (LIFE_IDS.includes(gallery.showing())) gallery.show('angle'); } });
   const panel = makePanel($, { product: () => now, answer: give.answer, send: give.send, say, designer: () => give.designer, kind: p => p.kind, size: p => p.size, date: p => p.date });
   const hooks = { onLost: () => { able = live = false; gallery.reset(); gallery.still(); }, onMove: () => gallery.turned() }; real.show($('stage'), hooks);
 
@@ -25,7 +27,7 @@ export function mount(host, give) {
   function check() { clearTimeout(checkT); checkT = setTimeout(() => { if (!live || !gallery.plain() || gallery.mode() !== 'design') return; if (!$('stage').querySelector('canvas')) real.show($('stage'), hooks); if (inked()) return; live = false; gallery.lit(); gallery.still(); if (again++ < 1) bring(now); else able = false; }, 1200); }
   async function bring(p) {                                        // the 3D gets ready quietly behind the picture. If it cannot run, the pictures stay
     able ??= real.canShow(); if (!able) return;
-    await real.use(async () => { if (p !== now) return; try { viewer = await real.start(); if (p !== now || !await real.put(p) || p !== now) return; live = true; gallery.thumbs(); if (gallery.plain()) viewer.setView(viewOf(gallery.showing())); gallery.firstTip(); check(); } catch (e) { console.warn('3D is not available here, showing pictures', e?.message); able = false; } });
+    await real.use(async () => { if (p !== now) return; try { viewer = await real.start(); if (p !== now || !await real.put(p) || p !== now) return; live = true; backdrop.apply(); gallery.thumbs(); if (gallery.plain()) viewer.setView(viewOf(gallery.showing())); gallery.firstTip(); check(); } catch (e) { console.warn('3D is not available here, showing pictures', e?.message); able = false; } });
   }
 
   function items() {
@@ -35,7 +37,7 @@ export function mount(host, give) {
   }
   async function open(p) {
     panel.leave(); const first = !now; now = p; live = false; if (!first) { $('page').classList.add('swap'); await wait(200); if (now !== p) return; }
-    items(); $('title').textContent = $('title').title = p.name; $('subtitle').textContent = [give.client, 'Version ' + p.version].filter(Boolean).join(' · '); gallery.reset(); gallery.still(); get.count(); panel.fill(); $('page').classList.remove('swap'); bring(p);
+    items(); $('title').textContent = $('title').title = p.name; $('subtitle').textContent = [give.client, 'Version ' + p.version].filter(Boolean).join(' · '); gallery.reset(); backdrop.reset(); gallery.still(); get.count(); panel.fill(); $('page').classList.remove('swap'); bring(p);
   }
   open(give.products[0]);
   return {

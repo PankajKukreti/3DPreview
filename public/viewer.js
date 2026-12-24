@@ -44,7 +44,7 @@ export function createViewer(host, { look = {}, maxTexture = innerWidth < 800 ? 
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = studioRoom(pm); scene.userData.fill = .73;
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true; controls.dampingFactor = .08; controls.minDistance = 1.6; controls.maxDistance = client ? 22 : 36; controls.enablePan = !client; controls.maxPolarAngle = Q - .015;
+  controls.enableDamping = true; controls.dampingFactor = .08; controls.minDistance = 1.6; controls.maxDistance = client ? 22 : 36; controls.enablePan = false; controls.maxPolarAngle = Q - .015;
 
   // lights: five close together make one light with a soft edge
   const lamps = [[0, 0], [1, .5], [-1, .6], [.6, -1], [-.6, -.9]].map(o => {
@@ -142,7 +142,7 @@ export function createViewer(host, { look = {}, maxTexture = innerWidth < 800 ? 
   const fitDistance = (b, aspect = camera.aspect) => {
     const s = b.getSize(new THREE.Vector3()), t = Math.tan(camera.fov * Math.PI / 360);
     const far = mode !== 'flat' && isRound() && solid().reach?.() || 0, wide = Math.max(Math.hypot(s.x, s.z) * .5, far), tall = s.y * .5 + wide * .22;
-    return Math.max(tall / t, (far ? far * 1.3 : wide) / (t * aspect)) * (client && !far ? 1.04 : 1.2) + wide * (client ? .3 : .4);
+    return Math.max(tall / t, (far ? far * 1.3 : wide) / (t * aspect)) * (client && !far ? 1.04 : 1.2) + wide * (client && !far ? .3 : .4);
   };
   const withLabels = b => { if (isRound()) b.max.y += solid().head; else { b.min.x -= 2.35; b.max.x += 2.35; } return b; };
   function moveCamera(dir, instant, folds, delay = 0) {          // glide to a direction, framed on the box
@@ -184,9 +184,7 @@ export function createViewer(host, { look = {}, maxTexture = innerWidth < 800 ? 
     return ahead < .1 ? 1.6 : (1 - p.project(camera).y) / 2;
   }
   let line = NaN;
-  // a white design needs something behind it: on Flat and Keyline a white background is shown as a soft grey. The design itself never changes
-  const behind = () => { const c = S.background.colour; return mode !== 'design' && c && /^#[0-9a-f]{6}$/i.test(c) && [1, 3, 5].every(i => parseInt(c.slice(i, i + 2), 16) > 244) ? { colour: '#e6e6e6' } : S.background; };
-  function paint() { line = wallLine(); paintBackground(back.getContext('2d'), back.width, back.height, behind(), bgImage, line); dirty = true; }
+  function paint() { line = wallLine(); paintBackground(back.getContext('2d'), back.width, back.height, S.background, bgImage, line); dirty = true; }
   const draw = () => {
     aimLights(); if (ground.stale) ground.update();
     if (S.background.ready === 'wall') { const l = wallLine(); if (!(Math.abs(l - line) < .002)) { paint(); dirty = false; } }
@@ -238,7 +236,7 @@ export function createViewer(host, { look = {}, maxTexture = innerWidth < 800 ? 
   const VIEWS = { angle: [.62, .42, 1], angleL: [-.6, .36, 1], angleR: [.6, .36, 1], front: [0, .07, 1], back: [0, .07, -1], left: [-1, .07, 0], right: [1, .07, 0], top: [0, 1, .02], bottom: [0, -1, .02], inside: [.8, .5, -1], straight: [0, .0151, 1] };
   const viewOf = name => new THREE.Vector3(...(name === 'angle' && isRound() ? shape === 'bottle' ? [-.5, .3, 1] : shape === 'booth' ? [.55, .2, 1] : [.62, .5, 1] : VIEWS[name]));
   const LEFT = { turn: THREE.MOUSE.ROTATE, move: THREE.MOUSE.PAN }; let hand = false;
-  const hold = () => { controls.mouseButtons.LEFT = hand || mode === 'flat' ? LEFT.move : LEFT.turn; controls.touches.ONE = mode === 'flat' ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE; controls.enableRotate = mode !== 'flat'; if (client) controls.enablePan = mode === 'flat'; };
+  const hold = () => { controls.mouseButtons.LEFT = mode === 'flat' ? LEFT.move : LEFT.turn; controls.touches.ONE = mode === 'flat' ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE; controls.enableRotate = mode !== 'flat'; controls.enablePan = mode === 'flat'; };
   const setMix = (key, to, wait = 0) => { mixTween ??= {}; mixTween[key] = { from: mix[key], to, t0: performance.now() + wait, ms: 480 }; };
   const size = () => new THREE.Vector2(host.clientWidth, host.clientHeight);
 
@@ -276,7 +274,7 @@ export function createViewer(host, { look = {}, maxTexture = innerWidth < 800 ? 
     setWidth(mm) { root.remove(labels); labels.userData.free(); labels = makeLabels(mm); root.add(labels); applyMix(); fold(); },
     camera: () => ({ f: 20, p: camera.position.toArray().map(n => +n.toFixed(3)), t: controls.target.toArray().map(n => +n.toFixed(3)) }),
     // show a saved product at once: its look, its fold and the angle it was left at
-    restore(look, image, cam, was = 'design', view = 'front') {
+    restore(look, image, cam, was = 'design', view = 'angle') {
       Object.assign(S, DEFAULT_LOOK, look); bgImage = image || null; tween = camTween = mixTween = null; mode = was; Object.assign(mix, MODES[mode]); hold(); line = NaN;
       const to = foldsFor(mode === 'flat' ? 'flat' : S.pose); if (isRound()) roll = to; else for (const p of PANELS) { const [a, b] = p.w; parts[p.id].f = to ? to[p.id] : ease((S.fold / 100 - a) / (b - a || 1)); }
       applyLook();

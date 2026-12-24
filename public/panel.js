@@ -8,7 +8,8 @@ import { panelSizes } from './names.js';
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }, wait = ms => new Promise(r => setTimeout(r, ms));
 export const longDate = d => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 export const safeName = (...parts) => parts.filter(Boolean).join(' - ').replace(/[^\p{L}\p{M}\d ._-]/gu, ' ').replace(/\s+/g, ' ').trim();
-export const PANEL = `<div class="pick" id="sizes" hidden></div><div class="part"><h2>What do you think of this design?</h2><p class="fine">Colours may differ in print.</p><div id="answer" aria-live="polite"></div></div><div class="part" id="fresh" hidden><h2>What changed in this version</h2><p></p></div><div class="part"><h2 class="withIcon">About this pack<button id="copySize" title="Copy all sizes" aria-label="Copy all sizes">${ICON.copy}</button></h2><dl id="about"></dl></div>`;
+export const PANEL = `<div class="pick" id="sizes" hidden></div><div class="part" id="fresh" hidden><h2>What changed in this version</h2><p></p></div><div class="part"><h2 class="withIcon">About this pack<button id="copySize" title="Copy all sizes" aria-label="Copy all sizes">${ICON.copy}</button></h2><dl id="about"></dl></div>`;
+export const ANSWER = '<section id="answerPart"><div id="answer" aria-live="polite"></div><p class="fine">Colours may differ in print.</p></section>';
 
 // give = { product(), ids(), image(id), pdf(), ready(), client(), say(text), before() }
 export function makeDownloads($, give) {
@@ -30,7 +31,7 @@ export function makePanel($, give) {
   function answer() {
     if (pending) return; const p = give.product(), a = give.answer(p), box = $('answer'); settled(a?.is === 'approved' && !p.redo);
     if (a?.is && !p.redo) return box.replaceChildren(a.is === 'approved' ? card('yes', 'Approved', [longDate(a.at)]) : card('no', 'Change asked', [a.said, longDate(a.at)]), give.owner ? '' : el('button', { className: 'link', textContent: 'Change my answer', onclick: () => { p.redo = true; answer(); } }));
-    const yes = el('button', { className: 'btn', innerHTML: ICON.tick + 'Approve design', onclick: approve }), no = el('button', { className: 'btn ask', innerHTML: ICON.note + 'Ask for a change' }), text = el('textarea', { rows: 5, placeholder: 'For example: make the name bigger', value: p.draft || '' }), note = el('p', { id: 'askNote' }), send = el('button', { className: 'btn dark', textContent: 'Send' }), write = el('div', { id: 'write' }, el('div', {}, text, note, send)); note.setAttribute('role', 'alert'); text.setAttribute('aria-label', 'What should change?');
+    const yes = el('button', { className: 'btn yesSoft', innerHTML: ICON.tick + 'Approve design', onclick: approve }), no = el('button', { className: 'btn ask', innerHTML: 'Ask for a change' }), text = el('textarea', { rows: 5, placeholder: 'For example: make the name bigger', value: p.draft || '' }), note = el('p', { id: 'askNote' }), send = el('button', { className: 'btn dark', textContent: 'Send' }), write = el('div', { id: 'write' }, el('div', {}, text, note, send)); note.setAttribute('role', 'alert'); text.setAttribute('aria-label', 'What should change?');
     const wide = on => { p.writing = on; write.classList.toggle('on', on); write.firstChild.inert = !on; no.setAttribute('aria-pressed', on); }; wide(!!p.writing);
     no.onclick = () => { wide(!p.writing); if (p.writing) { text.focus({ preventScroll: true }); setTimeout(() => send.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 540); } };
     text.oninput = () => { p.draft = text.value; note.textContent = ''; text.style.height = 'auto'; text.style.height = Math.max(132, text.scrollHeight + 3) + 'px'; };
@@ -54,6 +55,7 @@ export function makePanel($, give) {
   addEventListener('pagehide', () => pending?.now());
   return {
     answer, leave: () => pending?.now(),
-    fill() { const p = give.product(); if (!p) return; $('copySize').hidden = !give.size(p); $('fresh').hidden = !p.whatChanged; $('fresh').lastElementChild.textContent = p.whatChanged || ''; $('about').replaceChildren(...[['Type', give.kind(p)], ...(give.size(p) ? sizes(p) : []), ['Updated', longDate(give.date(p))], ['Design by', give.designer()]].filter(q => q[1]).flatMap(([a, b]) => [el('dt', { textContent: a }), el('dd', { textContent: b })])); answer(); },
+    fill() { const p = give.product(); if (!p) return; $('copySize').hidden = !give.size(p); $('fresh').hidden = !p.whatChanged; $('fresh').lastElementChild.textContent = p.whatChanged || ''; const size = give.size(p) ? sizes(p) : [], full = size.shift();
+      $('about').replaceChildren(...[[['Type', give.kind(p)], full], size, [['Updated', longDate(give.date(p))], ['Design by', give.designer()]]].map(g => g.filter(q => q?.[1])).filter(g => g.length).flatMap((g, n) => g.flatMap(([a, b], i) => { const c = (n && !i ? 'cut' : '') + (a === 'Full size' ? ' full' : ''); return [el('dt', { textContent: a, className: c }), el('dd', { textContent: b, className: c })]; }))); answer(); },
   };
 }

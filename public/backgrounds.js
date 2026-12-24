@@ -41,7 +41,7 @@ export function paintBackground(x, w, h, bg, image, line) {
   if (bg.gradient) {
     const style = styleOf(bg), stops = g => { bg.gradient.forEach((c, i) => g.addColorStop(placeOf(bg)[i], c)); x.fillStyle = g; x.fillRect(0, 0, w, h); };
     if (style === 'circle') return stops(x.createRadialGradient(w / 2, h * .48, 0, w / 2, h * .48, Math.hypot(w, h) * .52));
-    const a = (style === 'down' ? 180 : 135) * Math.PI / 180, l = (Math.abs(w * Math.sin(a)) + Math.abs(h * Math.cos(a))) / 2, dx = Math.sin(a) * l, dy = -Math.cos(a) * l;
+    const a = (bg.turn ?? (style === 'down' ? 180 : 135)) * Math.PI / 180, l = (Math.abs(w * Math.sin(a)) + Math.abs(h * Math.cos(a))) / 2, dx = Math.sin(a) * l, dy = -Math.cos(a) * l;
     return stops(x.createLinearGradient(w / 2 - dx, h / 2 - dy, w / 2 + dx, h / 2 + dy));
   }
   const ready = bg.ready && READY.find(r => r.id === bg.ready);

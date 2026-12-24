@@ -1,14 +1,14 @@
 // studio.js: joins the screen to the box. One product is open at a time and every change saves itself.
 import { note, say, quiet, crash, Friendly } from './report.js';
 import { createViewer, DEFAULT_LOOK } from './viewer.js';
-import { READY, GRADIENTS, styleOf, placeOf, paintBackground, kindOf, designGradients } from './backgrounds.js';
+import { makeBackdrop } from './backdrop.js';
 import { VERSIONS, VERSION, NEXT } from './history.js';
 import { openStore } from './store.js';
 import { canvas, loadImage, readDesign, toBlob, wrap, nameParts } from './artwork.js';
-import { saveFile, fileName, sizeText, clear } from './downloads.js';
+import { saveFile, fileName, sizeText } from './downloads.js';
 import { cut, png, asPng } from './pictures.js';
 import { makeGallery, LIFE_IDS, viewOf } from './gallery.js';
-import { makeDownloads, makePanel, PANEL, longDate } from './panel.js';
+import { makeDownloads, makePanel, PANEL, ANSWER, longDate } from './panel.js';
 import { ICON } from './icons.js';
 import { savePdf } from './pdf.js';
 import { startProducts, folderOf } from './products.js';
@@ -90,7 +90,7 @@ addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey &
 
 // ---------- showing a product ----------
 async function getSheet(p) {
-  const first = '', key = p.art; if (!key) throw new Friendly('The design of ' + p.name + ' is missing. Please add it again with Update design.');
+  const first = '', key = p.art; if (!key) throw new Friendly('The design of ' + p.name + ' is missing. Please add it again with Upload new version.');
   if (!sheets[key]) { for (const k in sheets) if (Object.keys(sheets).length > 2) delete sheets[k]; sheets[key] = await loadImage(p.art ? await store.fileUrl(p.art) : first); }
   return sheets[key];
 }
@@ -102,14 +102,14 @@ async function show(moveCamera = true) {
   viewer.setShape(p.shape || 'box', p.booth); await wrap(viewer, shapeOf(p), sheet, p.adjust, p.look.base);
   viewer.setWidth(p.width); viewer.restore(copy(seeing ? lookOf(p) : p.look), photo, moveCamera || p.mode === 'flat' ? null : viewer.camera(), p.mode); await sides(p);
   const L = shapeOf(p).label, px = p.px || sheet.width; viewer.setDetail(shapeOf(p).units ? px / (.04 * (2 * (p.booth?.d || 15) + (p.booth?.w || 32))) : L ? px * 100 / L.w : px / shapeOf(p).area.w / K);
-  nameParts(viewer, p.shape || 'box', shapeOf(p), p); await makeCard(p); if (moveCamera) gallery.reset(); fill(); $('stage').classList.remove('away');
+  nameParts(viewer, p.shape || 'box', shapeOf(p), p); await makeCard(p); if (moveCamera) { gallery.reset(); backdrop.reset(); } else backdrop.apply(); fill(); $('stage').classList.remove('away');
 }
 // what the middle and the client's panel show: the real-life pictures and a small image of every side
 let card = null; const small = {};
 async function makeCard(p) { const have = lifeOf(p), life = {}; for (const id of LIFE_IDS) if (have[id]) try { life[id] = await fileUrl(have[id]); } catch { } card = { id: p.id, name: p.name, variant: p.variant, version: p.version, whatChanged: p.whatChanged, life, cover: p.thumb, thumbs: small[p.id] ??= {}, sides: p.sides }; }
-const clientIds = () => ['3d', ...LIFE_IDS.filter(id => card.life[id]), 'angle', ...(card.sides || [])], ids = clientIds;
+const clientIds = () => ['angle', '3d', ...LIFE_IDS.filter(id => card.life[id]), ...(card.sides || [])], ids = clientIds;
 let imagesT; function sideImages(again) {
-  clearTimeout(imagesT); imagesT = setTimeout(async () => { const p = now, mine = card; let first = !again; for (const id of ['3d', 'angle', ...(mine.sides || [])]) { if (mine.thumbs[id] && !again) continue; while (viewer.moving() && p === now) await pause(120); if (p !== now || mine !== card) return; mine.thumbs[id] = cut(viewer, 180, viewOf(id)).toDataURL('image/webp', .85); gallery.thumbs(); await pause(40); }
+  clearTimeout(imagesT); imagesT = setTimeout(async () => { const p = now, mine = card; let first = !again; for (const id of ['angle', '3d', ...(mine.sides || [])]) { if (mine.thumbs[id] && !again) continue; while (viewer.moving() && p === now) await pause(120); if (p !== now || mine !== card) return; mine.thumbs[id] = cut(viewer, 180, viewOf(id)).toDataURL('image/webp', .85); gallery.thumbs(); await pause(40); }
     if (p === now && mine === card && !viewer.moving()) { mine.story = null; storyOf(); } }, 250);
 }
 const remember = more => { state = { ...state, ...more }; return store.saveState(state); };
@@ -126,7 +126,7 @@ const openIt = p => run('Opening ' + p.name + '…', () => openProduct(p), true)
 // effects you try on Edit stay on Edit. The client sees the clean look, or the one you chose with Use for client
 const CLEAN = { light: 100, lightAngle: -30, shadow: 100, shadowKind: 'none', material: 'standard', person: false }, effects = l => Object.fromEntries(Object.keys(CLEAN).map(k => [k, l[k] ?? CLEAN[k]])), clientLook = p => ({ ...CLEAN, ...p.clientLook }), lookOf = p => ({ ...p.look, ...clientLook(p) }), same = (a, b) => Object.keys(CLEAN).every(k => a[k] === b[k]), trying = p => !same(effects(p.look), clientLook(p));
 function fillTry() { const a = !same(effects(now.look), CLEAN), b = trying(now); $('tryLook').classList.toggle('hide', !a && !b); $('lookReset').hidden = !a; $('lookUse').hidden = !b; $('lookUse').textContent = a ? 'Use for client' : 'Reset for client too'; }
-const GREY = { colour: '#e6e6e6' }, calm = p => { p.look.background = copy(GREY); p.look.pose = 'closed'; p.look.fold = 100; p.look.person = clientLook(p).person; p.mode = 'design'; delete p.camera; delete p.view; };          // every product opens the same way: 3D view, front, soft grey. Nothing is kept from last time
+const GREY = { colour: '#e6e6e6' }, calm = p => { p.look.background = copy(GREY); p.look.pose = 'closed'; p.look.fold = 100; Object.assign(p.look, clientLook(p)); p.mode = 'design'; delete p.camera; delete p.view; };          // every product opens the same way: 3D view, front, soft grey. Nothing is kept from last time
 async function openProduct(p) {
   if (p === ready) return; loading(p); if (dirty.size) await flush();
   now = p; calm(p); past = []; held = null; undoOff(); list.reveal(p); list.draw(); fillTitle();
@@ -144,6 +144,8 @@ const list = startProducts({
   products: () => products, now: () => now, open: p => openIt(p), copyOf, remove, order: () => state.folders || [], setOrder: f => { remember({ folders: f }); },
   addSize: p => win.open('size', p), rename: (p, name) => rename(p, name, p.company),
   edit: (p, job) => { job(); changed(p, false); fillTitle(); }, seeing: () => document.body.classList.contains('seeing'),
+  details, approve: p => { const yes = p.status === 'approved', job = () => Object.assign(p, yes ? { status: 'sent', approvedBy: '', approvedOn: '', ignored: answerOf(p)?.at || '' } : { status: 'approved', approvedBy: '', approvedOn: new Date().toLocaleDateString('en-CA'), approvedFrom: 'you' }); if (p === now) change(job, false, yes ? 'Approval removed' : 'Marked as approved'); else { job(); changed(p, false); say(yes ? 'Approval removed' : 'Marked as approved'); } heard(); list.draw(); if (seeing) panel.answer(); },
+  more: () => [['Download backup', () => $('backup').click()], ['Bring back from a backup', () => $('restore').click()]],
   answer: p => p.status === 'approved' ? 'approved' : answerOf(p)?.is || '',
 });
 
@@ -192,64 +194,12 @@ async function makeKeyline(p) {
   const size = sizeText(p); await saveFile(fileName(p, 'Keyline') + '.svg', new Blob([keylineSvg(p, photo, [p.company, size && `${shapeOf(p).noun} size ${size}`, 'Version ' + p.version])], { type: 'image/svg+xml' }));
 }
 
-// ---------- right: background (every choice shows on the box at once) ----------
-const setBg = (bg, image = null) => { photo = image; change(() => { now.look.background = bg; viewer.setBackground(bg, image); }, true, ''); fillBackground(); };
-$('bgGrey').onclick = () => setBg(copy(GREY));
-let noteClosed = false; $('bgHide').onclick = () => { noteClosed = true; $('bgNote').classList.remove('on'); };          // closed until the next refresh. The colour stays, and the refresh brings the grey back
-const hex = t => { let h = t.trim().replace(/^#?/, '#').toLowerCase(); if (/^#[\da-f]{3}$/.test(h)) h = '#' + [...h.slice(1)].map(c => c + c).join(''); return /^#[\da-f]{6}$/.test(h) ? h : null; };
-const wrong = () => { say('Colour codes look like #1D4F3A.'); fillBackground(); };
-const last = {};                                                  // what each kind showed last, so switching back brings it back
-const START = { colour: () => ({ colour: '#e6e6e6' }), gradient: () => matched() || { gradient: ['#dfe6e1', '#8fa69a'], style: 'down' }, image: () => ({ ready: 'wall' }), none: () => ({ none: true }) };
-const rgb = c => [1, 3, 5].map(n => parseInt(c.slice(n, n + 2), 16)), mean = g => [0, 1, 2].map(i => g.reduce((t, c) => t + rgb(c)[i], 0) / g.length);
-const ideas = () => {                                             // your brand's gradient first, then the ones that stand out most from the pack
-  const brand = !now.art && madeFrom(now)?.brand, g = designGradients(sheet), main = g.main && rgb(g.main), far = q => Math.hypot(...mean(q).map((v, i) => v - main[i])); if (main) g.sort((a, b) => far(b) - far(a)); return (brand ? [brand, ...g] : g).slice(0, 3);
-};
-const matched = () => { const [c] = ideas(); return c && { gradient: c, style: 'down' }; };
-for (const b of $('bgKind').children) b.onclick = () => { const k = b.dataset.k; if (k === kindOf(now.look.background)) return; const [bg, image] = last[k] || [START[k]()]; setBg(copy(bg), image); };
-$('bgPick').oninput = e => setBg({ colour: e.target.value });
-$('bgHex').onchange = e => { const h = hex(e.target.value); h ? setBg({ colour: h }) : wrong(); };
-const stops = job => { const bg = copy(now.look.background); job(bg); setBg(bg); };
-// one bar with small colour points: click a point to change it, drag it to move it, pull it away to remove it
-const blend = (bg, t) => { const at = placeOf(bg), i = Math.max(0, at.findIndex(a => a >= t) - 1), k = Math.min(1, Math.max(0, (t - at[i]) / (at[i + 1] - at[i] || 1))), a = rgb(bg.gradient[i]), b = rgb(bg.gradient[i + 1]); return '#' + a.map((v, n) => Math.round(v + (b[n] - v) * k).toString(16).padStart(2, '0')).join(''); };
-const drop = (bg, i) => { const at = [...placeOf(bg)]; bg.gradient.splice(i, 1); at.splice(i, 1); bg.at = at; };
-const slide = (bg, i, t) => { const at = [...placeOf(bg)]; at[i] = Math.round(Math.min((at[i + 1] ?? 1.04) - .04, Math.max((at[i - 1] ?? -.04) + .04, t)) * 1000) / 1000; bg.at = at; };
-for (let i = 0; i < 4; i++) {
-  const pt = el('input', { type: 'color', title: 'Click to change the colour, drag to move it', oninput: e => stops(bg => { bg.gradient[i] = e.target.value; }) }); pt.setAttribute('aria-label', 'Gradient colour ' + (i + 1)); $('points').append(pt);
-  let from = null, dragged = false;
-  pt.onpointerdown = e => { pt.setPointerCapture(e.pointerId); from = [e.clientX, e.clientY]; dragged = false; };
-  pt.onpointermove = e => { if (!from) return; if (!dragged && Math.hypot(e.clientX - from[0], e.clientY - from[1]) < 4) return; dragged = true; const r = $('points').getBoundingClientRect(); pt.style.opacity = now.look.background.gradient.length > 2 && e.clientY > r.bottom + 24 ? .3 : 1; stops(bg => slide(bg, i, (e.clientX - r.left) / r.width)); };
-  pt.onpointerup = () => { if (pt.style.opacity === '0.3') stops(bg => drop(bg, i)); pt.style.opacity = 1; from = null; };
-  pt.addEventListener('click', e => { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } });
-  pt.onkeydown = e => { const d = { ArrowLeft: -.02, ArrowRight: .02 }[e.key]; if (d) { e.preventDefault(); stops(bg => slide(bg, i, placeOf(bg)[i] + d)); } if (e.key === 'Delete' && now.look.background.gradient.length > 2) stops(bg => drop(bg, i)); };
-}
-$('bar').onclick = e => { const bg = now.look.background; if (bg.gradient.length > 3) return say('A gradient can have up to four colours.'); const r = $('bar').getBoundingClientRect(), t = Math.min(.98, Math.max(.02, (e.clientX - r.left) / r.width)); stops(b => { const at = [...placeOf(b)], c = blend(b, t); let i = at.findIndex(a => a > t); if (i < 0) i = at.length; at.splice(i, 0, t); b.gradient.splice(i, 0, c); b.at = at; }); };
-for (const [style, name] of GRADIENTS) { const b = el('button', { title: name, onclick: () => stops(bg => { bg.style = style; }) }, canvas(60, 48)); b.dataset.s = style; b.setAttribute('aria-label', name); $('turns').append(b); }
-{ const b = el('button', { title: 'Flip', id: 'flip', onclick: () => stops(bg => { bg.style = styleOf(bg); bg.at = placeOf(bg).map(a => 1 - a).reverse(); bg.gradient.reverse(); }) }); b.setAttribute('aria-label', 'Flip'); b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; $('turns').append(b); }
-let ideasFor = null;
-function fillGradient(bg) {
-  if (ideasFor !== sheet) { ideasFor = sheet; const all = ideas(); $('fromDesign').classList.toggle('hide', !all.length); $('ready').replaceChildren(...all.map((g, i) => { const b = el('button', { onclick: () => setBg({ gradient: [...g], style: now.look.background.gradient ? styleOf(now.look.background) : 'down' }) }); b.setAttribute('aria-label', 'Design gradient ' + (i + 1)); b.dataset.g = g; return b; })); }
-  const at = placeOf(bg), css = d => { const c = bg.gradient.map((q, i) => `${q} ${at[i] * 100}%`).join(','); return `linear-gradient(${d},${c})`; }; $('bar').style.background = css('90deg');
-  [...$('points').children].forEach((p, i) => { const on = i < bg.gradient.length; p.classList.toggle('hide', !on); if (on) { p.value = bg.gradient[i]; p.style.left = at[i] * 100 + '%'; } });
-  for (const b of $('ready').children) { b.style.background = `linear-gradient(180deg,${b.dataset.g})`; b.setAttribute('aria-pressed', !bg.at && b.dataset.g === String(bg.gradient)); }
-  for (const b of $('turns').querySelectorAll('[data-s]')) { paintBackground(b.firstChild.getContext('2d'), 60, 48, { ...bg, style: b.dataset.s }); b.setAttribute('aria-pressed', b.dataset.s === styleOf(bg)); }
-}
-for (const r of READY) { const c = canvas(120, 120), b = el('button', { title: r.name, onclick: () => setBg({ ready: r.id }) }, c); r.paint(c.getContext('2d'), 120, 120); b.dataset.r = r.id; b.setAttribute('aria-label', r.name); $('images').append(b); }
-$('images').append(el('button', { textContent: 'Upload', id: 'bgOwn', onclick: () => $('bgFile').click() }));
-$('bgFile').onchange = e => { const f = e.target.files[0]; if (!f) return; run('Adding your image…', async () => {
-  const u = URL.createObjectURL(f), i = await loadImage(u), k = Math.min(1, 3500 / Math.max(i.width, i.height)), c = canvas(i.width * k, i.height * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
-  setBg({ asset: await store.upload(await toBlob(c, 'image/webp', .9)) }, c); }); e.target.value = ''; };
-function fillBackground() {
-  const bg = now.look.background, k = kindOf(bg); $('bgNote').classList.toggle('on', !noteClosed && !seeing && bg.colour?.toLowerCase() !== GREY.colour); last[k] = [copy(bg), photo];
-  press('bgKind', $('bgKind').querySelector(`[data-k=${k}]`)); for (const d of $('kinds').children) d.inert = d.dataset.k !== k;
-  $('stage').classList.toggle('none', k === 'none');
-  if (k === 'colour') { $('bgPick').value = bg.colour; $('bgHex').value = bg.colour.toUpperCase(); }
-  if (k === 'gradient') fillGradient(bg);
-  press('images', $('images').querySelector(bg.asset ? '#bgOwn' : `[data-r="${bg.ready}"]`)); $('bgOwn').textContent = bg.asset ? 'Yours' : 'Upload';
-}
+// ---------- right: background (backdrop.js). Five choices, only for this screen ----------
+const backdrop = makeBackdrop($, { viewer: () => viewer, sheet: () => sheet, changed: () => { if (LIFE_IDS.includes(gallery.showing())) gallery.show('angle'); } });
 
 // ---------- right: download (each button does its job and shows its own progress) ----------
 async function download(id, job) {
-  if (busy) return; const b = $(id), name = b.textContent, show = t => { b.textContent = t; }; busy = true; note(name); lock(); show('Making…');
+  if (busy) return; const b = $(id), name = b.textContent, show = t => { b.textContent = t; if (id === 'backup') say(t, true); }; busy = true; note(name); lock(); show('Making…');
   try { while (viewer.moving()) await pause(80); await job(show); show('Downloaded ✓'); await pause(1800); }
   catch (e) { e instanceof Friendly ? say(e.message) : crash(e, () => download(id, job)); }
   show(name); busy = false; lock();
@@ -258,7 +208,6 @@ async function download(id, job) {
 function problems(pdf) {
   const p = now, L = [];
   if (p.soft || (p.px && p.px < 3000)) L.push('The design came from a small picture, so close-ups may look soft. Add the SVG or PDF.');
-  if (pdf && !sizeText(p)) L.push('No size yet. Type the box width in Update design, Shape.');
   return L;
 }
 function checked(pdf) {
@@ -268,10 +217,10 @@ function checked(pdf) {
 // ---------- the middle, the downloads and the client's side: the same pieces as on the client's page ----------
 let seeing = false; const settle = async () => { while (viewer.moving()) await pause(80); };          // seeing: you look at what the client sees
 const gallery = makeGallery($, { product: () => card, ids, viewer: () => viewer, live: () => !!card, setMode: (m, dir) => { now.mode = m; viewer.setMode(m, now.look.pose === 'flat' ? 'closed' : now.look.pose, dir); },
-  one: (name, id, free) => get.one(name, async () => { if (LIFE_IDS.includes(id)) return asPng(card.life[id]); await settle(); const n = seeing ? 2000 : +$('size').value || 4000; return png(viewer.draw(n, n, { ...(free ? { fit: true } : { view: viewOf(id) }), transparent: seeing || clear(now) })); }),
-  bare: side => bareSide(now, side), size: () => sizeText(now), sized: () => !seeing || !!sizeText(now), noSize: () => win.open('update', now, 'shape'), front: async () => { await settle(); return viewer.draw(1400, 1400, { view: 'front', transparent: true, person: false }); }, say });
-const get = makeDownloads($, { product: () => card, ids: clientIds, ready: () => !busy && !!card, client: () => now.company, say, image: async id => { if (card.life[id]) return asPng(card.life[id]); await settle(); return png(cut(viewer, 2000, viewOf(id))); }, before: () => checked(true), pdf: async tell => { await settle(); return savePdf(viewer, now, sheet, { ...maker(), blob: true }, tell); } });
-$('clientSide').innerHTML = PANEL; const panel = makePanel($, { owner: true, full: () => now, product: () => card, answer: () => now.status === 'approved' ? { is: 'approved', at: now.approvedOn || Date.now() } : answerOf(now), say, designer: () => maker().name, kind: () => shapeOf(now).name, size: () => sizeText(now), date: () => now.at || Date.now() });
+  one: (name, id, free) => get.one(name, async () => { if (LIFE_IDS.includes(id)) return asPng(card.life[id]); await settle(); const n = seeing ? 2000 : 4000; return png(backdrop.on(viewer.draw(n, n, { ...(free ? { fit: true } : { view: viewOf(id) }), transparent: true }))); }),
+  bare: side => bareSide(now, side), size: () => sizeText(now), front: async () => { await settle(); return viewer.draw(1400, 1400, { view: 'front', transparent: true, person: false }); }, say });
+const get = makeDownloads($, { product: () => card, ids: clientIds, ready: () => !busy && !!card, client: () => now.company, say, image: async id => { if (card.life[id]) return asPng(card.life[id]); await settle(); return png(backdrop.on(cut(viewer, 2000, viewOf(id)))); }, before: () => checked(true), pdf: async tell => { await settle(); return savePdf(viewer, now, sheet, { ...maker(), blob: true }, tell); } });
+$('clientSide').innerHTML = PANEL; $('answerSide').innerHTML = ANSWER; const panel = makePanel($, { owner: true, full: () => now, product: () => card, answer: () => now.status === 'approved' ? { is: 'approved', at: now.approvedOn || Date.now() } : answerOf(now), say, designer: () => maker().name, kind: () => shapeOf(now).name, size: () => sizeText(now), date: () => now.at || Date.now() });
 // two screens, one job each. Edit: make changes. Client page: check and send
 const asClient = job => { const t = trying(now) && !seeing; if (t) viewer.setLook(clientLook(now)); try { return job(); } finally { if (t) viewer.setLook(effects(now.look)); } };        // drawn with the client's look, then back at once
 let want = false, moving = false; const pressed = () => { $('edit').setAttribute('aria-pressed', !want); $('client').setAttribute('aria-pressed', want); };
@@ -282,14 +231,14 @@ async function screen(client) {
     const two = storyOf(), pics = [...$('story').children]; pics.forEach((p, i) => { p.src = two[i]; }); await Promise.all(pics.map(p => p.decode().catch(() => { }))); c.lastElementChild.textContent = 'Client page'; c.className = ''; void c.offsetWidth; c.className = 'on client'; await pause(300); swap(to); await pause(850); c.classList.remove('on'); await pause(260); } } catch (e) { console.warn(e); if (want !== seeing) swap(want); } finally { c.className = ''; toEdit.off(); moving = false; }
 }
 function swap(client) {
-  undoOff(); seeing = client; document.body.classList.toggle('seeing', seeing); if (seeing && now.look.background.colour?.toLowerCase() !== GREY.colour) setBg(copy(GREY)); $('title').title = seeing ? now.name : now.name + '. Click to rename'; $('toolSide').hidden = seeing; $('clientSide').hidden = !seeing;
+  undoOff(); seeing = client; document.body.classList.toggle('seeing', seeing); backdrop.reset(); $('title').title = seeing ? now.name : now.name + '. Click to rename'; $('toolSide').hidden = seeing; $('clientSide').hidden = $('answerSide').hidden = !seeing;
   if (trying(now)) { viewer.setLook(seeing ? clientLook(now) : effects(now.look)); if (seeing) sideImages(true); viewer.centre(); }
-  panel.leave(); panel.fill(); fillBackground(); gallery.thumbs(); if (!seeing && LIFE_IDS.includes(gallery.showing())) gallery.show('3d'); share.box();
+  panel.leave(); panel.fill(); gallery.thumbs(); gallery.show('angle'); share.box();
 }
 $('client').onclick = () => screen(true); $('edit').onclick = () => screen(false);
 
-// the logo is home: always back to the tool, product from the front
-{ const home = $('tool'), go = () => { screen(false); if (now && !busy) gallery.show('3d'); }; home.classList.add('home'); home.tabIndex = 0; home.title = 'Home'; home.setAttribute('role', 'button'); home.onclick = go; home.onkeydown = e => { if (e.key === 'Enter') go(); }; }
+// the logo is home: always back to the tool, product in the first view
+{ const home = $('tool'), go = () => { screen(false); if (now && !busy) gallery.show('angle'); }; home.classList.add('home'); home.tabIndex = 0; home.title = 'Home'; home.setAttribute('role', 'button'); home.onclick = go; home.onkeydown = e => { if (e.key === 'Enter') go(); }; }
 
 // ---------- real-life pictures, and the link for a client ----------
 const fileUrl = id => id[0] === '@' ? id.slice(1) : store.fileUrl(id);   // @ = a picture that came with the tool
@@ -374,12 +323,12 @@ function fill() {                                                 // put the ope
   if (!$('size').value) $('size').value = 4000;
   const can = (p.shape || 'box') !== 'box'; for (const e of document.querySelectorAll('.only-box')) e.classList.toggle('hide', can); const booth = p.shape === 'booth';
   for (const e of document.querySelectorAll('.only-booth')) e.classList.toggle('hide', !booth); for (const e of document.querySelectorAll('.no-booth')) e.classList.toggle('hide', booth); $('person').checked = l.person !== false; const size = { ...BOOTH_SIZE, ...p.booth }; for (const k of ['w', 'd', 'h', 'c']) $('booth_' + k).value = size[k];
-  $('sizeNote').textContent = can ? shapeOf(p).noun + ' size: ' + sizeText(p) + (p.shape === 'bottle' ? ', measured from photos.' : p.shape === 'booth' ? '. Change it below.' : ', from the keyline.') : p.width ? 'Box size: ' + sizeText(p) + ', worked out from the keyline.' : 'Type the real width and the PDF will show the box size.';
-  $('maker').value = maker().name; $('site').value = maker().site; dial(l.lightAngle); fillMaterial(); fillShadow(); fillTry(); fillLook(); fillBackground(); fillPose(); fillTitle(); list.draw(); get.count(); if (seeing) panel.fill(); share.box();
+  $('sizeNote').textContent = can ? shapeOf(p).noun + ' size: ' + sizeText(p) + (p.shape === 'bottle' ? ', measured from photos.' : p.shape === 'booth' ? '. Change it below.' : ', from the keyline.') : p.width ? 'Box size: ' + sizeText(p) + ', worked out from the keyline.' : 'If you know the box width, type it here. It is not needed.';
+  $('maker').value = maker().name; $('site').value = maker().site; dial(l.lightAngle); fillMaterial(); fillShadow(); fillTry(); fillLook(); fillPose(); fillTitle(); list.draw(); get.count(); if (seeing) panel.fill(); share.box();
 }
 const fillMaterial = () => press('materials', $('materials').querySelector(`[data-m=${now.look.material || 'standard'}]`));
 const balls = (box, job) => { for (const [id, name] of MATERIALS) { const ball = el('i'), b = el('button', { onclick: () => job(id) }, ball, el('span', { textContent: name })); ball.dataset.b = b.dataset.m = id; $(box).append(b); } };
-balls('materials', id => { change(() => { now.look.material = id; viewer.setLook({ material: id }); }, true, 'Material changed'); fillMaterial(); });
+balls('materials', id => { change(() => { now.look.material = id; now.clientLook = { ...now.clientLook, material: id }; viewer.setLook({ material: id }); }, true, 'Finish changed'); fillMaterial(); });
 
 
 // ---------- one tab at a time: the newest one works, the older one waits ----------
@@ -396,12 +345,17 @@ $('here').onclick = () => location.reload();
 // ---------- backup ----------
 $('backup').onclick = () => download('backup', async show => { const { file, lost } = await makeBackup(products.filter(p => !p.deleted), state, id => store.fileUrl(id), show); await saveFile(`Real 3D Preview backup ${new Date().toLocaleDateString('en-CA')}.zip`, file); await remember({ backupAt: Date.now() }); remindBackup(); if (lost) say(`${lost} old picture${lost > 1 ? 's' : ''} could not be read and ${lost > 1 ? 'are' : 'is'} not in the backup.`); });
 $('restore').onclick = () => $('restoreFile').click();
-$('restoreFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) run('Reading the backup…', async () => {
-  const b = await readBackup(f); let n = 0; for (const q of b.products) { const have = products.find(p => p.id === q.id); if (have && !have.deleted) continue; const p = await putBack(q, b.blob, x => store.upload(x)); p.deleted = false; if (have) Object.assign(have, p); else products.push(p); changed(have || p, false); n++; }
+$('restoreFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) run('Reading the backup…', async () => { if (!now) loader.start({ title: 'Bringing your products back', key: 'restore', usual: 25, again: () => location.reload() });
+  const b = await readBackup(f); let n = 0, i = 0; for (const q of b.products) { if (!now) loader.step(i++ / b.products.length); const have = products.find(p => p.id === q.id); if (have && !have.deleted) continue; const p = await putBack(q, b.blob, x => store.upload(x)); p.deleted = false; if (have) Object.assign(have, p); else products.push(p); changed(have || p, false); n++; }
   if (!now && n) { await flush(); location.reload(); return new Promise(() => { }); } list.draw(); return n ? `${n} product${n > 1 ? 's' : ''} brought back. The others were not touched.` : 'Nothing is missing. All the products in this backup are already here.';
 }); };
 function remindBackup() { const from = state.backupAt || state.backupFrom; if (!from) { remember({ backupFrom: Date.now() }).catch(() => { }); } const days = from ? Math.floor((Date.now() - from) / 864e5) : 0; $('remind').classList.toggle('hide', days < 7); $('remindText').textContent = state.backupAt ? `Last backup: ${days} days ago` : 'No backup yet'; }
-$('remindGo').onclick = () => { $('backupSet').open = true; $('backupSet').scrollIntoView({ behavior: 'smooth' }); $('backup').click(); };
+$('remindGo').onclick = () => { $('backup').click(); };
+
+// ---------- product details: finish, colours and size. Opened from the three dots of a product ----------
+async function details(p) { if (p !== now) { if (!await openIt(p)) return; } fill(); $('detailsName').textContent = fullName(now); $('boxWidth').value = now.width || ''; $('details').inert = false; $('details').classList.add('on'); }
+{ const shut = () => { $('details').classList.remove('on'); $('details').inert = true; }; $('detailsClose').onclick = $('detailsDone').onclick = shut; $('details').onclick = e => { if (e.target === $('details')) shut(); }; $('details').onkeydown = e => { if (e.key === 'Escape' && $('picker').hidden) shut(); };
+  $('boxWidth').onchange = e => { const w = Math.max(0, Math.min(3000, +e.target.value || 0)); change(() => { now.width = w; viewer.setWidth(w); nameParts(viewer, 'box', shapeOf(now), now); }, false, w ? 'Size added' : 'Size removed'); fill(); gallery.lit(); }; }
 
 // ---------- start ----------
 async function start() {

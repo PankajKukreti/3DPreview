@@ -19,8 +19,9 @@ async function key(db) {                                           // made once 
 }
 const same = (a, b) => !!a && !!b && a.trim().toLowerCase() === b.trim().toLowerCase();
 async function signedIn(request, env) {
+  // gives back 'owner' (you), 'friend' (somebody you invited) or false
   const c = (request.headers.get('Cookie') || '').split(/; */).find(q => q.startsWith(COOKIE + '=')); if (!c) return false;
-  try { const [a, b] = c.slice(COOKIE.length + 1).split('.'); if (!await crypto.subtle.verify('HMAC', await key(env.DB), un64(b), text.encode(a))) return false; const who = JSON.parse(new TextDecoder().decode(un64(a))); return who.until > Date.now() && same(who.email, env.ADMIN_EMAIL); } catch { return false; }
+  try { const [a, b] = c.slice(COOKIE.length + 1).split('.'); if (!await crypto.subtle.verify('HMAC', await key(env.DB), un64(b), text.encode(a))) return false; const who = JSON.parse(new TextDecoder().decode(un64(a))); if (!(who.until > Date.now())) return false; if (who.friend) { const f = await get(env.DB, 'friends/' + who.friend); return !!f && f.key === who.key && 'friend'; } return same(who.email, env.ADMIN_EMAIL) && 'owner'; } catch { return false; }
 }
 async function google(token, env) {                                // the answer from Google, checked with Google's own public keys
   const [h, p, s] = String(token).split('.'), read = x => JSON.parse(new TextDecoder().decode(un64(x))), head = read(h), who = read(p);
@@ -28,6 +29,25 @@ async function google(token, env) {                                // the answer
   const pub = await crypto.subtle.importKey('jwk', { kty: k.kty, n: k.n, e: k.e }, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
   const good = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', pub, un64(s), text.encode(h + '.' + p)), now = Date.now() / 1000;
   return good && who.aud === env.GOOGLE_CLIENT_ID && ['accounts.google.com', 'https://accounts.google.com'].includes(who.iss) && who.exp > now && who.email_verified === true ? who.email : null;
+}
+
+// a signed-in browser is remembered for 30 days. A friend you remove is out at once
+async function enter(who, env) { const a = b64(text.encode(JSON.stringify({ ...who, until: Date.now() + DAYS * 864e5 }))), sign = b64(await crypto.subtle.sign('HMAC', await key(env.DB), text.encode(a))); return json({ in: true }, 200, { 'Set-Cookie': `${COOKIE}=${a}.${sign}; Path=/; Max-Age=${DAYS * 86400}; HttpOnly; Secure; SameSite=Lax` }); }
+const hash = async t => b64(await crypto.subtle.digest('SHA-256', text.encode(t))), long = () => b64(crypto.getRandomValues(new Uint8Array(24)));
+// ---------- friends: one link for one person. The link works once ----------
+async function join(request, env) {
+  const db = env.DB; if (await tooMany(request, db)) return json({ error: 'wait' }, 429);
+  const { token } = await request.json().catch(() => ({})), [id, code] = String(token || '').split('.'), at = 'friends/' + id, row = /^[0-9a-f]{12}$/.test(id) && code ? await db.prepare('SELECT body FROM docs WHERE path = ?').bind(at).first() : null, f = row && JSON.parse(row.body);
+  if (!f || f.used || f.code !== await hash(code)) { await wrong(request, db); return json({ error: 'used' }, 403); }
+  const key2 = long(), r = await db.prepare('UPDATE docs SET body = ?1 WHERE path = ?2 AND body = ?3').bind(JSON.stringify({ ...f, used: Date.now(), code: '', key: key2 }), at, row.body).run(); if (r.meta?.changes !== 1) return json({ error: 'used' }, 403);
+  return enter({ friend: id, key: key2 }, env);
+}
+async function friends(request, env, id) {                         // only you
+  const db = env.DB;
+  if (request.method === 'GET') { const { results } = await db.prepare('SELECT path, body FROM docs WHERE path >= ?1 AND path < ?2').bind('friends/', 'friends0').all(); return json(results.map(r => { const f = JSON.parse(r.body); return { id: r.path.slice(8), name: f.name, made: f.made, used: f.used || 0 }; }).sort((a, b) => a.made - b.made)); }
+  if (request.method === 'POST') { const { name } = await request.json(), n = String(name || '').trim().slice(0, 40); if (!n) return json({ error: 'name' }, 400); const id = crypto.randomUUID().replaceAll('-', '').slice(0, 12), code = long(); await put(db, 'friends/' + id, { name: n, made: Date.now(), used: 0, code: await hash(code) }); return json({ id, token: id + '.' + code }); }
+  if (request.method === 'DELETE' && /^[0-9a-f]{12}$/.test(id || '')) { await db.prepare('DELETE FROM docs WHERE path = ?').bind('friends/' + id).run(); return json({ ok: true }); }
+  return json({ error: 'wrong' }, 405);
 }
 
 // ---------- nobody can guess links: after 20 wrong tries it waits ten minutes ----------
@@ -65,15 +85,16 @@ export async function onRequest({ request, env, next }) {
     if (path[0] === 'api' && path[1] === 'link') return client(request, env, path.slice(1));
     const me = await signedIn(request, env);
     if (path[0] !== 'api') { if (!me) return new Response('Please sign in', { status: 401, headers: { ...HEAD, 'Cache-Control': 'no-store' } }); const n = await next(), r = new Response(n.body, n); r.headers.set('Cache-Control', 'private, no-cache'); return r; }
-    if (path[1] === 'me') return json({ in: me, google: env.GOOGLE_CLIENT_ID || '', missing: ['ADMIN_EMAIL', 'GOOGLE_CLIENT_ID'].filter(k => !env[k]) });
+    if (path[1] === 'me') return json({ in: !!me, owner: me === 'owner', google: env.GOOGLE_CLIENT_ID || '', missing: ['ADMIN_EMAIL', 'GOOGLE_CLIENT_ID'].filter(k => !env[k]) });
     if (path[1] === 'signin' && request.method === 'POST') {
       const { credential } = await request.json(), email = await google(credential, env).catch(() => null); if (!same(email, env.ADMIN_EMAIL)) return json({ error: 'not you' }, 403);
-      const a = b64(text.encode(JSON.stringify({ email, until: Date.now() + DAYS * 864e5 }))), sign = b64(await crypto.subtle.sign('HMAC', await key(env.DB), text.encode(a)));
-      return json({ in: true }, 200, { 'Set-Cookie': `${COOKIE}=${a}.${sign}; Path=/; Max-Age=${DAYS * 86400}; HttpOnly; Secure; SameSite=Lax` });
+      return enter({ email }, env);
     }
+    if (path[1] === 'join' && request.method === 'POST') return join(request, env);
     if (path[1] === 'signout' && request.method === 'POST') return json({ in: false }, 200, { 'Set-Cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` });
     if (!me) return json({ error: 'signin' }, 401);
-    // ---------- from here only you ----------
+    if (path[1] === 'friends') return me === 'owner' ? friends(request, env, path[2]) : json({ error: 'owner' }, 403);
+    // ---------- from here you and the friends you invited ----------
     if (path[1] === 'files' && request.method === 'POST') {
       const type = request.headers.get('Content-Type') || '', d = await request.arrayBuffer(); if (!/^(image\/[a-z+]+|application\/pdf)$/.test(type)) return json({ error: 'type' }, 415); if (!d.byteLength || d.byteLength > 24e6) return json({ error: 'size' }, 413);
       const id = crypto.randomUUID(); await env.FILES.put(id, d, { metadata: { type } }); return json({ id });

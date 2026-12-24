@@ -36,7 +36,7 @@ export async function savePdf(viewer, product, sheet, maker, progress) {
     text([maker.name && 'Designed by ' + maker.name, maker.site].filter(Boolean).join('  ·  '), 12, 202, 8.5, { align: 'left', colour: SOFT });
     text('RGB preview, for visual presentation only. CMYK print colours may differ slightly.', 148.5, 202, 8.5, { colour: SOFT }); text(`Page ${page} of 3`, 285, 202, 8.5, { align: 'right', colour: SOFT });
   }
-  const paper = product.look.background.none ? { colour: '#ffffff' } : undefined;
+  const paper = { colour: '#e6e6e6' };                              // the PDF always has the same quiet paper
   function cell(view, name, size, x, y, w, h, more) {
     text(name, x + w / 2, y - 2.6, 12, { bold: true });
     const c = viewer.draw(Math.round(w * 11.81), Math.round(h * 11.81), { view, background: paper, person: false, ...more });   // 300 dots per inch

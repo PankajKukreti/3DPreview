@@ -30,7 +30,7 @@ export function makeCompare($, on) {
     const z = sizeOf(), mine = ++turn; if (!z) return on.noSize?.(); 
     try { const pic = trim(await on.front()); if (mine !== turn || !pic) return; shown = { pic, src: pic.toDataURL('image/png'), z, name: fullName(on.product()), alone: on.person?.() }; draw(); box.classList.add('on'); box.inert = false; $('compareClose').focus({ preventScroll: true }); } catch (e) { console.warn(e); on.say('Please try again in a moment.'); }
   }
-  function close() { turn++; if (!shown) return; shown = null; box.classList.remove('on'); box.inert = true; }
-  box.onclick = close; addEventListener('resize', draw); addEventListener('keydown', e => { if (e.key === 'Escape' && shown) { e.stopPropagation(); close(); } }, true);
+  function close(quiet) { turn++; if (!shown) return; shown = null; if (quiet !== true) on.closed?.(); box.classList.remove('on'); box.inert = true; }
+  box.onclick = () => close(); addEventListener('resize', draw); addEventListener('keydown', e => { if (e.key === 'Escape' && shown) { e.stopPropagation(); close(); } }, true);
   return { open, close };
 }

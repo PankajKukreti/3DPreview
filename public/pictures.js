@@ -9,5 +9,6 @@ export async function picture(src) {                                // a picture
     await new Promise(r => setTimeout(r, Math.min(8000, 700 * 2 ** n)));
   }
 }
-export async function asPng(src) { const i = await picture(src), c = canvas(i.naturalWidth, i.naturalHeight); c.getContext('2d').drawImage(i, 0, 0); return png(c); }
+export async function asCanvas(src) { const i = await picture(src), c = canvas(i.naturalWidth, i.naturalHeight); c.getContext('2d').drawImage(i, 0, 0); return c; }
+export const asPng = async src => png(await asCanvas(src));
 
