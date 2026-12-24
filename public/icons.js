@@ -1,0 +1,3 @@
+// icons.js: the small line icons, the same on every screen.
+const i = (d, w = 2) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+export const ICON = { down: i('M12 4v11m0 0l-4.500-4.500M12 15l4.500-4.500M5 20h14'), doc: i('M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5', 1.8), tick: i('M5 12.500l4.500 4.500L19 7.500', 2.4), note: i('M5 5h14v10H10l-5 4z'), copy: i('M9 9h11v11H9zM5 15H4V4h11v1'), out: i('M14 4h6v6M20 4l-9 9M19 14v6H4V5h6'), full: i('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'), x: i('M6 6l12 12M18 6L6 18'), share: i('M12 15V4m0 0L7.500 8.500M12 4l4.500 4.500M5 14v6h14v-6') };

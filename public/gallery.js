@@ -1,0 +1,56 @@
+// gallery.js: the middle of both screens. Left column: only photos of the product. Top right, small: Flat view, Keyline, Compare size.
+// Your tool and the client page use this same piece, so they cannot differ. Nothing here changes unless you click it.
+import { SIDE_NAMES, facing, fullName } from './sides.js';
+import { picture } from './pictures.js';
+import { makeCompare } from './compare.js';
+export const LIFE_IDS = ['main', 'next', 'use'], NAME = { ...SIDE_NAMES, '3d': 'Front', compare: 'Compare size', keyline: 'Keyline', flat: 'Flat view', main: 'Main picture', next: 'Where used', use: 'In use' };
+export const viewOf = id => id === '3d' ? 'front' : id;
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+
+// on = { product(), ids(), viewer(), live(), setMode(mode, direction), one(name, id, free), bare(side), size(), front(), say(text) }
+export function makeGallery($, on) {
+  const stage = $('gstage'), got = {}; let showing = '3d', free = false, turn = 0, mode = 'design', tipT;
+  const life = id => LIFE_IDS.includes(id), in3d = id => on.live() && !life(id);
+  function thumbs() {
+    const p = on.product(); if (!p) return; const all = on.ids(); $('thumbs').style.setProperty('--n', all.length);
+    $('thumbs').replaceChildren(...all.map(id => { const src = p.life[id] || p.thumbs[id], b = el('button', { title: NAME[id], onclick: () => show(id) }); b.setAttribute('aria-label', b.title); if (src) b.append(el('img', { src, alt: '', draggable: false })); else b.classList.add('wait'); b.dataset.id = id; return b; })); lit();
+  }
+  function lit() {
+    const now = life(showing) ? showing : mode !== 'design' || free ? '' : showing; for (const b of $('thumbs').children) b.setAttribute('aria-pressed', b.dataset.id === now);
+    $('mode').hidden = !on.live(); for (const b of $('mode').children) { if (b.dataset.m === 'compare') { const add = !on.size(); b.hidden = !on.sized(); b.classList.toggle('add', add); b.lastChild.textContent = add ? '+ Add size' : 'Compare size'; } else b.setAttribute('aria-pressed', !life(showing) && b.dataset.m === mode); } stage.classList.toggle('flat', mode === 'flat' && !life(showing)); stage.classList.toggle('is3d', in3d(showing));
+  }
+  // help for moving the product: only the first time, never again
+  const words = () => mode === 'flat' ? 'Drag to move, scroll to zoom' : matchMedia('(pointer:coarse)').matches ? 'Drag to turn, pinch to zoom' : 'Drag to turn, scroll to zoom';
+  const tip = (t, stay = 4500) => { clearTimeout(tipT); if (t) $('tip').textContent = t; $('tip').classList.toggle('on', !!t); if (t) tipT = setTimeout(() => $('tip').classList.remove('on'), stay); };
+  function firstTip() { try { if (localStorage.getItem('packstudio-hint')) return; localStorage.setItem('packstudio-hint', '1'); } catch { } tip(words(), 7000); }
+
+  // ---------- pictures: one at a time, over the 3D ----------
+  const near = { z: 1, x: 0, y: 0 }, place = () => { const m = k => Math.max(0, (Math.min(stage.clientWidth, stage.clientHeight) * near.z - stage[k]) / 2); near.x = Math.max(-m('clientWidth'), Math.min(m('clientWidth'), near.x)); near.y = Math.max(-m('clientHeight'), Math.min(m('clientHeight'), near.y)); $('pictures').style.transform = near.z > 1 ? `translate(${near.x}px,${near.y}px) scale(${near.z})` : ''; }, whole = () => { Object.assign(near, { z: 1, x: 0, y: 0 }); place(); };
+  function put(img, small) { const old = [...$('pictures').children].filter(o => o !== img); img.className = small ? 'small' : ''; img.alt = `${fullName(on.product())}, ${NAME[showing]}`; img.draggable = false; $('pictures').append(img); void img.offsetWidth; img.classList.add('on'); setTimeout(() => { if (img.classList.contains('on') && img.isConnected) for (const o of old) o.remove(); }, life(showing) ? 520 : 0); }
+  async function still(id, mine) { const p = on.product(), src = p.life[id] || p.pics?.[id], quick = p.thumbs[id] || p.life[id] || (id === '3d' && p.cover); if (!got[src] && quick) put(el('img', { src: quick }), true); if (!src) return; got[src] ??= await picture(src); if (mine === turn && p === on.product()) put(got[src]); }
+  async function show(id) {
+    const mine = ++turn, was = mode; showing = id; free = false; whole(); tip();
+    if (in3d(id)) { if (was !== 'design') { mode = 'design'; on.setMode(mode, was === 'flat' ? on.viewer().direction(viewOf(id)) : undefined); } if (was !== 'flat') on.viewer().setView(viewOf(id)); lit(); on.shown?.(); return; }
+    if (was !== 'design' && on.live()) { mode = 'design'; on.setMode(mode); } lit(); await still(id, mine);
+  }
+  function setMode(m) { if (life(showing)) { showing = '3d'; turn++; } if (m === mode) return lit(); const bare = on.live() && m !== 'flat' && mode !== 'flat' && on.bare(facing(on.viewer().camera())); mode = m; on.setMode(m);
+    if (bare) { showing = 'angle'; free = false; on.viewer().setView('angle'); } lit();                        // a click always shows a change: from a side with no printing it turns to the corner
+  }
+  for (const b of $('mode').children) b.onclick = () => b.dataset.m === 'compare' ? compare.open() : setMode(b.dataset.m);
+  let g = null; stage.addEventListener('pointerdown', e => { if (e.target.closest('button') || in3d(showing)) return; g = { x: e.clientX, y: e.clientY, a: near.x, b: near.y, far: 0 }; if (near.z > 1) stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener('pointermove', e => { if (!g) return; g.far = Math.max(g.far, Math.hypot(e.clientX - g.x, e.clientY - g.y)); if (near.z > 1) { $('pictures').classList.add('held'); near.x = g.a + e.clientX - g.x; near.y = g.b + e.clientY - g.y; place(); } });
+  stage.addEventListener('pointerup', e => { const q = g; g = null; $('pictures').classList.remove('held'); if (!q || q.far > 6) return; if (!$('gallery').classList.contains('large')) return large(true); const r = stage.getBoundingClientRect(), k = 1.8; Object.assign(near, near.z > 1 ? { z: 1, x: 0, y: 0 } : { z: k, x: (r.left + r.width / 2 - e.clientX) * (k - 1), y: (r.top + r.height / 2 - e.clientY) * (k - 1) }); place(); });
+  stage.addEventListener('pointercancel', () => { g = null; });
+  const large = open => { $('gallery').classList.toggle('large', open); whole(); }; $('grow').onclick = () => large(!$('gallery').classList.contains('large'));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && $('gallery').classList.contains('large')) { e.stopPropagation(); large(false); } }, true);
+
+  const compare = makeCompare($, on);
+  // what you see now, in words, for the file name
+  const seen = () => mode !== 'design' && !life(showing) ? NAME[mode] : NAME[free && in3d(showing) ? facing(on.viewer().camera()) : showing];
+  if ($('one')) $('one').onclick = () => on.one(seen(), showing, free || (mode !== 'design' && !life(showing)));
+  return {
+    thumbs, lit, show, setMode, tip, firstTip, large, still: () => still(showing, turn), mode: () => mode, showing: () => showing, plain: () => in3d(showing),
+    turned() { if (!free) { free = true; lit(); } tip(); },         // you turned it by hand: no side is lit, and nothing else changes
+    reset() { compare.close(); showing = '3d'; free = false; mode = 'design'; turn++; whole(); large(false); $('pictures').replaceChildren(); thumbs(); },
+  };
+}

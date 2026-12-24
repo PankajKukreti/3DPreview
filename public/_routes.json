@@ -1,0 +1,1 @@
+{ "version": 1, "include": ["/api/*", "/studio.js", "/history.js", "/products.js", "/product.js", "/backup.js", "/share.js"], "exclude": [] }

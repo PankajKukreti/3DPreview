@@ -1,0 +1,34 @@
+// link.js: opens the client page from a shared link, and keeps it up to date by itself.
+import { mount, closedPage } from './client.js';
+import { look, CSS } from './page.js';
+import { makeLoader } from '../loader.js';
+import { picture } from '../pictures.js';
+import { openStore } from '../store.js';
+const host = document.createElement('div'), cover = document.createElement('div'); for (const e of [...document.body.children]) if (e.tagName !== 'SCRIPT') e.remove(); document.documentElement.className = ''; document.body.style.cssText = 'margin:0;display:block'; document.body.append(host, cover);
+const root = cover.attachShadow({ mode: 'open' }); root.innerHTML = `<style>${look()}</style><style>${CSS}:host{z-index:60}:host(.gone){opacity:0;pointer-events:none;transition:opacity var(--soft-move)}#wait{position:fixed}</style><div id="wait"></div><div id="closed"></div>`;
+const loader = makeLoader(root.getElementById('wait')), closed = root.getElementById('closed'), wait = ms => new Promise(r => setTimeout(r, ms)), LIFE = ['main', 'next', 'use'];
+const LOAD = { title: 'Opening your designs', key: 'link', usual: 4 }; loader.start(LOAD);
+let LINK = window.CLIENT_LINK; const key = 'client-' + LINK; let mine = {}; try { mine = JSON.parse(localStorage.getItem(key)) || {}; } catch { }
+let store = null, page = null, shown = '', sheets = {};
+const idOf = p => p.id + '-v' + p.version, isOff = d => !d || d.off || d.on === false;
+const read = async () => { store ??= await openStore(); return store.get('shares/' + LINK); };
+const build = d => Promise.all(d.products.map(async p => {
+  const pics = {}, life = {}; for (const k in p.pics) (LIFE.includes(k) ? life : pics)[k] = await store.fileUrl(p.pics[k]); if (pics.angle && !p.sides) pics['3d'] = pics.front || pics['3d']; const design = await store.fileUrl(p.design), pdf = p.pdf;
+  return { ...p, date: p.date || p.sent, sides: p.sides || ['back', 'left', 'right', 'top'], thumbs: { ...p.thumbs }, pics, life, sheet: () => sheets[design] ??= picture(design), pdf: pdf ? async () => (await fetch(await store.fileUrl(pdf))).blob() : null };
+}));
+async function show(d) {
+  if (d?.moved) { LINK = d.moved; return show(await read()); }                       // the link got a better name
+  if (isOff(d)) { loader.off(); cover.className = ''; closedPage(closed, true, d?.designer || 'the designer', LINK); return; }
+  if (!d.products?.length) { closedPage(closed, false); cover.className = ''; if (!loader.on()) loader.start(LOAD); return; }                 // pictures still on their way
+  if (shown !== d.made) {
+    const list = await build(d); document.title = d.client + ' · Real 3D Preview';
+    if (page) { page.renew(list, d.client); page.say('New version'); }
+    else page = mount(host, { client: d.client, designer: d.designer, maker: d.maker, products: list, answer: p => mine[idOf(p)] || (p.status === 'approved' ? { is: 'approved', at: p.approvedOn || p.date } : null), send: async (p, a) => { if (!navigator.onLine) throw new Error('offline'); await store.set(`answers/${LINK}_${idOf(p)}`, { link: LINK, product: p.id, version: p.version, name: p.name, client: d.client, ...a }); mine = { ...mine, [idOf(p)]: a }; try { localStorage.setItem(key, JSON.stringify(mine)); } catch { } } });
+    shown = d.made;
+  }
+  closedPage(closed, false); if (loader.on()) await loader.done(); cover.className = 'gone';
+}
+for (let n = 0; ; n++) {                                           // looks again every few seconds: link on or off, and new versions
+  let ok = false; try { await show(await read()); ok = true; } catch (e) { console.warn('Trying again', e?.message); }
+  await wait(!ok ? Math.min(8000, 1000 * 1.6 ** Math.min(n, 5)) : shown ? 8000 : 3000); while (document.hidden) await wait(500);
+}

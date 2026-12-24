@@ -1,0 +1,113 @@
+// pdf.js: the client PDF. A4 landscape: 1 the product, 2 the design on its keyline, 3 the keyline only.
+import { PANELS, FLAT, BOX, LABELS, labelSpot, keyLines, rectOf } from './panels.js';
+import { shapeOf } from './shapes.js';
+import { OUTLINE } from './bottle.js';
+import { canvas, cutPanel, loadScript } from './artwork.js';
+import { fullName, SIDE_NAMES } from './sides.js';
+import { saveFile, fileName, sizeText, breathe } from './downloads.js';
+
+const INK = '#1d2320', SOFT = '#59625d', LINE = '#e9272a', GREY = '#dfe3e0';
+export const longDate = d => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+export async function savePdf(viewer, product, sheet, maker, progress) {
+  progress('Making page 1 of 3…'); await breathe();
+  await loadScript('jspdf@2.5.2/dist/jspdf.umd.min.js');
+  const pdf = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
+  const shape = shapeOf(product), S = shape.size(product.width, product) || {}, mm = (a, b) => a && b ? `${Math.round(a)} × ${Math.round(b)} ${shape.unit || 'mm'}` : '';
+  function text(t, x, y, pt, { bold, align = 'center', colour = INK } = {}) {
+    if (!t) return;
+    if (/^[\x20-\x7e\xa0-\xff]*$/.test(t)) { pdf.setFont('helvetica', bold ? 'bold' : 'normal'); pdf.setFontSize(pt); pdf.setTextColor(colour); return pdf.text(t, x, y, { align }); }
+    const c = canvas(10, 10), g = c.getContext('2d'), font = `${bold ? 700 : 400} 100px system-ui, sans-serif`;   // names in Hindi and other scripts
+    g.font = font; c.width = g.measureText(t).width + 8; c.height = 150; g.font = font; g.fillStyle = colour; g.fillText(t, 4, 108);
+    const h = pt * .3528 * 1.5, w = h * c.width / c.height; pdf.addImage(c.toDataURL('image/png'), 'PNG', align === 'center' ? x - w / 2 : align === 'right' ? x - w : x, y - h * .72, w, h);
+  }
+  const stroke = (colour, w) => { pdf.setDrawColor(colour); pdf.setLineWidth(w); };
+  function frame(section, page) {                                 // the same top and bottom on every page
+    const done = product.status === 'approved', name = product.approvedBy;
+    pdf.setFillColor(done ? '#1d9a55' : '#f08a24'); pdf.circle(13.4, 13.6, 1.4, 'F');
+    text(done ? name ? 'Approved by ' + name : 'Approved' : 'Sent for approval', 17, 14.8, 11, { bold: true, align: 'left' });
+    if (done) text(longDate(product.approvedOn || Date.now()), 17, 19.6, 9, { align: 'left', colour: SOFT });
+    text(longDate(Date.now()), 285, 14.8, 10, { align: 'right', colour: SOFT });
+    const title = `${fullName(product)} · Version ${product.version}`; pdf.setFont('helvetica', 'bold'); pdf.setFontSize(20); text(title, 148.5, 16, Math.min(20, 20 * 150 / Math.max(150, pdf.getTextWidth(title))), { bold: true });
+    text([product.company, section, sizeText(product) && `${shape.noun} size ${sizeText(product)} (W × D × H)`].filter(Boolean).join('  ·  '), 148.5, 25, 11, { colour: SOFT });
+    if (page === 1 && product.whatChanged) text('Changed in this version: ' + product.whatChanged, 148.5, 31, 9.5);
+    text('Please note: sizes are approximate. Please check a printed sample before production.', 12, 192.5, 9, { align: 'left' });
+    stroke('#c9cfcb', .15); pdf.line(12, 197, 285, 197);
+    text([maker.name && 'Designed by ' + maker.name, maker.site].filter(Boolean).join('  ·  '), 12, 202, 8.5, { align: 'left', colour: SOFT });
+    text('RGB preview, for visual presentation only. CMYK print colours may differ slightly.', 148.5, 202, 8.5, { colour: SOFT }); text(`Page ${page} of 3`, 285, 202, 8.5, { align: 'right', colour: SOFT });
+  }
+  const paper = product.look.background.none ? { colour: '#ffffff' } : undefined;
+  function cell(view, name, size, x, y, w, h, more) {
+    text(name, x + w / 2, y - 2.6, 12, { bold: true });
+    const c = viewer.draw(Math.round(w * 11.81), Math.round(h * 11.81), { view, background: paper, person: false, ...more });   // 300 dots per inch
+    pdf.addImage(c.toDataURL('image/jpeg', .94), 'JPEG', x, y, w, h, undefined, 'NONE'); stroke('#d5dad7', .15); pdf.rect(x, y, w, h);
+    text(size, x + w / 2, y + h + 4.4, 9, { colour: SOFT });
+  }
+
+  // ---------- page 1: the finished pack ----------
+  frame('Product view', 1);
+  cell('angle', SIDE_NAMES.angle, '', 12, 41, 121, 140, { person: product.look.person !== false });
+  const sides = ['front', ...(product.sides || ['back', 'left', 'right', 'top'])], n = sides.length, rows = n < 3 ? [n] : [n === 3 ? 1 : 2, n === 3 ? 2 : n - 2], real = { front: [S.w, S.h], back: [S.w, S.h], left: [S.d, S.h], right: [S.d, S.h], top: [S.w, S.top] }; let at = 0;   // only the sides with a design, filling the page
+  rows.forEach((many, row) => { const w = (146 - 4 * (many - 1)) / many, h = rows.length > 1 ? 62 : 140; for (let i = 0; i < many; i++) { const id = sides[at++]; cell(id, SIDE_NAMES[id], mm(...real[id]), 139 + i * (w + 4), 41 + row * 78, w, h); } });
+
+  // ---------- pages 2 and 3 ----------
+  progress('Making page 2 of 3…'); await breathe(); pdf.addPage(); frame('Design on keyline', 2);
+  if (shape.flat) sheets(148.5, 41, 183, true); else if (shape.label) label(22.5, 252, 110, true); else box(148.5, 36, 140, true);
+  progress('Making page 3 of 3…'); await breathe(); pdf.addPage(); frame('Keyline only', 3);
+  if (shape.flat) sheets(101, 46, 176, false); else if (shape.label) label(12, 178, 106, false); else box(96, 36, 146, false);
+  cell('angle', 'Lines on the product', '', 200, 46, 85, 104, { mode: 'keyline', background: { colour: '#f3f5f4' }, kind: 'none' });
+  // what the lines mean, under the picture of the lines, one below the other
+  const folds = product.shape !== 'can' && !shape.flat, key = [[shape.label || shape.flat ? 'Edge of the panel' : 'Edge or fold between panels', y => { stroke(LINE, .35); pdf.line(200, y, 212, y); }]];
+  if (folds) key.push([shape.label ? 'Turns the corner' : 'Folds inside', y => { stroke(LINE, .35); pdf.setLineDashPattern([1.2, .9], 0); pdf.line(200, y, 212, y); pdf.setLineDashPattern([], 0); }], [shape.label ? 'Price and batch' : 'No print', y => { pdf.setFillColor(GREY); pdf.rect(200, y - 1.8, 12, 3.6, 'F'); }]);
+  key.forEach(([name, mark], i) => { const y = 160 + i * 7; mark(y); text(name, 216, y + 1.1, 10, { align: 'left', colour: SOFT }); });
+  if (maker.blob) return pdf.output('blob');
+  await saveFile(fileName(product, 'Preview') + '.pdf', pdf.output('blob'));
+
+  // a wrap-round label, laid flat
+  function label(X0, W0, H0, art) {
+    const L = shape.label, W = Math.min(W0, H0 * L.w / L.h), H = W * L.h / L.w, X = X0 + (W0 - W) / 2, Y = art ? 50 : 110 - H / 2, s = W / L.w, curved = product.shape === 'bottle';
+    const edge = curved ? [...OUTLINE.map(([y, h]) => [L.w / 2 + h, y]), ...[...OUTLINE].reverse().map(([y, h]) => [L.w / 2 - h, y])] : [[0, 0], [L.w, 0], [L.w, L.h], [0, L.h]];
+    if (art) {
+      const c = cutPanel(shape, shape.panels[0], sheet, product.adjust, product.look.base), g = c.getContext('2d'), k = c.width / L.w;
+      g.globalCompositeOperation = 'destination-in'; g.beginPath(); for (const [x, y] of edge) g.lineTo(x * k, y * k); g.closePath(); g.fill(); g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+      pdf.addImage(c.toDataURL('image/jpeg', .94), 'JPEG', X, Y, W, H, undefined, 'NONE');
+    } else if (curved) { pdf.setFillColor(GREY); pdf.roundedRect(X + 107.2 * s, Y + 106.5 * s, 36.8 * s, 18.8 * s, 1, 1, 'F'); }
+    stroke(LINE, art ? .15 : .3); edge.forEach((q, i) => { const n = edge[(i + 1) % edge.length]; pdf.line(X + q[0] * s, Y + q[1] * s, X + n[0] * s, Y + n[1] * s); });
+    for (const [name, at, w] of L.panels) {
+      const x = X + at * s, mid = x + w * s / 2, full = /panel/.test(name) ? name : name + ' panel', y = art ? Y - 3.5 : Y + H / 2;
+      if (at) { if (curved) pdf.setLineDashPattern([1.2, .9], 0); pdf.line(x, Y, x, Y + H); pdf.setLineDashPattern([], 0); }
+      if (!art && w * s < 34) full.split(' panel')[0].split(' ').forEach((t, i, all) => text(t, mid, y - (all.length - i) * 5, 12, { bold: true })), text('panel', mid, y, 12, { bold: true }); else text(full, mid, y, 13, { bold: true });
+      text(mm(w, L.h), mid, art ? Y + H + 6 : y + 6, 10, { colour: SOFT });
+    }
+  }
+  // the booth's four panels, laid side by side
+  function sheets(cx, Y, W, art) {
+    const flat = shape.flat(product), all = Math.max(...flat.map(q => q[2] + q[4])), tidy = n => Math.round(n * 10) / 10;
+    const s = Math.min(W / all, (art ? 136 : 130) / Math.max(...flat.map(q => q[3] + q[5]))), X = cx - all * s / 2;
+    flat.forEach(([, name, x, y, w, h], i) => {
+      const a = X + x * s, b = Y + y * s; if (art) pdf.addImage(cutPanel(shape, shape.panels[i], sheet, product.adjust, product.look.base).toDataURL('image/jpeg', .93), 'JPEG', a, b, w * s, h * s, undefined, 'NONE');
+      stroke(LINE, art ? .15 : .3); pdf.rect(a, b, w * s, h * s); const mid = a + w * s / 2, size = `${tidy(w)} × ${tidy(h)} in`;
+      if (!art) { text(name, mid, b + h * s / 2, 13, { bold: true }); text(size, mid, b + h * s / 2 + 5.5, 10, { colour: SOFT }); }
+      else if (y) text(name + '  ·  ' + size, mid, b + h * s + 5, 10); else text(name + '  ·  ' + size, mid, b - 2.5, 10);
+    });
+  }
+  // a box, laid flat, with names beside it
+  function box(cx, Y, H, art) {
+    const k = product.width / BOX.w, s = H / FLAT.h, W = FLAT.w * s, X = cx - W / 2, at = ([x, y]) => [X + (x - FLAT.x) * s, Y + (y - FLAT.y) * s];
+    if (art) {
+      const R = 11.81 * 1.6 * s, flat = canvas(FLAT.w * R, FLAT.h * R), g = flat.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, flat.width, flat.height);
+      for (const p of PANELS) {
+        const [x0, y0, x1, y1] = rectOf(p); g.save(); g.beginPath(); p.pts.forEach(([x, y]) => g.lineTo((x - FLAT.x) * R, (y - FLAT.y) * R)); g.closePath(); g.clip();
+        g.drawImage(cutPanel(shape, p, sheet, product.adjust, product.look.base), (x0 - FLAT.x) * R, (y0 - FLAT.y) * R, (x1 - x0) * R, (y1 - y0) * R); g.restore();
+      }
+      pdf.addImage(flat.toDataURL('image/jpeg', .94), 'JPEG', X, Y, W, H, undefined, 'NONE');
+    } else { pdf.setFillColor(GREY); for (const p of PANELS) if (/Flap|Gusset|Tab/.test(p.id) || /^(left|right)Slope$/.test(p.id)) { const q = p.pts.map(at); pdf.lines(q.slice(1).map((v, i) => [v[0] - q[i][0], v[1] - q[i][1]]), ...q[0], [1, 1], 'F', true); } }
+    stroke(LINE, art ? .12 : .25); for (const { a, b, dash } of keyLines()) { pdf.setLineDashPattern(dash ? [1.2, .9] : [], 0); pdf.line(...at(a), ...at(b)); } pdf.setLineDashPattern([], 0);
+    for (const [id, name, side, y, sized] of LABELS) {            // names joined to their panel by a thin line
+      const spot = labelSpot(id, side), edge = at([spot.x, spot.y]), ty = at([0, y])[1], tx = cx + side * (W / 2 + 12), align = side < 0 ? 'right' : 'left';
+      stroke(SOFT, .15); pdf.setFillColor(INK); pdf.lines([[tx - side * 6 - edge[0], ty - 1.4 - edge[1]], [side * 4, 0]], ...edge); pdf.setDrawColor('#ffffff'); pdf.circle(...edge, .8, 'FD');
+      text(name, tx, ty, art ? 12 : 10, { bold: true, align }); if (sized && k) text(mm(spot.w * k, spot.h * k), tx, ty + 4.6, 9, { align, colour: SOFT });
+    }
+    if (art) text('Dashed lines mark the panels that fold inside.', 148.5, 182, 9, { colour: SOFT });
+  }
+}
