@@ -1,7 +1,7 @@
 // door.js: the door of the tool on the internet. You come in with your Google account, a friend with a link you made. Nothing of the tool is loaded before that.
 const box = document.getElementById('door'), $ = q => box.querySelector(q), ask = (path, body) => fetch('/api/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : undefined);
 let started = false; const tabs = new BroadcastChannel('r3d-door'), tell = t => { $('p').textContent = t; };
-async function enter() { box.classList.add('gone'); box.inert = true; if (!started) { started = true; await import('../studio.js'); const me = await (await ask('me')).json().catch(() => ({})); if (me.owner) (await import('./invite.js')).start(); } }
+async function enter() { box.classList.add('gone'); box.inert = true; if (!started) { started = true; await import('../studio.js'); const me = await (await ask('me')).json().catch(() => ({})); const { isOn } = await import('../parts.js'); if (me.owner && isOn('invite')) (await import('../parts/invite.js')).start(); if (isOn('install')) (await import('../parts/install.js')).start(); } }
 // a friend comes with a link you made. It works once, so it waits for a click
 const token = (location.hash.match(/^#join-([\w.-]+)$/) || [])[1];
 function invited() {

@@ -2,23 +2,25 @@
 // Your tool and the client page use this same piece, so they cannot differ. Nothing here changes unless you click it.
 import { SIDE_NAMES, facing, fullName } from './sides.js';
 import { picture } from './pictures.js';
-import { makeCompare } from './compare.js';
+import { makeCompare } from './parts/compare.js';
+import { isOn } from './parts.js';
 export const LIFE_IDS = ['main', 'next', 'use'], NAME = { ...SIDE_NAMES, '3d': 'Front', compare: 'Compare size', keyline: 'Keyline', flat: 'Flat view', main: 'Main picture', next: 'Where used', use: 'In use' };
 export const viewOf = id => id === '3d' ? 'front' : id;
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 
 // on = { product(), ids(), viewer(), live(), setMode(mode, direction), one(name, id, free), bare(side), size(), front(), say(text) }
 export function makeGallery($, on) {
-  const stage = $('gstage'), got = {}; let showing = 'angle', free = false, turn = 0, mode = 'design', tipT;
-  const life = id => LIFE_IDS.includes(id), in3d = id => on.live() && !life(id);
+  const stage = $('gstage'), got = {}; let showing = 'angle', free = false, turn = 0, mode = 'design', tipT, compare = null;
+  const beside = () => !!compare?.on(), life = id => LIFE_IDS.includes(id), in3d = id => on.live() && !life(id);
   function thumbs() {
     const p = on.product(); if (!p) return; const all = on.ids(); $('thumbs').style.setProperty('--n', all.length);
     $('thumbs').replaceChildren(...all.map(id => { const src = p.life[id] || p.thumbs[id], b = el('button', { title: NAME[id], onclick: () => show(id) }); b.setAttribute('aria-label', b.title); if (src) b.append(el('img', { src, alt: '', draggable: false })); else b.classList.add('wait'); b.dataset.id = id; return b; })); lit();
   }
   function lit() {
-    const now = life(showing) ? showing : mode !== 'design' || free ? '' : showing; for (const b of $('thumbs').children) b.setAttribute('aria-pressed', b.dataset.id === now);
-    $('mode').hidden = !on.live(); for (const b of $('mode').children) { if (b.dataset.m === 'compare') b.hidden = !on.size(); else b.setAttribute('aria-pressed', !life(showing) && b.dataset.m === mode); } stage.classList.toggle('flat', mode === 'flat' && !life(showing)); stage.classList.toggle('is3d', in3d(showing));
-    const name = mode !== 'design' && !life(showing) || free ? '' : NAME[showing]; if (name) $('sideName').textContent = name; $('sideName').classList.toggle('on', !!name);              // the name of the side you see, top left
+    const now = life(showing) ? showing : mode !== 'design' ? '' : free ? 'angle' : showing;                    // 3D view on the right and the photo on the left always agree
+    for (const b of $('thumbs').children) b.setAttribute('aria-pressed', !beside() && b.dataset.id === now);
+    $('mode').hidden = !on.live(); for (const b of $('mode').children) { if (b.dataset.m === 'compare') { b.hidden = !on.size() || !isOn('compare'); b.setAttribute('aria-pressed', beside()); } else b.setAttribute('aria-pressed', !beside() && !life(showing) && b.dataset.m === mode); } stage.classList.toggle('flat', mode === 'flat' && !life(showing)); stage.classList.toggle('is3d', in3d(showing));
+    const name = beside() || mode !== 'design' && !life(showing) ? '' : NAME[now]; if (name) $('sideName').textContent = name; $('sideName').classList.toggle('on', !!name);              // the name of the side you see, top left
   }
   // help for moving the product: only the first time, never again
   const words = () => mode === 'flat' ? 'Drag to move, scroll to zoom' : matchMedia('(pointer:coarse)').matches ? 'Drag to turn, pinch to zoom' : 'Drag to turn, scroll to zoom';
@@ -30,11 +32,11 @@ export function makeGallery($, on) {
   function put(img, small) { const old = [...$('pictures').children].filter(o => o !== img); img.className = small ? 'small' : ''; img.alt = `${fullName(on.product())}, ${NAME[showing]}`; img.draggable = false; $('pictures').append(img); void img.offsetWidth; img.classList.add('on'); setTimeout(() => { if (img.classList.contains('on') && img.isConnected) for (const o of old) o.remove(); }, life(showing) ? 520 : 0); }
   async function still(id, mine) { const p = on.product(), src = p.life[id] || p.pics?.[id], quick = p.thumbs[id] || p.life[id] || (id === 'angle' && p.cover); if (!got[src] && quick) put(el('img', { src: quick }), true); if (!src) return; got[src] ??= await picture(src); if (mine === turn && p === on.product()) put(got[src]); }
   async function show(id) {
-    const mine = ++turn, was = mode; showing = id; free = false; whole(); tip();
+    compare.close(true); const mine = ++turn, was = mode; showing = id; free = false; whole(); tip();
     if (in3d(id)) { if (was !== 'design') { mode = 'design'; on.setMode(mode, was === 'flat' ? on.viewer().direction(viewOf(id)) : undefined); } if (was !== 'flat') on.viewer().setView(viewOf(id)); lit(); on.shown?.(); return; }
     if (was !== 'design' && on.live()) { mode = 'design'; on.setMode(mode); } lit(); await still(id, mine);
   }
-  function setMode(m) { if (life(showing)) { showing = 'angle'; turn++; } if (m === mode) return lit(); const bare = on.live() && m !== 'flat' && mode !== 'flat' && on.bare(facing(on.viewer().camera())); mode = m; on.setMode(m);
+  function setMode(m) { compare.close(true); if (life(showing)) { showing = 'angle'; turn++; } if (m === mode) return lit(); const bare = on.live() && m !== 'flat' && mode !== 'flat' && on.bare(facing(on.viewer().camera())); mode = m; on.setMode(m);
     if (bare) { showing = 'angle'; free = false; on.viewer().setView('angle'); } lit();                        // a click always shows a change: from a side with no printing it turns to the corner
   }
   for (const b of $('mode').children) b.onclick = () => b.dataset.m === 'compare' ? compare.open() : b.dataset.m === 'design' ? show('angle') : setMode(b.dataset.m);            // 3D view always comes back to the same view
@@ -45,7 +47,7 @@ export function makeGallery($, on) {
   const large = open => { $('gallery').classList.toggle('large', open); whole(); }; $('grow').onclick = () => large(!$('gallery').classList.contains('large'));
   addEventListener('keydown', e => { if (e.key === 'Escape' && $('gallery').classList.contains('large')) { e.stopPropagation(); large(false); } }, true);
 
-  const compare = makeCompare($, { ...on, closed: () => show('angle') });
+  compare = makeCompare($, { ...on, closed: () => show('angle'), opened: lit });
   // what you see now, in words, for the file name
   const seen = () => mode !== 'design' && !life(showing) ? NAME[mode] : NAME[free && in3d(showing) ? facing(on.viewer().camera()) : showing];
   if ($('one')) $('one').onclick = () => on.one(seen(), showing, free || (mode !== 'design' && !life(showing)));

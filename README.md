@@ -1,5 +1,12 @@
 # Real 3D Preview
-Only the code is here, never a client's design.
-- `public` = the tool and the client page. `functions` = the small server.
-- Cloudflare Pages: no build command, output folder `public`.
-- Bindings: D1 database `DB`, KV namespace `FILES`. Variables: `ADMIN_EMAIL`, `GOOGLE_CLIENT_ID`.
+Turns a flat packaging design into a 3D product, and shares it with the client by link.
+
+**Open the tool**
+- Main address: https://3d.pankajkukreti.com
+- Spare address: https://real3dpreview.pages.dev
+
+**To update:** upload the new `public` and `functions` folders here. The site updates by itself in about a minute.
+
+Only the code is here. Designs, clients and links are never stored on GitHub.
+
+`HOW-IT-WORKS.md` says which file does what.

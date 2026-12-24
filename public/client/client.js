@@ -2,24 +2,29 @@
 import { look, CSS, BODY, ICON } from './page.js';
 import * as real from './real3d.js';
 import { cut, png, asPng, asCanvas, picture } from '../pictures.js';
-import { makeBackdrop } from '../backdrop.js';
+import { makeBackground } from '../parts/background.js';
+import { makeStore } from '../parts/onlinestore.js';
+import { hidden } from '../parts.js';
 import { makeGallery, LIFE_IDS, viewOf } from '../gallery.js';
-import { makeDownloads, makePanel } from '../panel.js';
+import { makeDownloads } from '../parts/downloads.js';
+import { makeAbout } from '../parts/about.js';
+import { makeAnswer } from '../parts/answer.js';
 import { bareSide } from '../sides.js';
 export { picture };
 const wait = ms => new Promise(r => setTimeout(r, ms)), el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }, keyOf = p => p.group || p.id;
 
 // give = { client, designer, maker, products, answer(p), send(p, a) }. A product brings: sheet(), life {id: address}, thumbs, pics, sides, pdf()
 export function mount(host, give) {
-  const root = host.shadowRoot || host.attachShadow({ mode: 'open' }); root.innerHTML = `<style>${look()}</style><style>${CSS}</style>${BODY}`; const $ = id => root.getElementById(id);
+  const root = host.shadowRoot || host.attachShadow({ mode: 'open' }); root.innerHTML = `<style>${look()}</style><style>${CSS}${hidden()}</style>${BODY}`; const $ = id => root.getElementById(id);
   let now = null, live = false, viewer = null, able = null, again = 0, checkT;
   const ids = () => ['angle', '3d', ...LIFE_IDS.filter(id => now.life[id]), ...(now.sides || []).filter(id => live || !now.pics || now.pics[id])];
   let sayT; const say = t => { $('tip').classList.remove('on'); $('say').textContent = t; $('say').classList.add('on'); clearTimeout(sayT); sayT = setTimeout(() => $('say').classList.remove('on'), 4000); };
-  const image = async id => now.life[id] ? asPng(now.life[id]) : png(backdrop.on(now.pics?.[id] ? await asCanvas(now.pics[id]) : cut(viewer, 2000, viewOf(id))));
+  const image = async id => now.life[id] ? asPng(now.life[id]) : png(backdrop.behind(now.pics?.[id] ? await asCanvas(now.pics[id]) : cut(viewer, 2000, viewOf(id))));
   const get = makeDownloads($, { product: () => now, ids, image, ready: () => !!now.pics || live, client: () => give.client, say, pdf: async () => { if (now.pdf) return now.pdf(); if (!live) throw new Error('Please wait a moment, then try again.'); const { savePdf } = await import('../pdf.js'); return savePdf(viewer, now, await now.sheet(), { ...give.maker, blob: true }, () => { }); } });
-  const gallery = makeGallery($, { product: () => now, ids, viewer: () => viewer, live: () => live, setMode: (m, dir) => viewer.setMode(m, 'closed', dir), one: (name, id, free) => get.one(name, () => free ? png(backdrop.on(cut(viewer, 2000))) : image(id)), shown: check, bare: side => bareSide(now, side), size: () => now.size, person: () => !live && now.shape === 'booth' && now.look?.person !== false, front: async () => live ? viewer.draw(1400, 1400, { view: 'front', transparent: true, person: false }) : picture(now.pics['3d']), say });
-  const backdrop = makeBackdrop($, { viewer: () => live ? viewer : null, sheet: () => now?.sheet(), changed: () => { if (LIFE_IDS.includes(gallery.showing())) gallery.show('angle'); } });
-  const panel = makePanel($, { product: () => now, answer: give.answer, send: give.send, say, designer: () => give.designer, kind: p => p.kind, size: p => p.size, date: p => p.date });
+  const gallery = makeGallery($, { product: () => now, ids, viewer: () => viewer, live: () => live, setMode: (m, dir) => viewer.setMode(m, 'closed', dir), one: (name, id, free) => get.one(name, () => free ? png(backdrop.behind(cut(viewer, 2000))) : image(id)), shown: check, bare: side => bareSide(now, side), size: () => now.size, person: () => !live && now.shape === 'booth' && now.look?.person !== false, front: async () => live ? viewer.draw(1400, 1400, { view: 'front', transparent: true, person: false }) : picture(now.pics['3d']), say });
+  const backdrop = makeBackground($, { viewer: () => live ? viewer : null, sheet: () => now?.sheet(), changed: () => { if (LIFE_IDS.includes(gallery.showing())) gallery.show('angle'); } });
+  const about = makeAbout($, { product: () => now, shape: p => p.shape, say, designer: () => give.designer, kind: p => p.kind, size: p => p.size, date: p => p.date }), answer = makeAnswer($, { product: () => now, answer: give.answer, send: give.send, say, designer: () => give.designer });
+  const shop = makeStore($, { root, product: () => now, ids, image: async id => now.life[id] || now.pics?.[id] || cut(viewer, 1200, viewOf(id)).toDataURL('image/webp', .92), closed: () => gallery.show('angle') });
   const hooks = { onLost: () => { able = live = false; gallery.reset(); gallery.still(); }, onMove: () => gallery.turned() }; real.show($('stage'), hooks);
 
   // never an empty page: if the 3D shows nothing, it is started once more, and if that fails the picture takes its place
@@ -36,8 +41,8 @@ export function mount(host, give) {
     const mates = give.products.filter(q => keyOf(q) === keyOf(now)); $('sizes').hidden = mates.length < 2; $('sizes').replaceChildren(...mates.map(q => { const b = el('button', { textContent: q.variant, onclick: () => q === now || open(q) }); b.setAttribute('aria-pressed', q === now); return b; }));
   }
   async function open(p) {
-    panel.leave(); const first = !now; now = p; live = false; if (!first) { $('page').classList.add('swap'); await wait(200); if (now !== p) return; }
-    items(); $('title').textContent = $('title').title = p.name; $('subtitle').textContent = [give.client, 'Version ' + p.version].filter(Boolean).join(' · '); gallery.reset(); backdrop.reset(); gallery.still(); get.count(); panel.fill(); $('page').classList.remove('swap'); bring(p);
+    answer.leave(); const first = !now; now = p; live = false; if (!first) { $('page').classList.add('swap'); await wait(200); if (now !== p) return; }
+    items(); $('title').textContent = $('title').title = p.name; $('subtitle').textContent = [give.client, 'Version ' + p.version].filter(Boolean).join(' · '); gallery.reset(); backdrop.reset(); gallery.still(); get.count(); about.fill(); answer.fill(); shop.fresh(); $('page').classList.remove('swap'); bring(p);
   }
   open(give.products[0]);
   return {

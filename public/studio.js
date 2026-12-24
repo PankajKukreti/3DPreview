@@ -1,32 +1,34 @@
 // studio.js: joins the screen to the box. One product is open at a time and every change saves itself.
 import { note, say, quiet, crash, Friendly } from './report.js';
 import { createViewer, DEFAULT_LOOK } from './viewer.js';
-import { makeBackdrop } from './backdrop.js';
+import { makeBackground } from './parts/background.js';
+import { makeStore } from './parts/onlinestore.js';
+import { startSettings } from './parts/settings.js';
+import { hidden } from './parts.js';
 import { VERSIONS, VERSION, NEXT } from './history.js';
 import { openStore } from './store.js';
 import { canvas, loadImage, readDesign, toBlob, wrap, nameParts } from './artwork.js';
 import { saveFile, fileName, sizeText } from './downloads.js';
 import { cut, png, asPng } from './pictures.js';
 import { makeGallery, LIFE_IDS, viewOf } from './gallery.js';
-import { makeDownloads, makePanel, PANEL, ANSWER, longDate } from './panel.js';
+import { makeDownloads } from './parts/downloads.js';
+import { makeAbout, ABOUT } from './parts/about.js';
+import { makeAnswer, ANSWER } from './parts/answer.js';
+import { longDate } from './words.js';
 import { ICON } from './icons.js';
 import { savePdf } from './pdf.js';
 import { startProducts, folderOf } from './products.js';
-import { lightDial } from './studiolight.js';
-import { SHADOWS } from './shadow.js';
 import { shapeOf } from './shapes.js';
 import { K } from './panels.js';
 import { keylineSvg } from './keyline.js';
 import { startPicker } from './picker.js';
-import { MATERIALS } from './materials.js';
-import { BOOTH as BOOTH_SIZE } from './booth.js';
 import { LIFE } from './life.js';
 import { startProductWindow, smallOf } from './product.js';
 import { makeLoader } from './loader.js';
 import { makeBackup, readBackup, putBack } from './backup.js';
 import { sidesOf, fullName, bareSide } from './sides.js';
-import { startShare } from './share.js';
-startPicker();
+import { startShare } from './parts/share.js';
+startPicker(); document.head.append(Object.assign(document.createElement('style'), { textContent: hidden() }));
 
 const $ = id => document.getElementById(id), copy = o => structuredClone(o);
 const press = (box, on) => { for (const b of $(box).querySelectorAll('button')) b.setAttribute('aria-pressed', b === on); };
@@ -102,7 +104,7 @@ async function show(moveCamera = true) {
   viewer.setShape(p.shape || 'box', p.booth); await wrap(viewer, shapeOf(p), sheet, p.adjust, p.look.base);
   viewer.setWidth(p.width); viewer.restore(copy(seeing ? lookOf(p) : p.look), photo, moveCamera || p.mode === 'flat' ? null : viewer.camera(), p.mode); await sides(p);
   const L = shapeOf(p).label, px = p.px || sheet.width; viewer.setDetail(shapeOf(p).units ? px / (.04 * (2 * (p.booth?.d || 15) + (p.booth?.w || 32))) : L ? px * 100 / L.w : px / shapeOf(p).area.w / K);
-  nameParts(viewer, p.shape || 'box', shapeOf(p), p); await makeCard(p); if (moveCamera) { gallery.reset(); backdrop.reset(); } else backdrop.apply(); fill(); $('stage').classList.remove('away');
+  nameParts(viewer, p.shape || 'box', shapeOf(p), p); await makeCard(p); if (moveCamera) { gallery.reset(); backdrop.reset(); shop.fresh(); } else backdrop.apply(); fill(); $('stage').classList.remove('away');
 }
 // what the middle and the client's panel show: the real-life pictures and a small image of every side
 let card = null; const small = {};
@@ -126,7 +128,7 @@ const openIt = p => run('Opening ' + p.name + '…', () => openProduct(p), true)
 // effects you try on Edit stay on Edit. The client sees the clean look, or the one you chose with Use for client
 const CLEAN = { light: 100, lightAngle: -30, shadow: 100, shadowKind: 'none', material: 'standard', person: false }, effects = l => Object.fromEntries(Object.keys(CLEAN).map(k => [k, l[k] ?? CLEAN[k]])), clientLook = p => ({ ...CLEAN, ...p.clientLook }), lookOf = p => ({ ...p.look, ...clientLook(p) }), same = (a, b) => Object.keys(CLEAN).every(k => a[k] === b[k]), trying = p => !same(effects(p.look), clientLook(p));
 function fillTry() { const a = !same(effects(now.look), CLEAN), b = trying(now); $('tryLook').classList.toggle('hide', !a && !b); $('lookReset').hidden = !a; $('lookUse').hidden = !b; $('lookUse').textContent = a ? 'Use for client' : 'Reset for client too'; }
-const GREY = { colour: '#e6e6e6' }, calm = p => { p.look.background = copy(GREY); p.look.pose = 'closed'; p.look.fold = 100; Object.assign(p.look, clientLook(p)); p.mode = 'design'; delete p.camera; delete p.view; };          // every product opens the same way: 3D view, front, soft grey. Nothing is kept from last time
+const GREY = { colour: '#e6e6e6' }, calm = p => { p.look.background = copy(GREY); p.look.pose = 'closed'; p.look.fold = 100; p.look.person = clientLook(p).person; p.mode = 'design'; delete p.camera; delete p.view; };          // every product opens the same way: 3D view, front, soft grey. Nothing is kept from last time
 async function openProduct(p) {
   if (p === ready) return; loading(p); if (dirty.size) await flush();
   now = p; calm(p); past = []; held = null; undoOff(); list.reveal(p); list.draw(); fillTitle();
@@ -144,8 +146,6 @@ const list = startProducts({
   products: () => products, now: () => now, open: p => openIt(p), copyOf, remove, order: () => state.folders || [], setOrder: f => { remember({ folders: f }); },
   addSize: p => win.open('size', p), rename: (p, name) => rename(p, name, p.company),
   edit: (p, job) => { job(); changed(p, false); fillTitle(); }, seeing: () => document.body.classList.contains('seeing'),
-  details, approve: p => { const yes = p.status === 'approved', job = () => Object.assign(p, yes ? { status: 'sent', approvedBy: '', approvedOn: '', ignored: answerOf(p)?.at || '' } : { status: 'approved', approvedBy: '', approvedOn: new Date().toLocaleDateString('en-CA'), approvedFrom: 'you' }); if (p === now) change(job, false, yes ? 'Approval removed' : 'Marked as approved'); else { job(); changed(p, false); say(yes ? 'Approval removed' : 'Marked as approved'); } heard(); list.draw(); if (seeing) panel.answer(); },
-  more: () => [['Download backup', () => $('backup').click()], ['Bring back from a backup', () => $('restore').click()]],
   answer: p => p.status === 'approved' ? 'approved' : answerOf(p)?.is || '',
 });
 
@@ -194,12 +194,12 @@ async function makeKeyline(p) {
   const size = sizeText(p); await saveFile(fileName(p, 'Keyline') + '.svg', new Blob([keylineSvg(p, photo, [p.company, size && `${shapeOf(p).noun} size ${size}`, 'Version ' + p.version])], { type: 'image/svg+xml' }));
 }
 
-// ---------- right: background (backdrop.js). Five choices, only for this screen ----------
-const backdrop = makeBackdrop($, { viewer: () => viewer, sheet: () => sheet, changed: () => { if (LIFE_IDS.includes(gallery.showing())) gallery.show('angle'); } });
+// ---------- right: background ----------
+const backdrop = makeBackground($, { viewer: () => viewer, sheet: () => sheet, changed: () => { if (LIFE_IDS.includes(gallery.showing())) gallery.show('angle'); } });
 
 // ---------- right: download (each button does its job and shows its own progress) ----------
 async function download(id, job) {
-  if (busy) return; const b = $(id), name = b.textContent, show = t => { b.textContent = t; if (id === 'backup') say(t, true); }; busy = true; note(name); lock(); show('Making…');
+  if (busy) return; const b = $(id), name = b.textContent, show = t => { b.textContent = t;  }; busy = true; note(name); lock(); show('Making…');
   try { while (viewer.moving()) await pause(80); await job(show); show('Downloaded ✓'); await pause(1800); }
   catch (e) { e instanceof Friendly ? say(e.message) : crash(e, () => download(id, job)); }
   show(name); busy = false; lock();
@@ -217,10 +217,13 @@ function checked(pdf) {
 // ---------- the middle, the downloads and the client's side: the same pieces as on the client's page ----------
 let seeing = false; const settle = async () => { while (viewer.moving()) await pause(80); };          // seeing: you look at what the client sees
 const gallery = makeGallery($, { product: () => card, ids, viewer: () => viewer, live: () => !!card, setMode: (m, dir) => { now.mode = m; viewer.setMode(m, now.look.pose === 'flat' ? 'closed' : now.look.pose, dir); },
-  one: (name, id, free) => get.one(name, async () => { if (LIFE_IDS.includes(id)) return asPng(card.life[id]); await settle(); const n = seeing ? 2000 : 4000; return png(backdrop.on(viewer.draw(n, n, { ...(free ? { fit: true } : { view: viewOf(id) }), transparent: true }))); }),
+  one: (name, id, free) => get.one(name, async () => { if (LIFE_IDS.includes(id)) return asPng(card.life[id]); await settle(); const n = seeing ? 2000 : +$('size').value || 4000; return png(backdrop.behind(viewer.draw(n, n, { ...(free ? { fit: true } : { view: viewOf(id) }), transparent: true }))); }),
   bare: side => bareSide(now, side), size: () => sizeText(now), front: async () => { await settle(); return viewer.draw(1400, 1400, { view: 'front', transparent: true, person: false }); }, say });
-const get = makeDownloads($, { product: () => card, ids: clientIds, ready: () => !busy && !!card, client: () => now.company, say, image: async id => { if (card.life[id]) return asPng(card.life[id]); await settle(); return png(backdrop.on(cut(viewer, 2000, viewOf(id)))); }, before: () => checked(true), pdf: async tell => { await settle(); return savePdf(viewer, now, sheet, { ...maker(), blob: true }, tell); } });
-$('clientSide').innerHTML = PANEL; $('answerSide').innerHTML = ANSWER; const panel = makePanel($, { owner: true, full: () => now, product: () => card, answer: () => now.status === 'approved' ? { is: 'approved', at: now.approvedOn || Date.now() } : answerOf(now), say, designer: () => maker().name, kind: () => shapeOf(now).name, size: () => sizeText(now), date: () => now.at || Date.now() });
+const get = makeDownloads($, { product: () => card, ids: clientIds, ready: () => !busy && !!card, client: () => now.company, say, image: async id => { if (card.life[id]) return asPng(card.life[id]); await settle(); return png(backdrop.behind(cut(viewer, 2000, viewOf(id)))); }, before: () => checked(true), pdf: async tell => { await settle(); return savePdf(viewer, now, sheet, { ...maker(), blob: true }, tell); } });
+$('clientSide').innerHTML = ABOUT; $('answerSide').innerHTML = ANSWER; const about = makeAbout($, { product: () => card, full: () => now, shape: () => now.shape, say, designer: () => maker().name, kind: () => shapeOf(now).name, size: () => sizeText(now), date: () => now.at || Date.now() });
+// Approve and Ask for a change really work here too: the answer is saved and shows on Edit at once
+const answer = makeAnswer($, { product: () => card, answer: () => now.status === 'approved' ? { is: 'approved', at: now.approvedOn || Date.now() } : answerOf(now), say, designer: () => maker().name, sent: () => 'Saved. You will see it on Edit too.', send: async (_, a) => { const p = now, id = `own_${p.id}-v${p.version}`, doc = { link: 'own', product: p.id, version: p.version, name: p.name, client: p.company, ...a }; await store.set('answers/' + id, doc); if (a.is === 'change' && p.status === 'approved') { p.status = 'sent'; changed(p, false); } hear([...answers.filter(q => q.id !== id), { ...doc, id }]); } });
+const panel = { fill() { about.fill(); answer.fill(); }, answer: () => answer.fill(), leave: () => answer.leave() };
 // two screens, one job each. Edit: make changes. Client page: check and send
 const asClient = job => { const t = trying(now) && !seeing; if (t) viewer.setLook(clientLook(now)); try { return job(); } finally { if (t) viewer.setLook(effects(now.look)); } };        // drawn with the client's look, then back at once
 let want = false, moving = false; const pressed = () => { $('edit').setAttribute('aria-pressed', !want); $('client').setAttribute('aria-pressed', want); };
@@ -231,7 +234,7 @@ async function screen(client) {
     const two = storyOf(), pics = [...$('story').children]; pics.forEach((p, i) => { p.src = two[i]; }); await Promise.all(pics.map(p => p.decode().catch(() => { }))); c.lastElementChild.textContent = 'Client page'; c.className = ''; void c.offsetWidth; c.className = 'on client'; await pause(300); swap(to); await pause(850); c.classList.remove('on'); await pause(260); } } catch (e) { console.warn(e); if (want !== seeing) swap(want); } finally { c.className = ''; toEdit.off(); moving = false; }
 }
 function swap(client) {
-  undoOff(); seeing = client; document.body.classList.toggle('seeing', seeing); backdrop.reset(); $('title').title = seeing ? now.name : now.name + '. Click to rename'; $('toolSide').hidden = seeing; $('clientSide').hidden = $('answerSide').hidden = !seeing;
+  undoOff(); seeing = client; document.body.classList.toggle('seeing', seeing); backdrop.reset(); shop.fresh(); $('title').title = seeing ? now.name : now.name + '. Click to rename'; $('toolSide').hidden = seeing; $('clientSide').hidden = $('answerSide').hidden = !seeing;
   if (trying(now)) { viewer.setLook(seeing ? clientLook(now) : effects(now.look)); if (seeing) sideImages(true); viewer.centre(); }
   panel.leave(); panel.fill(); gallery.thumbs(); gallery.show('angle'); share.box();
 }
@@ -267,13 +270,9 @@ const setPose = p => { change(() => { now.look.pose = p; now.look.fold = 100; vi
 $('open').onclick = () => { press3d(); setPose(now.look.pose === 'open' ? 'closed' : 'open'); };
 function fillPose() { const l = now.look; $('fold').value = l.fold ?? 100; $('open').classList.toggle('hide', !l.opens); $('open').textContent = l.pose === 'open' ? 'Close box' : 'Open box'; }
 
-const dragged = () => { if (!space) gallery.turned(); };
-let space = false, over = false; const hand = on => { space = on; viewer?.setHand(on); $('stage').classList.toggle('hand', on); };
-$('stage').addEventListener('pointerenter', () => { over = true; }); $('stage').addEventListener('pointerleave', () => { over = false; });
+const dragged = () => gallery.turned();
 $('stage').addEventListener('pointerdown', () => document.activeElement?.blur());
 $('stage').addEventListener('dblclick', () => viewer.centre());
-addEventListener('keydown', e => { if (e.code === 'Space' && over && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); if (!space) hand(true); } });
-addEventListener('keyup', e => { if (e.code === 'Space' && space) { e.preventDefault(); hand(false); } }); addEventListener('blur', () => space && hand(false));
 
 // ---------- version and what's new ----------
 $('versionName').textContent = 'Version history · ' + VERSION.split(' ')[0];
@@ -283,53 +282,12 @@ const news = on => { $('news').classList.toggle('on', on); $('news').inert = !on
 $('versionName').onclick = () => news(true); $('newsClose').onclick = () => news(false);
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('news').inert) news(false); });
 
-// ---------- more settings ----------
-const number = (id, job, picture = true, name) => { $(id).onchange = e => { const i = e.target, lo = i.min === '' ? -5000 : +i.min, hi = i.max === '' ? 5000 : +i.max; if (i.value === '' || !isFinite(+i.value)) return fill(); i.value = Math.min(hi, Math.max(lo, +i.value)); if (job) change(() => job(+i.value), picture, name); }; };
-for (const id of ['light', 'shadow']) number(id, n => { now.look[id] = n; viewer.setLook({ [id]: n }); }, true, id === 'light' ? 'Light changed' : 'Shadow changed');
-$('capColour').oninput = e => change(() => { now.look.capColour = e.target.value; viewer.setLook({ capColour: e.target.value }); }, true, 'Cap colour changed');
-$('base').oninput = e => { change(() => { now.look.base = e.target.value; viewer.setLook({ base: e.target.value }); }, true, 'Base colour changed'); clearTimeout(number.t); number.t = setTimeout(() => wrap(viewer, shapeOf(now), sheet, now.adjust, now.look.base), 250); };
-for (const k of ['w', 'd', 'h', 'c']) $('booth_' + k).onchange = e => {     // the booth's real size
-  const s = { ...BOOTH_SIZE, ...now.booth }, v = Math.round(+e.target.value * 10) / 10; if (!v || busy) return fill(); s[k] = Math.min(+e.target.max, Math.max(+e.target.min, v)); if (k === 'w') s.hw = Math.max(10, s.w - 2); s.h = Math.max(s.h, s.c + s.hh + 8);
-  run('Changing the size…', async () => { change(() => { now.booth = s; }, true, 'Size changed'); await show(); });
-};
-$('person').onchange = e => change(() => { now.look.person = e.target.checked; viewer.setLook({ person: e.target.checked }); viewer.centre(); }, false, e.target.checked ? 'Person shown' : 'Person hidden');
-$('board').onchange = e => change(() => { now.look.board = e.target.value; viewer.setLook({ board: e.target.value }); }, true, 'Board changed');
-$('cap').onchange = e => change(() => { now.look.cap = e.target.checked; viewer.setLook({ cap: e.target.checked }); }, true, e.target.checked ? 'Cap shown' : 'Cap hidden');
-$('opens').onchange = e => { change(() => { now.look.opens = e.target.checked; }, false, ''); if (!now.look.opens && now.look.pose === 'open') setPose('closed'); fillPose(); };
-number('fold', n => { now.look.pose = n === 100 ? 'closed' : 'part'; now.look.fold = n; press3d(); viewer.setFold(n); fillPose(); }, false, 'Fold changed');
-const MM = 25.4 / 72;                                             // the design is measured in points inside, in mm on the screen
-for (const id of ['dx', 'dy', 'scale']) number(id, n => { now.adjust[id] = id === 'scale' ? n : n / MM; wrap(viewer, shapeOf(now), sheet, now.adjust, now.look.base); }, true, id === 'scale' ? 'Design size changed' : 'Design moved');
-number('size');
-for (const [id, name] of SHADOWS) { const b = el('button', { textContent: name, onclick: () => { change(() => { now.look.shadowKind = id; viewer.setLook({ shadowKind: id }); viewer.centre(); }, true, 'Shadow changed'); fillShadow(); } }); b.dataset.s = id; $('shadows').append(b); }
-const dial = lightDial($('dial'), a => change(() => { now.look.lightAngle = a; viewer.setLook({ lightAngle: a }); }, true, 'Light moved'));
-const fillShadow = () => { const k = now.look.shadowKind || 'none'; press('shadows', $('shadows').querySelector(`[data-s=${k}]`)); $('shadowBox').classList.toggle('hide', k === 'none'); };
-$('lookReset').onclick = () => { change(() => { Object.assign(now.look, CLEAN); viewer.setLook({ ...CLEAN }); viewer.centre(); }, true, 'Effects reset'); fill(); };
-$('lookUse').onclick = () => { change(() => { now.clientLook = effects(now.look); }, false, 'The client sees this look now'); fill(); sideImages(true); };
-let oldLooks = null; const LOOK = ['light', 'lightAngle', 'shadow', 'shadowKind'], mates = () => products.filter(p => !p.deleted && p !== now && folderOf(p) === folderOf(now));
-const fillLook = () => { const n = mates().length; $('useLook').disabled = !n && !oldLooks; $('useLook').textContent = oldLooks ? 'Put the old looks back' : n ? `Use this look for the whole folder (${n + 1})` : 'Only one product in this folder'; };
-$('useLook').onclick = () => {
-  if (oldLooks) { for (const [p, l] of oldLooks) { p.look = l; changed(p, false); } oldLooks = null; fillLook(); return say('The old looks are back.'); }
-  oldLooks = mates().map(p => [p, copy(p.look)]); for (const [p] of oldLooks) { for (const k of LOOK) p.look[k] = copy(now.look[k]); changed(p, false); } say(`Done. ${oldLooks.length} more in this folder now have this look.`); fillLook();
-};
 $('approvedBy').onchange = e => change(() => { now.approvedBy = e.target.value.trim(); }, false, 'Name changed');
 
 const maker = () => state.maker || MAKER;
-for (const [id, key] of [['maker', 'name'], ['site', 'site']]) $(id).onchange = async e => { $('saved').textContent = 'Saving…'; try { await remember({ maker: { ...maker(), [key]: e.target.value.trim() } }); $('saved').textContent = savedText(); } catch (x) { crash(x); } };
-
-function fill() {                                                 // put the open product's values on the screen
-  const p = now, l = p.look; oldLooks = null;
-  for (const id of ['light', 'shadow', 'base', 'capColour', 'board']) $(id).value = l[id];
-  $('cap').checked = l.cap; $('opens').checked = l.opens; for (const id of ['dx', 'dy', 'scale']) $(id).value = id === 'scale' ? p.adjust[id] : Math.round(p.adjust[id] * MM * 10) / 10; $('foldBox').classList.toggle('hide', !l.opens);
-  if (!$('size').value) $('size').value = 4000;
-  const can = (p.shape || 'box') !== 'box'; for (const e of document.querySelectorAll('.only-box')) e.classList.toggle('hide', can); const booth = p.shape === 'booth';
-  for (const e of document.querySelectorAll('.only-booth')) e.classList.toggle('hide', !booth); for (const e of document.querySelectorAll('.no-booth')) e.classList.toggle('hide', booth); $('person').checked = l.person !== false; const size = { ...BOOTH_SIZE, ...p.booth }; for (const k of ['w', 'd', 'h', 'c']) $('booth_' + k).value = size[k];
-  $('sizeNote').textContent = can ? shapeOf(p).noun + ' size: ' + sizeText(p) + (p.shape === 'bottle' ? ', measured from photos.' : p.shape === 'booth' ? '. Change it below.' : ', from the keyline.') : p.width ? 'Box size: ' + sizeText(p) + ', worked out from the keyline.' : 'If you know the box width, type it here. It is not needed.';
-  $('maker').value = maker().name; $('site').value = maker().site; dial(l.lightAngle); fillMaterial(); fillShadow(); fillTry(); fillLook(); fillPose(); fillTitle(); list.draw(); get.count(); if (seeing) panel.fill(); share.box();
-}
-const fillMaterial = () => press('materials', $('materials').querySelector(`[data-m=${now.look.material || 'standard'}]`));
-const balls = (box, job) => { for (const [id, name] of MATERIALS) { const ball = el('i'), b = el('button', { onclick: () => job(id) }, ball, el('span', { textContent: name })); ball.dataset.b = b.dataset.m = id; $(box).append(b); } };
-balls('materials', id => { change(() => { now.look.material = id; now.clientLook = { ...now.clientLook, material: id }; viewer.setLook({ material: id }); }, true, 'Finish changed'); fillMaterial(); });
-
+function fill() { settings.fill(); fillPose(); fillTitle(); list.draw(); get.count(); if (seeing) panel.fill(); share.box(); }                    // put the open product's values on the screen
+const settings = startSettings({ now: () => now, viewer: () => viewer, sheet: () => sheet, busy: () => busy, products: () => products, change, changed, run, show, say, crash, sideImages, remember, maker, effects, CLEAN, fillTry, press3d, setPose, fillPose, lit: () => gallery.lit() });
+const shop = makeStore($, { product: () => ({ ...card, shape: now.shape, company: now.company, kind: shapeOf(now).name, size: sizeText(now) }), ids: clientIds, image: async id => card.life[id] || cut(viewer, 1200, viewOf(id)).toDataURL('image/webp', .92), closed: () => gallery.show('angle') });
 
 // ---------- one tab at a time: the newest one works, the older one waits ----------
 let line = null; try { line = new BroadcastChannel('packstudio-tab'); } catch { }
@@ -350,12 +308,7 @@ $('restoreFile').onchange = e => { const f = e.target.files[0]; e.target.value =
   if (!now && n) { await flush(); location.reload(); return new Promise(() => { }); } list.draw(); return n ? `${n} product${n > 1 ? 's' : ''} brought back. The others were not touched.` : 'Nothing is missing. All the products in this backup are already here.';
 }); };
 function remindBackup() { const from = state.backupAt || state.backupFrom; if (!from) { remember({ backupFrom: Date.now() }).catch(() => { }); } const days = from ? Math.floor((Date.now() - from) / 864e5) : 0; $('remind').classList.toggle('hide', days < 7); $('remindText').textContent = state.backupAt ? `Last backup: ${days} days ago` : 'No backup yet'; }
-$('remindGo').onclick = () => { $('backup').click(); };
-
-// ---------- product details: finish, colours and size. Opened from the three dots of a product ----------
-async function details(p) { if (p !== now) { if (!await openIt(p)) return; } fill(); $('detailsName').textContent = fullName(now); $('boxWidth').value = now.width || ''; $('details').inert = false; $('details').classList.add('on'); }
-{ const shut = () => { $('details').classList.remove('on'); $('details').inert = true; }; $('detailsClose').onclick = $('detailsDone').onclick = shut; $('details').onclick = e => { if (e.target === $('details')) shut(); }; $('details').onkeydown = e => { if (e.key === 'Escape' && $('picker').hidden) shut(); };
-  $('boxWidth').onchange = e => { const w = Math.max(0, Math.min(3000, +e.target.value || 0)); change(() => { now.width = w; viewer.setWidth(w); nameParts(viewer, 'box', shapeOf(now), now); }, false, w ? 'Size added' : 'Size removed'); fill(); gallery.lit(); }; }
+$('remindGo').onclick = () => { $('moreSet').open = $('backupSet').open = true; $('backupSet').scrollIntoView({ behavior: 'smooth' }); $('backup').click(); };
 
 // ---------- start ----------
 async function start() {

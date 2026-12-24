@@ -142,7 +142,7 @@ export function createViewer(host, { look = {}, maxTexture = innerWidth < 800 ? 
   const fitDistance = (b, aspect = camera.aspect) => {
     const s = b.getSize(new THREE.Vector3()), t = Math.tan(camera.fov * Math.PI / 360);
     const far = mode !== 'flat' && isRound() && solid().reach?.() || 0, wide = Math.max(Math.hypot(s.x, s.z) * .5, far), tall = s.y * .5 + wide * .22;
-    return Math.max(tall / t, (far ? far * 1.3 : wide) / (t * aspect)) * (client && !far ? 1.04 : 1.2) + wide * (client && !far ? .3 : .4);
+    return Math.max(tall / t, (far ? far * 1.3 : wide) / (t * aspect)) * (client && !far ? 1.14 : 1.2) + wide * .4;
   };
   const withLabels = b => { if (isRound()) b.max.y += solid().head; else { b.min.x -= 2.35; b.max.x += 2.35; } return b; };
   function moveCamera(dir, instant, folds, delay = 0) {          // glide to a direction, framed on the box

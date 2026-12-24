@@ -1,7 +1,7 @@
 // sides.js: the names of the sides, which side faces you, and which sides have a design on them. Used by every screen, the pictures and the PDF.
 import { shapeOf } from './shapes.js';
 import { rectOf } from './panels.js';
-export const SIDE_NAMES = { front: 'Front', angle: 'Front and side', back: 'Back', left: 'Left side', right: 'Right side', top: 'Top' };
+export const SIDE_NAMES = { front: 'Front', angle: '3D view', back: 'Back', left: 'Left side', right: 'Right side', top: 'Top' };
 export const fullName = p => [p.name, p.variant].filter(Boolean).join(' ');
 
 export function facing({ p, t }) {                                 // which side is facing right now

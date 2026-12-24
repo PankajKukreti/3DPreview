@@ -25,8 +25,6 @@ export function startProducts(ask) {
   document.addEventListener('pointerdown', e => { if (!e.target.closest('#menu') && !e.target.closest('.dots')) closeMenu(); }); addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
   const dots = (name, items) => { const b = el('button', { className: 'dots', textContent: '⋯', title: 'More', onclick: e => { e.stopPropagation(); menu(b, items()); } }); b.setAttribute('aria-label', 'More for ' + name); return b; };
 
-  $('listHead').append(dots('my products', ask.more));
-
   function field(value, label, done) {
     const i = el('input', { value, maxLength: 60, placeholder: label }); let over = false; i.setAttribute('aria-label', label);
     const end = ok => { if (over) return; over = true; renaming = null; const v = i.value.trim(); if (ok && v && v !== value) done(v); draw(); };
@@ -56,7 +54,7 @@ export function startProducts(ask) {
     const all = mates(p), many = all.length > 1, now = ask.now(), on = all.includes(now), shown = on ? now : p, says = told(all), li = el('li', { className: 'card' + (on ? ' on' : '') + says }); li.dataset.id = shown.id;
     if (renaming === p) { li.append(field(p.name, 'Product name', v => ask.rename(p, v))); return [li]; }
     const b = el('button', { className: 'item', title: WORDS[says] || (only() ? '' : 'Double-click to rename, drag to change the order'), onclick: () => { if (!on) ask.open(p); }, ondblclick: () => rename(p) }, el('img', { src: shown.thumb || PLAIN, alt: '', draggable: false }), el('span', {}, el('b', { textContent: p.name }), ...(many ? [all.length + ' variants'] : [shapeOf(p).name, sizeText(p)]).filter(Boolean).map(t => el('small', { textContent: t })))); if (on) b.setAttribute('aria-current', 'true');
-    const d = dots(p.name, () => [['Rename', () => { renaming = p; draw(); }], ['Product details', () => ask.details(shown)], [ask.answer(shown) === 'approved' ? 'Remove approval' : 'Mark as approved', () => ask.approve(shown)], ['Make a copy', () => ask.copyOf(p)], ...(leads(live()).length > 1 ? [[many ? 'Delete with all variants' : 'Delete', () => ask.remove(p), 1]] : [])]);
+    const d = dots(p.name, () => [['Rename', () => { renaming = p; draw(); }], ['Make a copy', () => ask.copyOf(p)], ...(leads(live()).length > 1 ? [[many ? 'Delete with all variants' : 'Delete', () => ask.remove(p), 1]] : [])]);
     li.append(b); if (!only()) { li.append(d); dragged(li, p); } landing(li, x => x.id && groupOf(x) === groupOf(p) && folderOf(x) === folderOf(p), (x, below) => place(x, p, below)); if (!on || (only() && !many)) return [li];
     const kids = el('li', { className: 'sizes' + says }, ...(many ? all : []).flatMap(q => {
       if (renaming === q.id) return field(q.variant, 'Variant', v => ask.edit(q, () => { q.variant = v; }));

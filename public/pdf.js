@@ -103,7 +103,11 @@ export async function savePdf(viewer, product, sheet, maker, progress) {
       pdf.addImage(flat.toDataURL('image/jpeg', .94), 'JPEG', X, Y, W, H, undefined, 'NONE');
     } else { pdf.setFillColor(GREY); for (const p of PANELS) if (/Flap|Gusset|Tab/.test(p.id) || /^(left|right)Slope$/.test(p.id)) { const q = p.pts.map(at); pdf.lines(q.slice(1).map((v, i) => [v[0] - q[i][0], v[1] - q[i][1]]), ...q[0], [1, 1], 'F', true); } }
     stroke(LINE, art ? .12 : .25); for (const { a, b, dash } of keyLines()) { pdf.setLineDashPattern(dash ? [1.2, .9] : [], 0); pdf.line(...at(a), ...at(b)); } pdf.setLineDashPattern([], 0);
+    // on the empty keyline the main panels carry their own name inside, the same words as on the 3D beside it
+    const INSIDE = { front: 'Front panel', back: 'Back panel', left: 'Left side', right: 'Right side', top: 'Top panel' };
+    if (!art) for (const p of PANELS) if (INSIDE[p.id]) { const [x0, y0, x1, y1] = rectOf(p), [cx0, cy0] = at([(x0 + x1) / 2, (y0 + y1) / 2]); text(INSIDE[p.id], cx0, cy0 + 1.4, p.id === 'top' ? 10 : p.id === 'left' || p.id === 'right' ? 9 : 15, { bold: true }); }
     for (const [id, name, side, y, sized] of LABELS) {            // names joined to their panel by a thin line
+      if (!art && INSIDE[id]) continue;
       const spot = labelSpot(id, side), edge = at([spot.x, spot.y]), ty = at([0, y])[1], tx = cx + side * (W / 2 + 12), align = side < 0 ? 'right' : 'left';
       stroke(SOFT, .15); pdf.setFillColor(INK); pdf.lines([[tx - side * 6 - edge[0], ty - 1.4 - edge[1]], [side * 4, 0]], ...edge); pdf.setDrawColor('#ffffff'); pdf.circle(...edge, .8, 'FD');
       text(name, tx, ty, art ? 12 : 10, { bold: true, align }); if (sized && k) text(mm(spot.w * k, spot.h * k), tx, ty + 4.6, 9, { align, colour: SOFT });
