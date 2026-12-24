@@ -9,6 +9,7 @@ export const PARTS = {
   store:        { on: true, file: 'parts/onlinestore.js', shows: ['#storeLine'] },
   colourNote:   { on: true, file: 'index.html',           shows: ['#printNote'] },
   sideName:     { on: true, file: 'gallery.js',           shows: ['#sideName'] },
+  waiting:      { on: true, file: 'parts/waiting.js',     shows: ['#changeTab'] },
   share:        { on: true, file: 'parts/share.js',       shows: ['#share'] },
   moreSettings: { on: true, file: 'parts/settings.js',    shows: ['#moreSet'] },
   invite:       { on: true, file: 'parts/invite.js',      shows: ['#inviteOpen'] },

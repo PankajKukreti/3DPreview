@@ -40,7 +40,7 @@ export function makeGallery($, on) {
     if (bare) { showing = 'angle'; free = false; on.viewer().setView('angle'); } lit();                        // a click always shows a change: from a side with no printing it turns to the corner
   }
   for (const b of $('mode').children) b.onclick = () => b.dataset.m === 'compare' ? compare.open() : b.dataset.m === 'design' ? show('angle') : setMode(b.dataset.m);            // 3D view always comes back to the same view
-  let g = null; stage.addEventListener('pointerdown', e => { if (e.target.closest('button') || in3d(showing)) return; g = { x: e.clientX, y: e.clientY, a: near.x, b: near.y, far: 0 }; if (near.z > 1) stage.setPointerCapture(e.pointerId); });
+  let g = null; stage.addEventListener('pointerdown', e => { if (e.target.closest('button') || beside() || in3d(showing)) return; g = { x: e.clientX, y: e.clientY, a: near.x, b: near.y, far: 0 }; if (near.z > 1) stage.setPointerCapture(e.pointerId); });
   stage.addEventListener('pointermove', e => { if (!g) return; g.far = Math.max(g.far, Math.hypot(e.clientX - g.x, e.clientY - g.y)); if (near.z > 1) { $('pictures').classList.add('held'); near.x = g.a + e.clientX - g.x; near.y = g.b + e.clientY - g.y; place(); } });
   stage.addEventListener('pointerup', e => { const q = g; g = null; $('pictures').classList.remove('held'); if (!q || q.far > 6) return; if (!$('gallery').classList.contains('large')) return large(true); const r = stage.getBoundingClientRect(), k = 1.8; Object.assign(near, near.z > 1 ? { z: 1, x: 0, y: 0 } : { z: k, x: (r.left + r.width / 2 - e.clientX) * (k - 1), y: (r.top + r.height / 2 - e.clientY) * (k - 1) }); place(); });
   stage.addEventListener('pointercancel', () => { g = null; });
@@ -49,8 +49,8 @@ export function makeGallery($, on) {
 
   compare = makeCompare($, { ...on, closed: () => show('angle'), opened: lit });
   // what you see now, in words, for the file name
-  const seen = () => mode !== 'design' && !life(showing) ? NAME[mode] : NAME[free && in3d(showing) ? facing(on.viewer().camera()) : showing];
-  if ($('one')) $('one').onclick = () => on.one(seen(), showing, free || (mode !== 'design' && !life(showing)));
+  const seen = () => beside() ? NAME.compare : mode !== 'design' && !life(showing) ? NAME[mode] : NAME[free && in3d(showing) ? facing(on.viewer().camera()) : showing];
+  if ($('one')) $('one').onclick = () => on.one(seen(), showing, beside() ? compare.picture : free || (mode !== 'design' && !life(showing)));
   return {
     thumbs, lit, show, setMode, tip, firstTip, large, still: () => still(showing, turn), mode: () => mode, showing: () => showing, plain: () => in3d(showing),
     turned() { if (!free) { free = true; lit(); } tip(); },         // you turned it by hand: no side is lit, and nothing else changes

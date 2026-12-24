@@ -3,6 +3,7 @@ import { note, say, quiet, crash, Friendly } from './report.js';
 import { createViewer, DEFAULT_LOOK } from './viewer.js';
 import { makeBackground } from './parts/background.js';
 import { makeStore } from './parts/onlinestore.js';
+import { makeWaiting } from './parts/waiting.js';
 import { startSettings } from './parts/settings.js';
 import { hidden } from './parts.js';
 import { VERSIONS, VERSION, NEXT } from './history.js';
@@ -146,7 +147,7 @@ const list = startProducts({
   products: () => products, now: () => now, open: p => openIt(p), copyOf, remove, order: () => state.folders || [], setOrder: f => { remember({ folders: f }); },
   addSize: p => win.open('size', p), rename: (p, name) => rename(p, name, p.company),
   edit: (p, job) => { job(); changed(p, false); fillTitle(); }, seeing: () => document.body.classList.contains('seeing'),
-  answer: p => p.status === 'approved' ? 'approved' : answerOf(p)?.is || '',
+  answer: p => p.status === 'approved' ? 'approved' : isDone(p) ? '' : answerOf(p)?.is || '',
 });
 
 function rename(p, name, company) { const set = () => { for (const q of whole(p)) { q.name = name; q.company = company; if (q !== now) changed(q, false); } }; whole(p).includes(now) ? change(set, false, 'Name changed') : set(); list.reveal(p); list.draw(); fillTitle(); if (now) { card && (card.name = now.name); share.box(); } }
@@ -169,7 +170,7 @@ const win = startProductWindow({
   details: (p, more) => { const set = () => Object.assign(p, more); if (p !== now) { set(); return changed(p, false); } change(set, false, 'Details changed'); viewer.setWidth(p.width); nameParts(viewer, p.shape || 'box', shapeOf(p), p); card.whatChanged = p.whatChanged; fill(); gallery.lit(); },
   keyline: async p => { try { await makeKeyline(p); } catch (e) { say(e instanceof Friendly ? e.message : 'The keyline could not download. Please try again.'); } }, finish: (d, from) => finish(d, from),
 });
-$('add').onclick = () => win.open('new'); $('update').onclick = () => win.open('update', now);
+$('add').onclick = () => win.open('new'); $('update').onclick = () => win.open('update', now); $('heard').querySelector('.done').onclick = e => { if (e.currentTarget.classList.contains('no')) $('update').click(); };          // the next step after a change is the corrected design
 const setLife = (p, more, art) => { p.life = { ...(p.life || madeFrom(p)?.life || {}), ...more }; p.lifeFor = { ...p.lifeFor, ...Object.fromEntries(Object.keys(more).map(k => [k, art])) }; };
 function finish(d, from) {
   if (d.kind === 'update') return run('Updating the design…', async () => {
@@ -217,7 +218,7 @@ function checked(pdf) {
 // ---------- the middle, the downloads and the client's side: the same pieces as on the client's page ----------
 let seeing = false; const settle = async () => { while (viewer.moving()) await pause(80); };          // seeing: you look at what the client sees
 const gallery = makeGallery($, { product: () => card, ids, viewer: () => viewer, live: () => !!card, setMode: (m, dir) => { now.mode = m; viewer.setMode(m, now.look.pose === 'flat' ? 'closed' : now.look.pose, dir); },
-  one: (name, id, free) => get.one(name, async () => { if (LIFE_IDS.includes(id)) return asPng(card.life[id]); await settle(); const n = seeing ? 2000 : +$('size').value || 4000; return png(backdrop.behind(viewer.draw(n, n, { ...(free ? { fit: true } : { view: viewOf(id) }), transparent: true }))); }),
+  one: (name, id, free) => get.one(name, async () => { if (free?.call) return png(backdrop.behind(await free())); if (LIFE_IDS.includes(id)) return asPng(card.life[id]); await settle(); const n = seeing ? 2000 : +$('size').value || 4000; return png(backdrop.behind(viewer.draw(n, n, { ...(free ? { fit: true } : { view: viewOf(id) }), transparent: true }))); }),
   bare: side => bareSide(now, side), size: () => sizeText(now), front: async () => { await settle(); return viewer.draw(1400, 1400, { view: 'front', transparent: true, person: false }); }, say });
 const get = makeDownloads($, { product: () => card, ids: clientIds, ready: () => !busy && !!card, client: () => now.company, say, image: async id => { if (card.life[id]) return asPng(card.life[id]); await settle(); return png(backdrop.behind(cut(viewer, 2000, viewOf(id)))); }, before: () => checked(true), pdf: async tell => { await settle(); return savePdf(viewer, now, sheet, { ...maker(), blob: true }, tell); } });
 $('clientSide').innerHTML = ABOUT; $('answerSide').innerHTML = ANSWER; const about = makeAbout($, { product: () => card, full: () => now, shape: () => now.shape, say, designer: () => maker().name, kind: () => shapeOf(now).name, size: () => sizeText(now), date: () => now.at || Date.now() });
@@ -252,13 +253,17 @@ function lifeOf(p) {
 }
 let answers = []; const answerOf = p => answers.filter(q => q.product === p.id && q.is && (q.version || 1) === p.version).sort((x, y) => x.at < y.at ? 1 : -1)[0];
 share = startShare({ lookOf, now: () => now, products: () => products.filter(p => !p.deleted), store: () => store, sheetOf: p => getSheet(p), sides, maker: () => maker(), lifeOf, fileUrl, say, seeing: () => seeing, draw: () => list.draw(), loader: makeLoader($('wait')), busy: () => busy || win.isOpen() || paused, shape: shapeOf, size: sizeText, answer: q => answerOf(q) });
-function heard() {                                                // the approval, in one place: green when approved, yellow when a change is asked
-  const a = now && answerOf(now), yes = now?.status === 'approved', no = !yes && a?.is === 'change'; $('heard').classList.toggle('hide', !yes && !no); $('agree').hidden = yes; if (!yes && !no) return;
-  $('heard').querySelector('.done').className = 'done ' + (yes ? 'yes' : 'no'); $('heardMark').innerHTML = yes ? ICON.tick : ICON.note; $('heardWhat').textContent = yes ? 'Approved' : 'Client wants a change'; $('heardSaid').textContent = yes ? longDate(now.approvedOn || Date.now()) : [a.said, longDate(a.at)].filter(Boolean).join('\n'); $('heardUndo').hidden = !yes; $('heardBy').hidden = !yes; $('approvedBy').value = now.approvedBy || '';
+// a change you marked as done is finished. If the client writes again, it is new and shows again
+const isDone = p => { const a = answerOf(p); return a?.is === 'change' && a.at === p.doneAt; };
+const approvedNew = p => p.status === 'approved' && p.approvedFrom === 'client' && answerOf(p)?.is === 'approved' && answerOf(p).at !== p.doneAt, changeNew = p => p.status !== 'approved' && answerOf(p)?.is === 'change' && !isDone(p);
+const waiting = makeWaiting($, { now: () => now, open: p => openIt(p), yes: approvedNew, waiting: () => products.filter(p => !p.deleted && (changeNew(p) || approvedNew(p))).sort((x, y) => approvedNew(x) - approvedNew(y) || (answerOf(x).at < answerOf(y).at ? 1 : -1)), done: p => { const at = p.at, yes = approvedNew(p); change(() => { p.doneAt = answerOf(p).at; }, false, yes ? 'Seen' : 'Marked as done'); p.at = at; heard(); list.draw(); } });
+function heard() { waiting.draw();                                                // the approval, in one place: green when approved, yellow when a change is asked
+  const a = now && answerOf(now), yes = now?.status === 'approved', no = !yes && a?.is === 'change' && !isDone(now); $('heard').classList.toggle('hide', !yes && !no); $('agree').hidden = yes; if (!yes && !no) return;
+  $('heard').querySelector('.done').className = 'done ' + (yes ? 'yes' : 'no'); $('heardMark').innerHTML = yes ? ICON.tick : ICON.note; $('heardWhat').textContent = yes ? 'Approved' : 'Client wants a change'; $('heardSaid').textContent = yes ? longDate(now.approvedOn || Date.now()) : a.said ? `“${a.said}”` : ''; $('heardWhere').hidden = $('heardNext').hidden = !no; if (no) $('heardWhere').textContent = [now.company, fullName(now), 'Version ' + now.version].filter(Boolean).join(' · ') + '\n' + longDate(a.at) + ', ' + new Date(a.at).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }); $('heardUndo').hidden = !yes; $('heardBy').hidden = !yes; $('approvedBy').value = now.approvedBy || '';
 }
 function hear(all) {                                              // the client's answer fills the approval by itself
   answers = all; for (const p of products) { const a = answerOf(p); if (!a || a.at === p.ignored) continue;
-    if (a.is === 'approved' && p.status !== 'approved') { Object.assign(p, { status: 'approved', approvedBy: a.client || p.company, approvedOn: a.at.slice(0, 10), approvedFrom: 'client' }); changed(p, false); } if (a.is === 'change' && p.status === 'approved' && p.approvedFrom === 'client') { p.status = 'sent'; changed(p, false); } }
+    if (a.is === 'approved' && p.status !== 'approved') { Object.assign(p, { status: 'approved', approvedBy: a.client || p.company, approvedOn: new Date(a.at).toLocaleDateString('en-CA'), approvedFrom: 'client' }); changed(p, false); } if (a.is === 'change' && p.status === 'approved' && p.approvedFrom === 'client') { p.status = 'sent'; changed(p, false); } }
   heard(); list.draw(); if (seeing) panel.answer();
 }
 $('agree').onclick = () => { change(() => Object.assign(now, { status: 'approved', approvedBy: now.approvedBy || '', approvedOn: new Date().toLocaleDateString('en-CA'), approvedFrom: 'you' }), false, 'Marked as approved'); heard(); list.draw(); };
@@ -275,7 +280,7 @@ $('stage').addEventListener('pointerdown', () => document.activeElement?.blur())
 $('stage').addEventListener('dblclick', () => viewer.centre());
 
 // ---------- version and what's new ----------
-$('versionName').textContent = 'Version history · ' + VERSION.split(' ')[0];
+window.VERSION_NAME = VERSION; $('versionName').innerHTML = ICON.clock + '<span></span>'; $('versionName').lastChild.textContent = 'Version history · ' + VERSION.split(' ')[0]; $('signOut').innerHTML = ICON.leave + '<span>Sign out</span>';
 $('newsList').append(...VERSIONS.map(v => el('div', {}, el('h3', { textContent: v.name }), el('p', { className: 'note', style: 'margin:0', textContent: v.why }), el('ul', {}, ...v.changes.map(c => el('li', { textContent: c }))))));
 $('newsNext').querySelector('ol').append(...NEXT.map(t => el('li', { textContent: t })));
 const news = on => { $('news').classList.toggle('on', on); $('news').inert = !on; if (on) $('newsClose').focus(); else $('versionName').focus(); };
@@ -287,7 +292,10 @@ $('approvedBy').onchange = e => change(() => { now.approvedBy = e.target.value.t
 const maker = () => state.maker || MAKER;
 function fill() { settings.fill(); fillPose(); fillTitle(); list.draw(); get.count(); if (seeing) panel.fill(); share.box(); }                    // put the open product's values on the screen
 const settings = startSettings({ now: () => now, viewer: () => viewer, sheet: () => sheet, busy: () => busy, products: () => products, change, changed, run, show, say, crash, sideImages, remember, maker, effects, CLEAN, fillTry, press3d, setPose, fillPose, lit: () => gallery.lit() });
-const shop = makeStore($, { product: () => ({ ...card, shape: now.shape, company: now.company, kind: shapeOf(now).name, size: sizeText(now) }), ids: clientIds, image: async id => card.life[id] || cut(viewer, 1200, viewOf(id)).toDataURL('image/webp', .92), closed: () => gallery.show('angle') });
+const shop = makeStore($, { product: () => ({ ...card, shape: now.shape, company: now.company, kind: shapeOf(now).name, size: sizeText(now) }), tab: () => {              // your own page has no link of its own, so the new tab gets the product from here
+  const p = now, made = share.plain(p), life = {}; window.storePage = async () => { for (const [k, v] of Object.entries(lifeOf(p))) life[k] = await fileUrl(v); return JSON.stringify({ client: p.company, designer: maker().name, maker: maker(), product: { ...made, sides: await sides(p), life, thumbs: { ...card.thumbs }, design: await store.fileUrl(p.art) } }); };
+  window.open('/own-store?store=' + p.id, '_blank');
+} });
 
 // ---------- one tab at a time: the newest one works, the older one waits ----------
 let line = null; try { line = new BroadcastChannel('packstudio-tab'); } catch { }
@@ -327,7 +335,7 @@ async function start() {
   const p = live.find(q => q.id === state.open) || live[0]; if (!p) return empty(); now = p; calm(p); loading(p);
   if (dirty.size) flush();
   await inTime(show()); ready = p; loaded(); if (p.thumbV !== 3) changed(p); else $('saved').textContent = savedText();
-  sideImages(); gallery.firstTip(); lastSeen(p); const ears = () => { if (!document.hidden && !paused) store.all('answers').then(hear).catch(() => { }); }; ears(); setInterval(ears, 45000); share.start(); remindBackup();
+  sideImages(); gallery.firstTip(); lastSeen(p); const ears = () => { if (!document.hidden && !paused) store.all('answers').then(hear).catch(() => { }); }; ears(); setInterval(ears, 10000); addEventListener('focus', ears); document.addEventListener('visibilitychange', ears); share.start(); remindBackup();
   setTimeout(async () => { for (const q of products) if (!q.deleted && q !== now) { try { const u = await store.fileUrl(q.art); await new Promise(ok => { const i = new Image(); i.onload = i.onerror = ok; i.src = u; }); } catch { } } }, 1500);   // bring the others in quietly
 }
 // nothing here yet: bring your products back, or add the first one

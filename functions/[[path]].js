@@ -34,18 +34,20 @@ async function google(token, env) {                                // the answer
 // a signed-in browser is remembered for 30 days. A friend you remove is out at once
 async function enter(who, env) { const a = b64(text.encode(JSON.stringify({ ...who, until: Date.now() + DAYS * 864e5 }))), sign = b64(await crypto.subtle.sign('HMAC', await key(env.DB), text.encode(a))); return json({ in: true }, 200, { 'Set-Cookie': `${COOKIE}=${a}.${sign}; Path=/; Max-Age=${DAYS * 86400}; HttpOnly; Secure; SameSite=Lax` }); }
 const hash = async t => b64(await crypto.subtle.digest('SHA-256', text.encode(t))), long = () => b64(crypto.getRandomValues(new Uint8Array(24)));
-// ---------- friends: one link for one person. The link works once ----------
+// ---------- friends: one link for each person. It always opens, on every device, until you remove the person ----------
 async function join(request, env) {
   const db = env.DB; if (await tooMany(request, db)) return json({ error: 'wait' }, 429);
   const { token } = await request.json().catch(() => ({})), [id, code] = String(token || '').split('.'), at = 'friends/' + id, row = /^[0-9a-f]{12}$/.test(id) && code ? await db.prepare('SELECT body FROM docs WHERE path = ?').bind(at).first() : null, f = row && JSON.parse(row.body);
-  if (!f || f.used || f.code !== await hash(code)) { await wrong(request, db); return json({ error: 'used' }, 403); }
-  const key2 = long(), r = await db.prepare('UPDATE docs SET body = ?1 WHERE path = ?2 AND body = ?3').bind(JSON.stringify({ ...f, used: Date.now(), code: '', key: key2 }), at, row.body).run(); if (r.meta?.changes !== 1) return json({ error: 'used' }, 403);
-  return enter({ friend: id, key: key2 }, env);
+  if (!f || !f.code || f.code !== await hash(code)) { await wrong(request, db); return json({ error: 'closed' }, 403); }
+  if (!f.key) {                                                    // the first time: a key for this person, the same for all their devices
+    await db.prepare('UPDATE docs SET body = ?1 WHERE path = ?2 AND body = ?3').bind(JSON.stringify({ ...f, used: Date.now(), key: long() }), at, row.body).run(); f.key = (await get(db, at))?.key; if (!f.key) return json({ error: 'closed' }, 403);
+  }
+  return enter({ friend: id, key: f.key }, env);
 }
 async function friends(request, env, id) {                         // only you
   const db = env.DB;
-  if (request.method === 'GET') { const { results } = await db.prepare('SELECT path, body FROM docs WHERE path >= ?1 AND path < ?2').bind('friends/', 'friends0').all(); return json(results.map(r => { const f = JSON.parse(r.body); return { id: r.path.slice(8), name: f.name, made: f.made, used: f.used || 0 }; }).sort((a, b) => a.made - b.made)); }
-  if (request.method === 'POST') { const { name } = await request.json(), n = String(name || '').trim().slice(0, 40); if (!n) return json({ error: 'name' }, 400); const id = crypto.randomUUID().replaceAll('-', '').slice(0, 12), code = long(); await put(db, 'friends/' + id, { name: n, made: Date.now(), used: 0, code: await hash(code) }); return json({ id, token: id + '.' + code }); }
+  if (request.method === 'GET') { const { results } = await db.prepare('SELECT path, body FROM docs WHERE path >= ?1 AND path < ?2').bind('friends/', 'friends0').all(); return json(results.map(r => { const f = JSON.parse(r.body); return { id: r.path.slice(8), name: f.name, made: f.made, used: f.used || 0, token: f.open ? r.path.slice(8) + '.' + f.open : '' }; }).sort((a, b) => a.made - b.made)); }
+  if (request.method === 'POST') { const { name } = await request.json(), n = String(name || '').trim().slice(0, 80); if (!n) return json({ error: 'name' }, 400); const id = crypto.randomUUID().replaceAll('-', '').slice(0, 12), code = long(); await put(db, 'friends/' + id, { name: n, made: Date.now(), used: 0, code: await hash(code), open: code }); return json({ id, token: id + '.' + code }); }
   if (request.method === 'DELETE' && /^[0-9a-f]{12}$/.test(id || '')) { await db.prepare('DELETE FROM docs WHERE path = ?').bind('friends/' + id).run(); return json({ ok: true }); }
   return json({ error: 'wrong' }, 405);
 }
@@ -55,8 +57,17 @@ const slot = () => Math.floor(Date.now() / 6e5), whoIs = r => r.headers.get('CF-
 const tooMany = async (r, db) => { const t = await db.prepare('SELECT slot, n FROM tries WHERE who = ?').bind(whoIs(r)).first(); return !!t && t.slot === slot() && t.n >= 20; };
 const wrong = (r, db) => db.prepare('INSERT INTO tries (who, slot, n) VALUES (?1, ?2, 1) ON CONFLICT(who) DO UPDATE SET n = CASE WHEN slot = ?2 THEN n + 1 ELSE 1 END, slot = ?2').bind(whoIs(r), slot()).run();
 
+// ---------- an email to you when a client answers. It needs MAIL_KEY in Cloudflare; without it nothing is sent and everything else works ----------
+async function mail(env, home, a, p, s) {
+  if (!env.MAIL_KEY || !env.ADMIN_EMAIL) return; const db = env.DB, who = 'mail ' + a.link, t = await db.prepare('SELECT slot, n FROM tries WHERE who = ?').bind(who).first(); if (t && t.slot === slot() && t.n >= 10) return;       // never a flood from one link
+  await db.prepare('INSERT INTO tries (who, slot, n) VALUES (?1, ?2, 1) ON CONFLICT(who) DO UPDATE SET n = CASE WHEN slot = ?2 THEN n + 1 ELSE 1 END, slot = ?2').bind(who, slot()).run();
+  const line = q => String(q || '').replace(/\s+/g, ' ').slice(0, 120), yes = a.is === 'approved', said = String(a.said || '').slice(0, 2000);
+  const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + env.MAIL_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ from: env.MAIL_FROM || 'Real 3D Preview <onboarding@resend.dev>', to: [env.ADMIN_EMAIL.split(',')[0].trim()], subject: `${line(s.client)} ${yes ? 'approved' : 'asked for a change'}: ${line(p.name)}`, text: [`Client: ${line(s.client)}`, `Product: ${line(p.name)}, version ${p.version}`, yes ? 'Answer: Approved' : `Change: ${said}`, '', `Open the tool: ${home}/`, `Client link: ${home}/${a.link}`].join('\n') }) });
+  if (!r.ok) console.error('email', r.status, await r.text());
+}
+
 const LINK = /^[a-z0-9-]{6,60}$/, isOff = s => !s || s.off || s.on === false;
-async function client(request, env, path) {                        // what anybody with a link may do: see that one page, and answer
+async function client(request, env, path, later) {                        // what anybody with a link may do: see that one page, and answer
   const db = env.DB; if (await tooMany(request, db)) return json({ error: 'wait' }, 429);
   if (request.method === 'GET') {
     const id = path[1] || '', s = LINK.test(id) ? await get(db, 'shares/' + id) : null; if (!s) { await wrong(request, db); return json(null); }
@@ -67,12 +78,12 @@ async function client(request, env, path) {                        // what anybo
     if (+request.headers.get('Content-Length') > 20000) return json({ error: 'long' }, 413);
     const a = await request.json().catch(() => null); if (!a || !LINK.test(a.link || '')) return json({ error: 'wrong' }, 400);
     const s = await get(db, 'shares/' + a.link), p = !isOff(s) && (s.products || []).find(q => q.id === a.product && q.version === a.version); if (!p || !['approved', 'change'].includes(a.is)) { await wrong(request, db); return json({ error: 'wrong' }, 400); }
-    await put(db, `answers/${a.link}_${p.id}-v${p.version}`, { link: a.link, product: p.id, version: p.version, name: p.name, client: s.client, is: a.is, said: String(a.said || '').slice(0, 2000), at: new Date().toISOString() }); return json({ ok: true });
+    await put(db, `answers/${a.link}_${p.id}-v${p.version}`, { link: a.link, product: p.id, version: p.version, name: p.name, client: s.client, is: a.is, said: String(a.said || '').slice(0, 2000), at: new Date().toISOString() }); later(mail(env, new URL(request.url).origin, a, p, s).catch(e => console.error('email', e))); return json({ ok: true });
   }
   return json({ error: 'wrong' }, 405);
 }
 
-export async function onRequest({ request, env, next }) {
+export async function onRequest({ request, env, next, waitUntil }) {
   const url = new URL(request.url), path = url.pathname.split('/').filter(Boolean);
   if (!env.DB || !env.FILES) return json({ error: 'setup', missing: ['DB', 'FILES'].filter(k => !env[k]) }, path[0] === 'api' ? 503 : 401);
   try {
@@ -82,7 +93,7 @@ export async function onRequest({ request, env, next }) {
       return new Response(f.value, { headers: { ...HEAD, 'Content-Type': f.metadata?.type || 'application/octet-stream', 'Cache-Control': 'private, max-age=31536000, immutable', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; sandbox" } });
     }
     await setup(env.DB);
-    if (path[0] === 'api' && path[1] === 'link') return client(request, env, path.slice(1));
+    if (path[0] === 'api' && path[1] === 'link') return client(request, env, path.slice(1), p => waitUntil ? waitUntil(p) : p);
     const me = await signedIn(request, env);
     if (path[0] !== 'api') { if (!me) return new Response('Please sign in', { status: 401, headers: { ...HEAD, 'Cache-Control': 'no-store' } }); const n = await next(), r = new Response(n.body, n); r.headers.set('Cache-Control', 'private, no-cache'); return r; }
     if (path[1] === 'me') return json({ in: !!me, owner: me === 'owner', google: env.GOOGLE_CLIENT_ID || '', missing: ['ADMIN_EMAIL', 'GOOGLE_CLIENT_ID'].filter(k => !env[k]) });

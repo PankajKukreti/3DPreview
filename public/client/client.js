@@ -13,6 +13,8 @@ import { bareSide } from '../sides.js';
 export { picture };
 const wait = ms => new Promise(r => setTimeout(r, ms)), el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }, keyOf = p => p.group || p.id;
 
+const open_ = url => window.open(url, '_blank');
+
 // give = { client, designer, maker, products, answer(p), send(p, a) }. A product brings: sheet(), life {id: address}, thumbs, pics, sides, pdf()
 export function mount(host, give) {
   const root = host.shadowRoot || host.attachShadow({ mode: 'open' }); root.innerHTML = `<style>${look()}</style><style>${CSS}${hidden()}</style>${BODY}`; const $ = id => root.getElementById(id);
@@ -21,10 +23,10 @@ export function mount(host, give) {
   let sayT; const say = t => { $('tip').classList.remove('on'); $('say').textContent = t; $('say').classList.add('on'); clearTimeout(sayT); sayT = setTimeout(() => $('say').classList.remove('on'), 4000); };
   const image = async id => now.life[id] ? asPng(now.life[id]) : png(backdrop.behind(now.pics?.[id] ? await asCanvas(now.pics[id]) : cut(viewer, 2000, viewOf(id))));
   const get = makeDownloads($, { product: () => now, ids, image, ready: () => !!now.pics || live, client: () => give.client, say, pdf: async () => { if (now.pdf) return now.pdf(); if (!live) throw new Error('Please wait a moment, then try again.'); const { savePdf } = await import('../pdf.js'); return savePdf(viewer, now, await now.sheet(), { ...give.maker, blob: true }, () => { }); } });
-  const gallery = makeGallery($, { product: () => now, ids, viewer: () => viewer, live: () => live, setMode: (m, dir) => viewer.setMode(m, 'closed', dir), one: (name, id, free) => get.one(name, () => free ? png(backdrop.behind(cut(viewer, 2000))) : image(id)), shown: check, bare: side => bareSide(now, side), size: () => now.size, person: () => !live && now.shape === 'booth' && now.look?.person !== false, front: async () => live ? viewer.draw(1400, 1400, { view: 'front', transparent: true, person: false }) : picture(now.pics['3d']), say });
+  const gallery = makeGallery($, { product: () => now, ids, viewer: () => viewer, live: () => live, setMode: (m, dir) => viewer.setMode(m, 'closed', dir), one: (name, id, free) => get.one(name, async () => free?.call ? png(backdrop.behind(await free())) : free ? png(backdrop.behind(cut(viewer, 2000))) : image(id)), shown: check, bare: side => bareSide(now, side), size: () => now.size, person: () => !live && now.shape === 'booth' && now.look?.person !== false, front: async () => live ? viewer.draw(1400, 1400, { view: 'front', transparent: true, person: false }) : picture(now.pics['3d']), say });
   const backdrop = makeBackground($, { viewer: () => live ? viewer : null, sheet: () => now?.sheet(), changed: () => { if (LIFE_IDS.includes(gallery.showing())) gallery.show('angle'); } });
   const about = makeAbout($, { product: () => now, shape: p => p.shape, say, designer: () => give.designer, kind: p => p.kind, size: p => p.size, date: p => p.date }), answer = makeAnswer($, { product: () => now, answer: give.answer, send: give.send, say, designer: () => give.designer });
-  const shop = makeStore($, { root, product: () => now, ids, image: async id => now.life[id] || now.pics?.[id] || cut(viewer, 1200, viewOf(id)).toDataURL('image/webp', .92), closed: () => gallery.show('angle') });
+  const shop = makeStore($, { root, product: () => ({ ...now, company: give.client }), tab: p => open_(`${location.pathname}?store=${p.id}`) });
   const hooks = { onLost: () => { able = live = false; gallery.reset(); gallery.still(); }, onMove: () => gallery.turned() }; real.show($('stage'), hooks);
 
   // never an empty page: if the 3D shows nothing, it is started once more, and if that fails the picture takes its place
@@ -37,14 +39,15 @@ export function mount(host, give) {
 
   function items() {
     const m = new Map(); for (const p of give.products) m.set(keyOf(p), [...(m.get(keyOf(p)) || []), p]); $('page').classList.toggle('alone', m.size < 2);
-    $('items').replaceChildren(...[...m.values()].map(list => { const on = list.includes(now), p = on ? now : list[0], b = el('button', { className: 'item', onclick: () => list.includes(now) || open(p) }, el('img', { src: p.thumbs.angle || p.thumbs['3d'] || '', alt: '' }), el('span', {}, el('b', { textContent: p.name }), el('small', { textContent: list.length > 1 ? list.length + ' variants' : p.kind }))); if (on) b.setAttribute('aria-current', 'true'); return el('li', { className: on ? 'on' : '' }, b); }));
+    $('items').replaceChildren(...[...m.values()].map(list => { const on = list.includes(now), p = on ? now : list[0], b = el('button', { className: 'item', title: p.name, onclick: () => list.includes(now) || open(p) }, el('img', { src: p.thumbs.angle || p.thumbs['3d'] || '', alt: '' }), el('span', {}, el('b', { textContent: p.name }), el('small', { textContent: list.length > 1 ? list.length + ' variants' : p.kind }))); if (on) b.setAttribute('aria-current', 'true'); return el('li', { className: on ? 'on' : '' }, b); }));
     const mates = give.products.filter(q => keyOf(q) === keyOf(now)); $('sizes').hidden = mates.length < 2; $('sizes').replaceChildren(...mates.map(q => { const b = el('button', { textContent: q.variant, onclick: () => q === now || open(q) }); b.setAttribute('aria-pressed', q === now); return b; }));
   }
   async function open(p) {
     answer.leave(); const first = !now; now = p; live = false; if (!first) { $('page').classList.add('swap'); await wait(200); if (now !== p) return; }
     items(); $('title').textContent = $('title').title = p.name; $('subtitle').textContent = [give.client, 'Version ' + p.version].filter(Boolean).join(' · '); gallery.reset(); backdrop.reset(); gallery.still(); get.count(); about.fill(); answer.fill(); shop.fresh(); $('page').classList.remove('swap'); bring(p);
   }
-  open(give.products[0]);
+  $('wide').onclick = () => { const on = $('page').classList.toggle('wide'); $('wide').setAttribute('aria-expanded', on); $('wide').title = on ? 'Show only pictures' : 'Show full names'; $('wide').setAttribute('aria-label', $('wide').title); };
+  open(give.products.find(p => p.id === give.first) || give.products[0]);
   return {
     say,
     // a new version arrived while the page is open: it changes softly, and what the client was typing stays

@@ -73,7 +73,12 @@ export function startShare(ask) {
     sw.onchange = () => { const to = sw.checked, put = v => { shares = shares.map(q => q.id === s.id ? { ...q, on: v } : q); box(); }; put(to); ask.say(to ? 'Your client can see the page again.' : 'The page closes for your client in a few seconds.'); save(s.id, { on: to }).catch(() => { put(!to); ask.say('This could not be saved. Please try again.'); }).then(sync); };
     code.onclick = async () => { const ok = await copy(linkOf(s.id)); code.innerHTML = `<span>${s.id}</span>${ok ? ICON.tick : ICON.copy}`; ask.say(ok ? 'Link copied' : 'Copy did not work here'); setTimeout(box, 1800); };
     const go = el('a', { className: 'code', title: 'Open the link', href: linkOf(s.id), target: '_blank', rel: 'noopener', innerHTML: ICON.out }); go.setAttribute('aria-label', 'Open the link');
-    b.replaceChildren(el('h2', {}, 'Shared with client', el('label', {}, sw)), ...(open ? [el('div', { className: 'linkRow' }, code, go)] : []), ...(wants(s).includes(now.id) ? picked(s).some(p => !groupOf(now).includes(p)) ? [el('button', { className: 'link', textContent: 'Take this product out of the link', onclick: () => pick(groupOf(now), false) })] : [] : [el('button', { className: 'link', textContent: 'Add this product to the link', onclick: () => pick(groupOf(now), true) })]));
+    b.replaceChildren(el('h2', {}, 'Shared with client', el('label', {}, sw)), ...(open ? [el('div', { className: 'linkRow' }, code, go)] : []), ...allOf(s));
+  }
+  // a client with several products: tick exactly the ones this link shows. One always stays; the switch closes the whole link
+  function allOf(s) {
+    const every = [...new Map(mine(client()).map(p => [p.group || p.id, p])).values()], isIn = p => groupOf(p).some(q => wants(s).includes(q.id)); if (every.length < 2) return [];
+    return [el('div', { className: 'inLink' }, el('b', { textContent: 'Products in this link' }), ...every.map(p => { const t = el('input', { type: 'checkbox', checked: isIn(p) }); t.onchange = () => { if (!t.checked && every.filter(isIn).length < 2) { t.checked = true; return ask.say('One product has to stay. Use the switch to close the link.'); } pick(groupOf(p), t.checked); }; return el('label', {}, t, el('span', { textContent: p.name })); }))];
   }
   let pickT; function pick(list, on) { const s = shareOf(client()); if (!s) return; const w = new Set(wants(s)); for (const p of list) on ? w.add(p.id) : w.delete(p.id); shares = shares.map(q => q.id === s.id ? { ...q, want: [...w] } : q); box(); clearTimeout(pickT); pickT = setTimeout(() => save(s.id, {}).catch(() => { }).then(sync), 1200); }
   // longer links made before get a short one. The old address leads to the new one
@@ -83,6 +88,7 @@ export function startShare(ask) {
   }
   let loading = null; const load = () => loading ??= ask.store().all('shares').then(async a => { shares = a; await rename(); }).catch(() => { loading = null; });
   return {
+    plain,
     touched: () => later(), working: () => !!working, box, start: () => load().then(() => { box(); later(6000); }),
     // a new variant of a shared product is shared too
     joined(p) { const s = shareOf(p.company); if (s && picked(s).some(q => (q.group || q.id) === p.group)) { shares = shares.map(q => q.id === s.id ? { ...q, want: [...wants(s), p.id] } : q); later(1500); } },

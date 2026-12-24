@@ -1,6 +1,5 @@
 // report.js: messages, progress and the crash report. Nothing is sent anywhere by itself.
 const $ = id => document.getElementById(id);
-import { VERSION } from './history.js';
 const steps = [];
 export const note = step => { steps.push(new Date().toTimeString().slice(0, 8) + ' ' + step); if (steps.length > 12) steps.shift(); };
 
@@ -16,7 +15,7 @@ export const quiet = () => { clearTimeout(timer); $('msg').classList.remove('on'
 let again = null;
 export function crash(error, retry) {
   console.error(error); quiet(); again = retry || (() => location.reload());
-  $('crashText').value = ['Real 3D Preview ' + VERSION, 'Problem: ' + (error?.message || error?.code || error), 'Last steps:', ...steps, 'Browser: ' + navigator.userAgent, 'Window: ' + innerWidth + ' x ' + innerHeight, String(error?.stack || '').split('\n').slice(0, 6).join('\n')].join('\n');
+  $('crashText').value = ['Real 3D Preview ' + (window.VERSION_NAME || ''), 'Problem: ' + (error?.message || error?.code || error), 'Last steps:', ...steps, 'Browser: ' + navigator.userAgent, 'Window: ' + innerWidth + ' x ' + innerHeight, String(error?.stack || '').split('\n').slice(0, 6).join('\n')].join('\n');
   $('crashCopy').textContent = 'Copy report'; $('crash').classList.add('on'); $('crash').inert = false;
 }
 const close = () => { $('crash').classList.remove('on'); $('crash').inert = true; };

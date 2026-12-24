@@ -4,6 +4,7 @@ import { look, CSS } from './page.js';
 import { makeLoader } from '../loader.js';
 import { picture } from '../pictures.js';
 import { openStore } from '../store.js';
+import { storeTab } from '../parts/onlinestore.js';
 const host = document.createElement('div'), cover = document.createElement('div'); for (const e of [...document.body.children]) if (e.tagName !== 'SCRIPT') e.remove(); document.documentElement.className = ''; document.body.style.cssText = 'margin:0;display:block'; document.body.append(host, cover);
 const root = cover.attachShadow({ mode: 'open' }); root.innerHTML = `<style>${look()}</style><style>${CSS}:host{z-index:60}:host(.gone){opacity:0;pointer-events:none;transition:opacity var(--soft-move)}#wait{position:fixed}</style><div id="wait"></div><div id="closed"></div>`;
 const loader = makeLoader(root.getElementById('wait')), closed = root.getElementById('closed'), wait = ms => new Promise(r => setTimeout(r, ms)), LIFE = ['main', 'next', 'use'];
@@ -23,12 +24,17 @@ async function show(d) {
   if (shown !== d.made) {
     const list = await build(d); document.title = d.client + ' · Real 3D Preview';
     if (page) { page.renew(list, d.client); page.say('New version'); }
-    else page = mount(host, { client: d.client, designer: d.designer, maker: d.maker, products: list, answer: p => mine[idOf(p)] || (p.status === 'approved' ? { is: 'approved', at: p.approvedOn || p.date } : null), send: async (p, a) => { if (!navigator.onLine) throw new Error('offline'); await store.set(`answers/${LINK}_${idOf(p)}`, { link: LINK, product: p.id, version: p.version, name: p.name, client: d.client, ...a }); mine = { ...mine, [idOf(p)]: a }; try { localStorage.setItem(key, JSON.stringify(mine)); } catch { } } });
+    else page = mount(host, { client: d.client, first: storeTab, designer: d.designer, maker: d.maker, products: list, answer: p => mine[idOf(p)] || (p.status === 'approved' ? { is: 'approved', at: p.approvedOn || p.date } : null), send: async (p, a) => { if (!navigator.onLine) throw new Error('offline'); await store.set(`answers/${LINK}_${idOf(p)}`, { link: LINK, product: p.id, version: p.version, name: p.name, client: d.client, ...a }); mine = { ...mine, [idOf(p)]: a }; try { localStorage.setItem(key, JSON.stringify(mine)); } catch { } } });
     shown = d.made;
   }
   closedPage(closed, false); if (loader.on()) await loader.done(); cover.className = 'gone';
 }
-for (let n = 0; ; n++) {                                           // looks again every few seconds: link on or off, and new versions
+// your own Client page opened the store in a new tab: the product comes from that tab, and stays for a refresh
+async function own() {
+  let t = ''; try { t = await window.opener.storePage(); sessionStorage.setItem('own-store', t); } catch { try { t = sessionStorage.getItem('own-store'); } catch { } } if (!t) return location.replace('/');
+  const d = JSON.parse(t), p = d.product, sheet = picture(p.design); page = mount(host, { ...d, first: p.id, products: [{ ...p, pics: null, pdf: null, sheet: () => sheet }], answer: () => null, send: async () => { } }); await loader.done(); cover.className = 'gone';
+}
+if (LINK === 'own-store') await own(); else for (let n = 0; ; n++) {                                           // looks again every few seconds: link on or off, and new versions
   let ok = false; try { await show(await read()); ok = true; } catch (e) { console.warn('Trying again', e?.message); }
   await wait(!ok ? Math.min(8000, 1000 * 1.6 ** Math.min(n, 5)) : shown ? 8000 : 3000); while (document.hidden) await wait(500);
 }

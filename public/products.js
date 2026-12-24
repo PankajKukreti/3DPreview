@@ -1,6 +1,7 @@
 // products.js: the left side. One folder per client; products and folders can be dragged into any order.
 import { shapeOf } from './shapes.js';
 import { sizeText } from './downloads.js';
+import { ICON } from './icons.js';
 import { fullName } from './sides.js';
 
 const $ = id => document.getElementById(id);
@@ -62,14 +63,15 @@ export function startProducts(ask) {
     return [li, kids];
   }
   // the client page: only small round pictures, a thin line between clients. The name shows when you point at one
+  const wideRow = () => { const b = el('button', { className: 'wideGo', innerHTML: ICON.more }), say = () => { const on = document.body.classList.contains('wide'); b.setAttribute('aria-expanded', on); b.title = on ? 'Show only pictures' : 'Show full names'; b.setAttribute('aria-label', b.title); }; b.onclick = () => { document.body.classList.toggle('wide'); say(); }; say(); return el('li', { className: 'wideRow' }, b); };
   function circles() {
-    const now = ask.now(); $('list').replaceChildren(...folders().flatMap((f, n) => [...(n ? [el('li', { className: 'between' })] : []), ...inside(f).map(p => {
-      const says = told([p]), b = el('button', { className: 'round' + says, title: [fullName(p), f, WORDS[says]].filter(Boolean).join(' · '), onclick: () => p !== ask.now() && ask.open(p) }, el('img', { src: p.thumb || PLAIN, alt: '', draggable: false })); b.dataset.id = p.id; b.setAttribute('aria-label', b.title); if (p === now) b.setAttribute('aria-current', 'true'); return el('li', {}, b); })]));
+    const now = ask.now(); $('list').replaceChildren(wideRow(), ...folders().flatMap((f, n) => [...(n ? [el('li', { className: 'between' })] : []), ...inside(f).map(p => {
+      const says = told([p]), b = el('button', { className: 'round' + says, title: [fullName(p), f, WORDS[says]].filter(Boolean).join(' · '), onclick: () => p !== ask.now() && ask.open(p) }, el('img', { src: p.thumb || PLAIN, alt: '', draggable: false }), el('span', {}, fullName(p), el('small', { textContent: f }))); b.dataset.id = p.id; b.setAttribute('aria-label', b.title); if (p === now) b.setAttribute('aria-current', 'true'); return el('li', {}, b); })]));
   }
   function draw() {
     if (dragging || !ask.now()) return; if (only()) return circles(); const all = folders(), gone = ask.products().filter(p => p.deleted); opened ??= folderOf(ask.now());
     $('list').replaceChildren(...all.map(f => {
-      const items = inside(f), open = f === opened, box = el('li', { className: 'folder' + (open ? ' open' : '') });
+      const items = inside(f), open = f === opened, box = el('li', { className: 'folder' + (open ? ' open' : told(items) === ' no' ? ' no' : '') });
       if (renaming === f) box.append(field(f, 'Folder name', v => { const list = all.map(q => q === f ? v : q); items.forEach(p => ask.edit(p, () => { p.company = v; })); opened = v; ask.setOrder(list); }));
       else {
         const head = el('div', { className: 'head' }), b = el('button', { className: 'fold', onclick: () => { opened = open ? '' : f; soft = !open; draw(); soft = false; }, ondblclick: () => f !== OTHER && rename(f) }, el('span', { className: 'arrow' }), el('b', { textContent: f }), el('small', { textContent: leads(items).length })); b.setAttribute('aria-expanded', open); head.dataset.f = f;

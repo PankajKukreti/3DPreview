@@ -2,11 +2,11 @@
 const box = document.getElementById('door'), $ = q => box.querySelector(q), ask = (path, body) => fetch('/api/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : undefined);
 let started = false; const tabs = new BroadcastChannel('r3d-door'), tell = t => { $('p').textContent = t; };
 async function enter() { box.classList.add('gone'); box.inert = true; if (!started) { started = true; await import('../studio.js'); const me = await (await ask('me')).json().catch(() => ({})); const { isOn } = await import('../parts.js'); if (me.owner && isOn('invite')) (await import('../parts/invite.js')).start(); if (isOn('install')) (await import('../parts/install.js')).start(); } }
-// a friend comes with a link you made. It works once, so it waits for a click
+// a friend comes with a link you made. It always opens, until you remove the person
 const token = (location.hash.match(/^#join-([\w.-]+)$/) || [])[1];
-function invited() {
-  tell('You are invited to try this tool. Please open it on a computer, because this link works only once.'); const b = Object.assign(document.createElement('button'), { className: 'btn dark', textContent: 'Open the tool' }); $('#google').replaceChildren(b);
-  b.onclick = async () => { b.disabled = true; tell('Opening…'); const a = await ask('join', { token }).catch(() => null); if (a?.ok) { history.replaceState(null, '', '/'); $('#google').replaceChildren(); return enter(); } b.disabled = false; tell(a ? 'This link was already used. Please ask for a new one.' : 'No internet. Please try again.'); };
+async function invited() {
+  tell('Opening the tool for you…'); const a = await ask('join', { token }).catch(() => null); if (a?.ok) { history.replaceState(null, '', '/'); return enter(); }
+  tell(!a ? 'No internet. Please try again.' : a.status === 429 ? 'Too many tries. Please wait ten minutes.' : 'This link is closed. Please ask for a new one.'); const b = Object.assign(document.createElement('button'), { className: 'btn', textContent: 'Try again', onclick: () => { $('#google').replaceChildren(); invited(); } }); $('#google').replaceChildren(b);
 }
 async function open() {
   let me; try { me = await (await ask('me')).json(); } catch { tell('No internet. It will try again by itself.'); return setTimeout(open, 3000); }

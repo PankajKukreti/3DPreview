@@ -1,12 +1,12 @@
 # READ EACH AND EVERY LINE. DO NOT SKIP ANYTHING. THEN START.
 
-This is for any AI, or any person, who builds a tool for a client. One web tool, which shows packaging in 3D, took 27 versions and **3442 mistake points**. “He” is the owner of the tool, who gave the points. “I” is the AI that built it. Every point has a reason, and every reason is written here. **If you skip a line, you will repeat that mistake.**
+This is for any AI, or any person, who builds a tool for a client. One web tool, which shows packaging in 3D, took 28 versions and **8484 mistake points**. “He” is the owner of the tool, who gave the points. “I” is the AI that built it. Every point has a reason, and every reason is written here. **If you skip a line, you will repeat that mistake.**
 
 Why this order comes first: the same feedback had to be given two, three and four times, because it was read quickly and not fully.
 
 # What 27 versions taught us
 
-## Why he gives 1, 2, 4, 10, 50, 100 or 1000 points
+## Why he gives 1, 2, 4, 10, 50, 100, 500 or 1000 points
 
 **The number is not anger. It shows how much the mistake cost him.**
 
@@ -42,7 +42,7 @@ Why this order comes first: the same feedback had to be given two, three and fou
 
 **Do this: Do the full request. Your own idea is only a suggestion beside it.**
 
-### 50 points: Finished work was damaged
+### 50 points: Finished work was damaged, or the last faults came one after another
 
 **Why:** Three things that already worked were made worse in one update.
 
@@ -58,6 +58,14 @@ Why this order comes first: the same feedback had to be given two, three and fou
 
 **Do this: Answer first. Say the time. Build small. Obey “no testing”.**
 
+### 500 points: It was called checked, and it was not
+
+**Why:** The most important page did not open for clients, after I had said that it was tested.
+
+**What happened:** I tested the client link while signed in as the owner. For everyone else it was a white page.
+
+**Do this: Test as the real person: no sign-in, a private window, a phone. Say exactly how you tested.**
+
 ### 1000 points: A better way was known and not told
 
 **Why:** The most expensive single mistake. It made every later update slow.
@@ -68,25 +76,27 @@ Why this order comes first: the same feedback had to be given two, three and fou
 
 ### Double: The mistakes did not stop
 
-**Why:** He doubled the total from 1711 to 3422, because the same kind of mistake kept coming back.
+**Why:** He doubled the total two times, from 1711 to 3422 and from 3459 to 6918, because the same kind of mistake kept coming back.
 
-**What happened:** It happened after a photo was named “Front and side”, which nobody says.
+**What happened:** First after a photo was named “Front and side”, which nobody says. Then after the client link showed a white page.
 
 **Do this: Look at the finished screen as the client before you send it.**
 
-## Where the 3442 points come from
+## Where the 8484 points come from
 
 | Reason | Points |
 |---|---|
-| Doubled, because mistakes were repeated | **1711** |
+| Doubled twice, because mistakes were repeated | **5170** |
 | Better way not told on day one | **1000** |
-| Time wasted, five times 100 | **500** |
+| Time wasted: five times 100, and 800 for going too deep too early | **1300** |
+| Client link broken, but reported as checked | **500** |
+| Five faults in a row on the last evening, 50 for each | **250** |
 | Finished work damaged | **50** |
-| All other points, large and small | **181** |
+| All other points, large and small | **214** |
 
-**Three reasons make 3211 of the 3442 points:** repeating, not telling the better way, and wasting his time. None of them is a technical fault in the 3D.
+**Four reasons make 7970 of the 8484 points:** repeating, not telling the better way, wasting his time, and saying “checked” when it was not.
 
-## The 8 rules
+## The 9 rules
 
 1. **Find the reason.** He speaks his feedback, and voice typing makes mistakes. **Look for the reason, not the exact words.** Write one line first: what is this for?
 2. **Say the best way first.** If you know a better way, say it **before** building, with the reason and the time.
@@ -95,7 +105,8 @@ Why this order comes first: the same feedback had to be given two, three and fou
 5. **What is finished is locked.** **Never move, shrink or delete it.** Only the look may improve. If something must change, tell him first.
 6. **The client's screen comes first.** The client is not a designer and decides in seconds. **One unclear or broken button, and the whole idea is rejected.**
 7. **Say what is missing, at the top.** What is not built, not checked or not working. Never at the end of a long message.
-8. **Turn every fault into a rule.** A new mistake costs a little. **The same mistake again costs trust.**
+8. **Test as the real person.** Not as the owner and not signed in. **Never say “checked” without saying how.**
+9. **Turn every fault into a rule.** A new mistake costs a little. **The same mistake again costs trust.**
 
 ## Do and don't
 
@@ -116,19 +127,20 @@ Why this order comes first: the same feedback had to be given two, three and fou
 
 ## Checklist before you send anything
 
-1. **Reason:** can I say in one line why each button is there?
-2. **Every button:** did I click it once, on every screen and on a phone?
-3. **Words:** is every word plain, correct and said only once?
-4. **Match:** do the left side, the right side and the title say the same?
-5. **Truth:** is what I see also what I download?
-6. **Size:** is the most used thing the biggest, and the rare thing small?
-7. **Space:** 12px between buttons, 16px from the edges. Does anything touch, overlap or get cut off?
-8. **Text and corners:** nothing smaller than 13px, and the same corners everywhere?
-9. **Colour:** does each colour have only one meaning?
-10. **After the click:** is the screen still right after approving, closing or failing?
-11. **Nothing lost:** is everything from the last version still there, in the same place?
-12. **His full list:** did I compare the work with every point he gave?
-13. **Honesty:** did I say what is not done and not checked?
+1. **As the client, first:** did I open the client link in a private window, without sign-in, on a computer and a phone, send a change and see it arrive on the other side?
+2. **Reason:** can I say in one line why each button is there?
+3. **Every button:** did I click it once, on every screen and on a phone?
+4. **Words:** is every word plain, correct and said only once?
+5. **Match:** do the left side, the right side and the title say the same?
+6. **Truth:** is what I see also what I download?
+7. **Size:** is the most used thing the biggest, and the rare thing small?
+8. **Space:** 12px between buttons, 16px from the edges. Does anything touch, overlap or get cut off?
+9. **Text and corners:** nothing smaller than 13px, and the same corners everywhere?
+10. **Colour:** does each colour have only one meaning?
+11. **After the click:** is the screen still right after approving, closing or failing?
+12. **Nothing lost:** is everything from the last version still there, in the same place?
+13. **His full list:** did I compare the work with every point he gave?
+14. **Honesty:** did I say what is not done and not checked?
 
 **If one answer is wrong, it is not ready.**
 
@@ -251,3 +263,37 @@ Why this order comes first: the same feedback had to be given two, three and fou
 | **+4** | 3D view was selected but its photo was not highlighted. He counted it 4 times | **Both sides must agree** | 3433 |
 | **+8** | His feedback on the last details, such as panel names missing in the PDF, instructions without help, Buy now on a preview, a price that looked real, and a second screen nobody needs | **A dummy must look like a dummy. Help, do not only instruct** | 3441 |
 | **+1** | The first version of these lessons was too thin and did not explain the points | **Give the full reason, not only the rule** | 3442 |
+
+### The day after going live: tested on the wrong side
+
+| Points | What went wrong | What to do | Total |
+|---|---|---|---|
+| **+5** | The online store page had a big empty area, two bars, a search bar with nothing to search and no movement | **Look at it on a wide screen too, not only on a small one** | 3447 |
+| **+1** | That page had its own style and looked like another website | **No new page gets its own style. Reuse the one that exists** | 3448 |
+| **+1** | A click on the empty area no longer closed Compare size. It had worked before | **List what worked before you rebuild a part** | 3449 |
+| **+1** | Sign out was so small that he had to ask where it is | **If someone has to search for it, it is too small** | 3450 |
+| **+1** | Everything stood on the left and half of the space was empty | **Use the full width** | 3451 |
+| **+1** | **Client links showed a white page to everyone without a sign-in.** One small file was locked | **Open the link in a private window, as a stranger** | 3452 |
+| **+1** | **The link had been reported as checked, but the test was done while signed in as the owner** | **Say how you checked it. A test on the wrong side is not a test** | 3453 |
+| **+3** | In Compare size the chosen colour did not show and the download was a different picture. One arrow did not match the other icons | **What is selected is what you see and what you get** | 3456 |
+| **+1** | He had to remind me to write every mistake here | **A mistake is finished only when it is in this list** | 3457 |
+| **+1** | The client's answer came late, and not at all while another tab was open | **Follow a message until it arrives on the other side** | 3458 |
+| **+1** | Nothing on a closed folder told that a message was inside | **News must be visible without opening anything** | 3459 |
+| **+3459** | He doubled the total again, because of the white page | **The one thing the tool is made for must never fail** | 6918 |
+| **+500** | The broken client link, reported as checked | **His name is on that link. Test it first, and last** | 7418 |
+| **+1** | The store page opened in the same tab, though he had asked for a new tab long before | **Read the old decisions before you rebuild** | 7419 |
+| **+3** | Found by looking at the pictures myself: a colour that did not show, help text that was invisible on a white page, and a button over the product on a phone. The automatic check had called them fine | **A check that says OK is not enough. Look at it** | 7422 |
+| **+1** | The yellow message did not say which product, when, or what to do next, and a click did nothing | **A message tells what, where, when and the next step** | 7423 |
+| **+1** | One card had two colours: yellow, and grey where the mouse was | **Check the look with the mouse on it** | 7424 |
+| **+1** | A comment switched off the code after it, so Share with client did not work. Found by the full run, before sending | **Run the whole way once more after the last small change** | 7425 |
+| **+1** | The link for his partner opened only once, on one device, and the partner was locked out | **Before you add a limit, ask. A limit nobody asked for is a mistake** | 7426 |
+| **+1** | The time was given once and not updated when the list grew | **Give a new time whenever the work grows** | 7427 |
+| **+1** | The app icon was saved on a white square, and it showed on a dark taskbar | **An icon has no background. Look at it on dark and on light** | 7428 |
+| **+250** | 50 more for each of the last five: the store page not in a new tab, the message without details, two colours in one card, the partner link that opened only once, and the icon in a white box | **Small faults one after another cost as much as a big one** | 7678 |
+| **+1** | Sharing with his partner was not simple enough. Now he types the email id, and the message is ready to send | **Ask how he would like to do it, then make that the way** | 7679 |
+| **+1** | On a small laptop the online store tab covered the colour note. Found by looking at the picture | **Look at every screen size with real content** | 7680 |
+| **+1** | The new product strip did not open at first, because one line was missing. Found by the check before the zip | **Run the page after every change, even a small one** | 7681 |
+| **+1** | The size table pushed Background and Download down the page. Now it is one line, and opens with a click | **What the client uses most comes first. What he reads once can be closed** | 7682 |
+| **+1** | A change had a tab that stays, but an approval did not. He had to ask | **Build both answers together, yes and no** | 7683 |
+| **+800** | Wasted his time by going too deep into approvals, tabs and emails, before one real client had used the page | **Early stage: build the smallest thing, let a real client use it, then decide. Say “stop, this is enough” before he has to say it** | 8483 |
+| **+1** | After midnight an approval showed the date of the day before. Found by looking at the picture | **Show every date in the time of the person who looks** | 8484 |
