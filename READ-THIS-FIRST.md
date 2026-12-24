@@ -1,0 +1,253 @@
+# READ EACH AND EVERY LINE. DO NOT SKIP ANYTHING. THEN START.
+
+This is for any AI, or any person, who builds a tool for a client. One web tool, which shows packaging in 3D, took 27 versions and **3442 mistake points**. “He” is the owner of the tool, who gave the points. “I” is the AI that built it. Every point has a reason, and every reason is written here. **If you skip a line, you will repeat that mistake.**
+
+Why this order comes first: the same feedback had to be given two, three and four times, because it was read quickly and not fully.
+
+# What 27 versions taught us
+
+## Why he gives 1, 2, 4, 10, 50, 100 or 1000 points
+
+**The number is not anger. It shows how much the mistake cost him.**
+
+### 1 point: One mistake, reported once
+
+**Why:** A small thing is wrong: a word, a place, a size, a button.
+
+**What happened:** The note “Colours may differ in print” stood beside the Approve button, not with the picture.
+
+**Do this: Fix it, and check every other screen for the same thing.**
+
+### 2 points: One message, two mistakes
+
+**Why:** He looked at one screen and saw two faults. I had counted only one, and he corrected me.
+
+**What happened:** Green buttons did not match the yellow logo, and nothing clear happened after a click.
+
+**Do this: Count every point in a message separately. Never join two faults into one.**
+
+### 4 points: The same thing, shown again
+
+**Why:** A fault he had already explained came back in a new place.
+
+**What happened:** “3D view” was selected on the right, but its photo on the left was not highlighted.
+
+**Do this: The left side, the right side and the title must always say the same.**
+
+### 10 points: The reason was missed
+
+**Why:** I did what the words said, or only a part of it. One missed reason created many small mistakes.
+
+**What happened:** He asked for green buttons on the client page. Only the switch was made green.
+
+**Do this: Do the full request. Your own idea is only a suggestion beside it.**
+
+### 50 points: Finished work was damaged
+
+**Why:** Three things that already worked were made worse in one update.
+
+**What happened:** The PDF button became a tiny line, More settings disappeared, and Invite, Sign out and Version history looked equal.
+
+**Do this: Finished things are locked. Ask before you move, shrink or delete.**
+
+### 100 points, five times: His time was wasted
+
+**Why:** Too much effort for a small job. 10 to 15 questions not answered. Testing after he said no testing, which he counted twice. Longer than promised.
+
+**What happened:** He sent many messages during one build and got no answer. At the end nothing was ready.
+
+**Do this: Answer first. Say the time. Build small. Obey “no testing”.**
+
+### 1000 points: A better way was known and not told
+
+**Why:** The most expensive single mistake. It made every later update slow.
+
+**What happened:** Only when he asked did I say that each feature should be a separate part, easy to add or remove.
+
+**Do this: On day one, tell the best way to build it, with the reason.**
+
+### Double: The mistakes did not stop
+
+**Why:** He doubled the total from 1711 to 3422, because the same kind of mistake kept coming back.
+
+**What happened:** It happened after a photo was named “Front and side”, which nobody says.
+
+**Do this: Look at the finished screen as the client before you send it.**
+
+## Where the 3442 points come from
+
+| Reason | Points |
+|---|---|
+| Doubled, because mistakes were repeated | **1711** |
+| Better way not told on day one | **1000** |
+| Time wasted, five times 100 | **500** |
+| Finished work damaged | **50** |
+| All other points, large and small | **181** |
+
+**Three reasons make 3211 of the 3442 points:** repeating, not telling the better way, and wasting his time. None of them is a technical fault in the 3D.
+
+## The 8 rules
+
+1. **Find the reason.** He speaks his feedback, and voice typing makes mistakes. **Look for the reason, not the exact words.** Write one line first: what is this for?
+2. **Say the best way first.** If you know a better way, say it **before** building, with the reason and the time.
+3. **Build nothing before the word “code”.** Until then, only list the feedback and the fix. **Answer his questions first.**
+4. **One feature, one file, one line to switch it off.** Then a small change stays small.
+5. **What is finished is locked.** **Never move, shrink or delete it.** Only the look may improve. If something must change, tell him first.
+6. **The client's screen comes first.** The client is not a designer and decides in seconds. **One unclear or broken button, and the whole idea is rejected.**
+7. **Say what is missing, at the top.** What is not built, not checked or not working. Never at the end of a long message.
+8. **Turn every fault into a rule.** A new mistake costs a little. **The same mistake again costs trust.**
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| **Read every word aloud** | Use words nobody says, like “Front and side” |
+| **Show exactly what is selected** | Show one thing and download another |
+| **Make the most used thing biggest and first** | Give everything the same size |
+| **One strong button on a screen** | Seven boxes that all ask to be clicked |
+| **Make every button work, or do not show it** | Leave a pretend button |
+| **Name the real thing: box, can, bottle, booth** | Call a booth a pack |
+| **Open things in the same place** | Open a new screen without a reason |
+| **Give a button that does the job** | Give only instructions |
+| **Use dummy content that looks like a dummy: 000** | Use a price that looks real, or Buy now on a preview |
+| **Hide what has no information** | Ask again for something he does not have |
+| **Fold extra options away** | Delete them to look clean |
+| **Give one link and one action at a time** | Give ten steps to a person who does not know the website |
+
+## Checklist before you send anything
+
+1. **Reason:** can I say in one line why each button is there?
+2. **Every button:** did I click it once, on every screen and on a phone?
+3. **Words:** is every word plain, correct and said only once?
+4. **Match:** do the left side, the right side and the title say the same?
+5. **Truth:** is what I see also what I download?
+6. **Size:** is the most used thing the biggest, and the rare thing small?
+7. **Space:** 12px between buttons, 16px from the edges. Does anything touch, overlap or get cut off?
+8. **Text and corners:** nothing smaller than 13px, and the same corners everywhere?
+9. **Colour:** does each colour have only one meaning?
+10. **After the click:** is the screen still right after approving, closing or failing?
+11. **Nothing lost:** is everything from the last version still there, in the same place?
+12. **His full list:** did I compare the work with every point he gave?
+13. **Honesty:** did I say what is not done and not checked?
+
+**If one answer is wrong, it is not ready.**
+
+## Every point, in order
+
+### Before the counter had a file (versions 1 to 12)
+
+| Points | What went wrong | What to do | Total |
+|---|---|---|---|
+| **+22** | Counted together at the start: things in the wrong place 5, unclear names 4, empty or stuck screen 3, same thing shown twice 3, product cut off 3, coding while he was still giving feedback 2, wrong product's pictures 1, a double click broke the page 1 | **Check these eight first in every new tool** | 22 |
+
+### Versions 13 to 15: small things on every screen
+
+| Points | What went wrong | What to do | Total |
+|---|---|---|---|
+| **+1** | “Did you know?” was written before every loading fact | **Remove every word that is not needed** | 23 |
+| **+1** | The side buttons moved by themselves while the product was turned | **Nothing changes unless someone clicks** | 24 |
+| **+1** | He had to tell me to count his feedback | **Every feedback is counted without asking** | 25 |
+| **+1** | The keyline showed only red lines, so nobody knew front from back | **Write the panel names on it** | 26 |
+| **+1** | The same action had a different button on each screen | **Same action, same place, same button** | 27 |
+| **+2** | Green buttons did not match the yellow logo. Approve and Ask for a change gave no clear sign | **One meaning for each colour. Every click answers** | 29 |
+| **+2** | The colour note was in the wrong place, and too long | **Put a note where the eye needs it** | 31 |
+| **+1** | The client could not see the keyline | **What helps you check also helps the client** | 32 |
+| **+1** | “Shared with client” was shown before any link existed | **Show a part only when it is true** | 33 |
+| **+2** | No visible way to add a new client. The client name was shown twice | **Every action has a visible button. Every fact has one place** | 35 |
+| **+2** | “Start again” was too small. The same information was written twice | **Make it safe with Undo, not with small text** | 37 |
+| **+2** | Add variant was hidden in a menu, and it was called Size | **Use the word he uses, where he can see it** | 39 |
+| **+1** | He had to go back again and again to check each client's page | **Count the clicks of a daily job** | 40 |
+| **+9** | Nine more of the same kind, found only when he asked me to look | **Look for repeats yourself, before he asks** | 49 |
+| **+3** | A message could not be closed, the size list was incomplete, and he had to explain it twice | **Write what will appear before you build it** | 52 |
+| **+1** | The client link was too long | **Short enough to read and remember** | 53 |
+| **+1** | There was only one way back, so a frozen button would trap him | **The logo always goes home** | 54 |
+| **+2** | Edit and the client page looked the same. Side photos were shown where he did not need them | **One screen, one job** | 56 |
+| **+2** | A click changed nothing on the screen. Icons covered the switch in a narrow window | **Every click must show a change** | 58 |
+| **+1** | The question mark sat with the picture tools | **Every corner has one purpose** | 59 |
+| **+1** | Faint lines on the side of the can | **Zoom in before you say it is finished** | 60 |
+| **+7** | Seven while building: too much blue, a stretched hand, two green ticks, two men beside the booth, a closed-link page with a big logo and a small email, too much in the client list | **Look at the picture you made. Would you show it to a client?** | 67 |
+| **+2** | Options in two places, and options that appeared by surprise | **All views together, always in one place** | 69 |
+| **+2** | The top was crowded, and the icons could not be understood | **If an icon needs guessing, write the word** | 71 |
+
+### Versions 16 to 24: the reason was missed
+
+| Points | What went wrong | What to do | Total |
+|---|---|---|---|
+| **+3** | The product photos were removed from the client page, there were only buttons, and a message meant for him was shown to the client | **A client comes to see the product, not the tools** | 74 |
+| **+10** | The words were followed and the reason was missed. He said: this is not one mistake, this is 10 | **Ask what it is for, before you build** | 84 |
+| **+1** | His own product list was too prominent on the client page | **What is not important stays small** | 85 |
+| **+1** | The icons he liked were removed | **What he likes stays** | 86 |
+| **+1** | Going to Edit and going to the client page felt the same | **Two places need two feelings** | 87 |
+| **+1** | Compare size was shown for a product without a size | **No information, no button** | 88 |
+| **+1** | The new animation was only the old one reversed | **Different means really different** | 89 |
+| **+1** | It was still hard to see which screen was open | **One look must tell where you are** | 90 |
+| **+1** | A shadow he was only trying went to the client | **Nothing reaches a client without a click** | 91 |
+| **+10** | He asked for all buttons to change colour. Only one was changed | **Do all of it, not the part you prefer** | 101 |
+| **+10** | Ten more, found only when he asked. For example, the question “What do you think?” stayed after approval | **Check the state after each action, not only the first screen** | 111 |
+
+### Planning the next version: too many choices
+
+| Points | What went wrong | What to do | Total |
+|---|---|---|---|
+| **+1** | Closing Compare size returned to red lines | **Always return to the main view** | 112 |
+| **+1** | No name told which side was open | **Every view shows its name** | 113 |
+| **+1** | The background choice existed only for him, though the client needs it more | **Ask who really uses it** | 114 |
+| **+1** | The online store page was dropped, and he was not told | **If something goes, say so first** | 115 |
+| **+1** | Seven boxes all asked to be clicked | **One strong button, one soft, the rest quiet** | 116 |
+| **+1** | Download came before the choice of background | **Follow the order of work: choose, then download** | 117 |
+| **+3** | Too many background options, confusing Reset and Use for client, and an unclear name “Update design” | **Fewer choices, clear names** | 120 |
+| **+2** | Too many settings, and his wish for the client's background was misread | **Repeat back what you understood** | 122 |
+| **+1** | Extra colour controls were offered when he wanted none | **Do not add what was not asked** | 123 |
+| **+1** | A long wait with nothing to show | **Show something early** | 124 |
+
+### The big points
+
+| Points | What went wrong | What to do | Total |
+|---|---|---|---|
+| **+500** | Five times 100: too much effort, questions not answered, testing after he said no (counted twice), and longer than promised | **His time is worth more than your process** | 624 |
+| **+1000** | A better way to build was known from day one, and told only when he asked | **Say the best way first** | 1624 |
+
+### Going live: unclear help
+
+| Points | What went wrong | What to do | Total |
+|---|---|---|---|
+| **+1** | I suggested a connector, though he uploads the files himself | **Respect how he works** | 1625 |
+| **+10** | The same advice about a private repository was given again, without explaining the difference | **Do not repeat advice. Explain it once, fully** | 1635 |
+| **+1** | The wrong place in a menu | **Say when a screen may look different** | 1636 |
+| **+1** | No warning about a page that asked for payment details | **Warn before a scary page appears** | 1637 |
+| **+1** | A step that was not needed | **Remove every step you can** | 1638 |
+| **+1** | An error message was hidden behind another screen | **Test what happens when it fails** | 1639 |
+| **+1** | Two files had almost the same name | **The file name says what to do with it** | 1640 |
+| **+1** | Steps without links, for a person who does not know the website | **One link, one action** | 1641 |
+| **+1** | The product slid out of view on a laptop | **Try it with a touchpad** | 1642 |
+| **+1** | “Add size” stood among the viewing buttons | **Looking and editing do not mix** | 1643 |
+| **+1** | I asked again for a size he does not have | **If he does not have it, hide it** | 1644 |
+| **+1** | The difficult way was given for inviting a friend | **Find the way with the fewest steps** | 1645 |
+| **+1** | It sounded as if a button was ready, but it was only planned | **Say clearly: built, or only planned** | 1646 |
+| **+4** | Four layout faults, found by me before sending | **Finding it yourself is still counted** | 1650 |
+
+### Version 26: finished things were damaged
+
+| Points | What went wrong | What to do | Total |
+|---|---|---|---|
+| **+2** | The PDF button became tiny, and something that worked was changed | **A useful button is never made smaller** | 1652 |
+| **+1** | Invite, Sign out and Version history all had the same size | **Size shows importance** | 1653 |
+| **+1** | “No clutter” was heard as “delete the settings” | **Fold it away, do not delete it** | 1654 |
+| **+50** | These mistakes together, in one update | **Lock what is finished** | 1704 |
+| **+2** | Transparent was selected and grey was shown. An extra line had to explain it | **If it needs an explanation, it is wrong** | 1706 |
+| **+1** | The backgrounds were not in the order people use them | **Most used first** | 1707 |
+| **+1** | I planned to move things that already had their place | **Check your plan against what is locked** | 1708 |
+| **+1** | The colour note was in the wrong place again | **A fault that returns needs a rule** | 1709 |
+| **+2** | “Front and side” is not normal language, and the photo had two borders | **Read it aloud** | 1711 |
+| **+1711** | The whole total was doubled | **Repeating is worse than making a new mistake** | 3422 |
+
+### Version 27: the last faults
+
+| Points | What went wrong | What to do | Total |
+|---|---|---|---|
+| **+1** | He had to ask twice where the online store page was | **Say at the top what is missing** | 3423 |
+| **+2** | It was left out of the plan again, and he had to repeat himself | **Compare the plan with his full list** | 3425 |
+| **+4** | A booth was called a pack, Approve stayed bright while a change was written, Send only pretended to send, and Compare size opened a new screen | **Name the real thing. No pretend buttons. Same place** | 3429 |
+| **+4** | 3D view was selected but its photo was not highlighted. He counted it 4 times | **Both sides must agree** | 3433 |
+| **+8** | His feedback on the last details, such as panel names missing in the PDF, instructions without help, Buy now on a preview, a price that looked real, and a second screen nobody needs | **A dummy must look like a dummy. Help, do not only instruct** | 3441 |
+| **+1** | The first version of these lessons was too thin and did not explain the points | **Give the full reason, not only the rule** | 3442 |
