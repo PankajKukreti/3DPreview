@@ -147,13 +147,13 @@ export function createViewer(host, { look = {}, maxTexture = innerWidth < 800 ? 
   const withLabels = b => { if (isRound()) b.max.y += solid().head; else { b.min.x -= 2.35; b.max.x += 2.35; } return b; };
   // on a phone the product is the hero: it fills about 90% of the picture, and stays whole from every side
   const fillPhone = (b, phi) => {
-    const s = b.getSize(new THREE.Vector3()), t = Math.tan(camera.fov * Math.PI / 360), wide = Math.hypot(s.x, s.z) * .5; let d = wide / (t * camera.aspect * .72) + wide * .3;
+    const s = b.getSize(new THREE.Vector3()), t = Math.tan(camera.fov * Math.PI / 360), wide = Math.hypot(s.x, s.z) * .5; let d = wide / (t * camera.aspect * .76) + wide * .3;
     for (let a = 0; a < Math.PI; a += Math.PI / 12) {
       const u = new THREE.Vector3().setFromSphericalCoords(1, phi, a), up = new THREE.Vector3(0, 1, 0).addScaledVector(u, -u.y).normalize();
-      for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) { const c = new THREE.Vector3(x * s.x / 2, y * s.y / 2, z * s.z / 2); d = Math.max(d, c.dot(u) + Math.abs(c.dot(up)) / (t * .84)); }
+      for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) { const c = new THREE.Vector3(x * s.x / 2, y * s.y / 2, z * s.z / 2); d = Math.max(d, c.dot(u) + Math.abs(c.dot(up)) / (t * .92)); }
     } return d;
   };
-  function moveCamera(dir, instant, folds, delay = 0) { sway = null;          // glide to a direction, framed on the box
+  function moveCamera(dir, instant, folds, delay = 0) { sway = null; controls.minPolarAngle = 0; controls.maxPolarAngle = Q - .015;          // glide to a direction, framed on the box
     let b = bounds.clone();
     if (folds !== undefined) { const keep = getFolds(), was = S.pose; setFolds(folds); b = bounds.clone(); S.pose = was; setFolds(keep); }
     if (mode === 'flat') withLabels(b); else if (S.shadowKind === 'reflection') b.min.y -= (b.max.y - b.min.y) * .32;                       // room for the reflection
@@ -236,7 +236,7 @@ export function createViewer(host, { look = {}, maxTexture = innerWidth < 800 ? 
     if (dirty) { dirty = false; draw(); }
   }
   let moved = false;
-  renderer.domElement.addEventListener('pointerdown', () => { sway = null; }); controls.addEventListener('start', () => { camTween = null; moved = false; });
+  renderer.domElement.addEventListener('pointerdown', () => { sway = null; }); controls.addEventListener('start', () => { if (level) controls.minPolarAngle = controls.maxPolarAngle = controls.getPolarAngle(); camTween = null; moved = false; });
   controls.addEventListener('change', () => { if (!moved && !camTween && controls.enabled && pressed) { moved = true; onDrag?.(); } });
   let pressed = false; renderer.domElement.addEventListener('pointerdown', () => { pressed = true; }); addEventListener('pointerup', () => { pressed = false; });
   controls.addEventListener('end', () => onMove?.());
@@ -246,7 +246,8 @@ export function createViewer(host, { look = {}, maxTexture = innerWidth < 800 ? 
   const VIEWS = { angle: [.62, .42, 1], angleL: [-.6, .36, 1], angleR: [.6, .36, 1], front: [0, .07, 1], back: [0, .07, -1], left: [-1, .07, 0], right: [1, .07, 0], top: [0, 1, .02], bottom: [0, -1, .02], inside: [.8, .5, -1], straight: [0, .0151, 1] };
   const viewOf = name => new THREE.Vector3(...(name === 'angle' && isRound() ? shape === 'bottle' ? [-.5, .3, 1] : shape === 'booth' ? [.55, .2, 1] : [.62, .5, 1] : VIEWS[name]));
   const LEFT = { turn: THREE.MOUSE.ROTATE, move: THREE.MOUSE.PAN }; let hand = false;
-  const quiet = () => mode === 'design' && innerWidth <= 900 && matchMedia('(pointer:coarse)').matches;          // on a phone a finger swipes and scrolls. Turning starts after a hold, see phone/rail.js
+  let finger = false, level = false; const ray = new THREE.Raycaster();
+  const quiet = () => innerWidth <= 900 && matchMedia('(pointer:coarse)').matches && !finger;          // on a phone a finger beside the product swipes and scrolls. On the product it turns, see phone/rail.js
   const hold = () => { controls.touches.TWO = quiet() ? -1 : THREE.TOUCH.DOLLY_PAN; controls.mouseButtons.LEFT = mode === 'flat' ? LEFT.move : LEFT.turn; controls.touches.ONE = quiet() ? -1 : mode === 'flat' ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE; controls.enableRotate = mode !== 'flat'; controls.enablePan = mode === 'flat'; };
   const setMix = (key, to, wait = 0) => { mixTween ??= {}; mixTween[key] = { from: mix[key], to, t0: performance.now() + wait, ms: 480 }; };
   const size = () => new THREE.Vector2(host.clientWidth, host.clientHeight);
@@ -280,7 +281,13 @@ export function createViewer(host, { look = {}, maxTexture = innerWidth < 800 ? 
     centre() { moveCamera(mode === 'flat' ? viewOf('straight') : null); },
     direction: viewOf,
     nod() { if (mode !== 'design' || matchMedia('(prefers-reduced-motion:reduce)').matches) return; const go = () => { sway = { t0: performance.now(), from: new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target)).theta }; }; if (camTween) setTimeout(() => { if (!camTween && !sway && mode === 'design') go(); }, 900); else go(); },
-    turn(x, y) { sway = camTween = null; const s = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target)), k = 2 * Math.PI / host.clientHeight; s.theta -= x * k; s.phi = Math.max(controls.minPolarAngle + .02, Math.min(controls.maxPolarAngle - .02, s.phi - y * k)); camera.position.setFromSpherical(s).add(controls.target); dirty = true; onDrag?.(); },
+    // is the product under this point of the screen? A little room round it, because a finger is wide
+    hit(x, y) {
+      const r = renderer.domElement.getBoundingClientRect(), body = isRound() ? solid().root : root;
+      return [[0, 0], [-14, 0], [14, 0], [0, -14], [0, 14]].some(([a, b]) => { ray.setFromCamera(new THREE.Vector2((x + a - r.left) / r.width * 2 - 1, 1 - (y + b - r.top) / r.height * 2), camera); return ray.intersectObject(body, true).length > 0; });
+    },
+    finger(on) { finger = on; hold(); },
+    level(on) { level = on; },                                      // the store page: only left and right
     setShape(next, size) {
       const key = next === 'booth' ? JSON.stringify(size || {}) : ''; if (key && key !== this.boothKey) { if (solids.booth) { scene.remove(solids.booth.root); solids.booth.root.traverse(o => o.geometry?.dispose()); delete solids.booth; } setBooth(size); this.boothKey = key; }
       shape = next; root.visible = !isRound(); for (const k in solids) solids[k].root.visible = false; if (isRound()) solid().root.visible = true; tween = camTween = mixTween = null; roll = 0; },

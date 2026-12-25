@@ -1,7 +1,7 @@
 # THE RULE BOOK · Real 3D Preview
 **One file. Nothing else to read.** Read all of it before every build. A new decision replaces the old rule here, at once.
 
-**Mistake counter: 142195**
+**Mistake counter: 192216 · Rating: 0 of 10**
 
 ## Index
 1. Smart build: five questions before anything
@@ -104,6 +104,12 @@ A mistake is never alone. Before writing, and again before sending, go through t
 
 - `index.html`, `functions` and `_routes.json` keep their place, Cloudflare needs them there
 - Files behind the sign-in stay behind the sign-in after they move. The guard checks it
+
+**Colour, movement, messages (from v32)**
+- Yellow #F5DC8C means chosen, a thin line in #E3C25A where a surface is too much. Everything else is white and light grey. No black, no boxes
+- Movement: 0.25 seconds, slows down at the end. Panels 0.3 in, 0.25 out. Nothing jumps
+- A message says which product, what is happening, and when it is done. One message that changes its words
+- Rating: 10 at the start of a version, one mistake is one point less
 
 **Before the code**
 - Write the list of changes, one line each, with the minutes beside it. Every line over 2 minutes goes through the five questions
@@ -662,3 +668,31 @@ Everything stays where it is on the live page. Locked.
 | **+5000** | 15 minutes became 10 with one question, and the five questions were already in the rule book | **Ask them yourself, before the first number** | 142193 |
 | **+1** | He was given a time with conditions | **One clear number** | 142194 |
 | **+1** | Two faults found while checking v31: the details were open, and the swipe was blocked by an old line | **When a part changes, look for old lines that still speak for it** | 142195 |
+
+#### Version 32: he tried v31 on his real phone
+
+**What went wrong:** the 3D did not turn on the phone, side pictures stood too low, chosen buttons looked like the others, the link and the messages did not say what they are, the store did not look like a store.
+**Why:** I tested with a simulated finger and looked at 2 of 6 pictures. I wrote my own turning, though Keyline already had one that works.
+**The rule:** use what already works. Look at every picture. Look up online what people are used to, before saying a number.
+
+| Points | What went wrong | What to do | Total |
+|---|---|---|---|
+| **+5000** | One minute late | **Trim, then keep it** | 147195 |
+| **+1** | A question was misread | **Read it twice** | 147196 |
+| **+5000** | The online mistake page was not updated | **It belongs to every update** | 152196 |
+| **+3** | Hold to turn: nobody can guess it, and it was not smooth | **Finger on the product turns it, at once** | 152199 |
+| **+1** | Side pictures touched the dots | **Look at every picture** | 152200 |
+| **+2** | Chosen view too light, no icon | **Chosen must be seen at once** | 152202 |
+| **+4** | A link nobody understood, buttons that float, many files at once | **Say what it is. A line between two buttons. Give a choice** | 152206 |
+| **+5000** | A message did not say what is downloading | **What, how far, done. Always with the name** | 157206 |
+| **+5000** | Four seconds were a guess | **Look it up first: 6 seconds for two lines, 4 for one** | 162206 |
+| **+5003** | The store page showed the product from every side, an app icon while loading, and 000 ratings | **Look at a real store. Front, 3D, back, real life. No numbers** | 167209 |
+| **+5000** | The time was trimmed only after he asked | **Trim before you tell** | 172209 |
+| **+1** | An own turning was written though Keyline had a good one | **Reuse what works** | 172210 |
+| **+5002** | Icons moved above the words without asking, a black and white picture for Keyline | **Change only what he asked. Show the real thing** | 177212 |
+| **+5000** | 3D was put on a second screen | **The main thing stays on the home page** | 182212 |
+| **+2** | Downloads highlighted, black lines and boxes | **Yellow is chosen. Everything else white and light grey** | 182214 |
+| **+5000** | Icons on all three views, agreed differently before | **Compare with what was agreed** | 187214 |
+| **+1** | The time had to be explained | **Say where the minutes go** | 187215 |
+| **+1** | A comment switched off the code after it, the stars were gone. Found by looking, the second time | **A comment stands on its own line** | 187216 |
+| **+5000** | Version 32 was later than told | **Count the machine's waiting time too** | 192216 |

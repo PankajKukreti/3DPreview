@@ -9,7 +9,10 @@ import { storeTab } from '../parts/onlinestore.js';
 const host = document.createElement('div'), cover = document.createElement('div'); for (const e of [...document.body.children]) if (e.tagName !== 'SCRIPT') e.remove(); document.documentElement.className = ''; document.body.style.cssText = 'margin:0;display:block'; document.body.append(host, cover);
 const root = cover.attachShadow({ mode: 'open' }); root.innerHTML = `<style>${look()}</style><style>${CSS}${THEME}:host{z-index:60}:host(.gone){opacity:0;pointer-events:none;transition:opacity var(--soft-move)}#wait{position:fixed}</style><div id="wait"></div><div id="closed"></div>`;
 const loader = makeLoader(root.getElementById('wait')), closed = root.getElementById('closed'), wait = ms => new Promise(r => setTimeout(r, ms)), LIFE = ['main', 'next', 'use'];
-const LOAD = { title: 'Opening your designs', key: 'link', usual: 4 }; loader.start(LOAD);
+// the product itself from the first moment: the store page knows it from the tab before, a link brings its picture and name with the page
+let known = null; try { known = storeTab && JSON.parse(localStorage.getItem('packstudio-store')); } catch { }
+const card = document.querySelector('meta[property="og:image"]')?.content; if (card && !known) root.getElementById('wait').style.background = '#e6e6e6';
+const LOAD = known ? { src: known.src, title: known.name, note: 'Opening the online store', key: 'link', usual: 4 } : card ? { src: card, title: document.title, note: 'Loading in 3D', key: 'link', usual: 4 } : { title: 'Opening your designs', key: 'link', usual: 4 }; loader.start(LOAD);
 let LINK = window.CLIENT_LINK; const key = 'client-' + LINK; let mine = {}; try { mine = JSON.parse(localStorage.getItem(key)) || {}; } catch { }
 let store = null, page = null, shown = '', sheets = {};
 const idOf = p => p.id + '-v' + p.version, isOff = d => !d || d.off || d.on === false;

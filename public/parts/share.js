@@ -78,11 +78,11 @@ export function startShare(ask) {
   function box(grown) {
     const b = $('share'); b.hidden = !ask.now(); ask.draw(); if (!ask.now()) return; const s = shareOf(client()), now = ask.now(); b.classList.toggle('grown', !!grown);
     if (!s) return b.replaceChildren(el('button', { className: 'btn', innerHTML: ICON.share + 'Share with client', disabled: !shares, onclick: () => share() }));
-    const open = isOn(s), sw = el('input', { type: 'checkbox', className: 'sw', checked: open, title: open ? 'Link is on' : 'Link is off' }), code = el('button', { className: 'code', title: 'Copy link', innerHTML: `<span>${s.id}</span>${ICON.copy}` });
+    const open = isOn(s), sw = el('input', { type: 'checkbox', className: 'sw', checked: open, title: open ? 'Link is on' : 'Link is off' }), url = linkOf(s.id), short = url.replace(/^https?:\/\//, ''), code = el('button', { className: 'copyLink', innerHTML: ICON.copy + 'Copy link' });
     sw.onchange = () => { const to = sw.checked, put = v => { shares = shares.map(q => q.id === s.id ? { ...q, on: v } : q); box(); }; put(to); ask.say(to ? 'Your client can see the page again.' : 'The page closes for your client in a few seconds.'); save(s.id, { on: to }).catch(() => { put(!to); ask.say('This could not be saved. Please try again.'); }).then(sync); };
-    code.onclick = async () => { const ok = await copy(linkOf(s.id)); code.innerHTML = `<span>${s.id}</span>${ok ? ICON.tick : ICON.copy}`; ask.say(ok ? 'Link copied' : 'Copy did not work here'); setTimeout(box, 1800); };
-    const go = el('a', { className: 'code', title: 'Open the link', href: linkOf(s.id), target: '_blank', rel: 'noopener', innerHTML: ICON.out }); go.setAttribute('aria-label', 'Open the link');
-    b.replaceChildren(el('h2', {}, 'Shared with client', el('label', {}, sw)), ...(open ? [el('div', { className: 'linkRow' }, code, go)] : []), ...allOf(s));
+    code.onclick = async () => { const ok = await copy(linkOf(s.id)); ok ? ask.chip('Link copied ✓', { sub: short }) : ask.say('Copy did not work here'); };
+    const link2 = more => el('a', { href: url, target: '_blank', rel: 'noopener', ...more }), go = link2({ className: 'openLink', innerHTML: ICON.out + 'Open link' });
+    b.replaceChildren(el('h2', {}, 'Client link', el('label', {}, sw)), ...(open ? [link2({ className: 'address', textContent: short }), el('div', { className: 'linkRow' }, code, go)] : []), ...allOf(s));
   }
   // a client with several products: tick exactly the ones this link shows. One always stays; the switch closes the whole link
   function allOf(s) {

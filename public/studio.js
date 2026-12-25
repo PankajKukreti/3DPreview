@@ -18,7 +18,8 @@ import { makeAnswer, ANSWER } from './parts/answer.js';
 import { longDate } from './words.js';
 import { ICON } from './icons.js';
 import { THEME } from './theme/theme.js';
-import { PHONE } from './phone/look.js';
+import { PHONE, RAIL } from './phone/look.js';
+import { makeSheet } from './phone/sheet.js';
 import { COMPUTER } from './computer/look.js';
 import { makeShell } from './phone/shell.js';
 import { makeBig } from './phone/big.js';
@@ -36,7 +37,7 @@ import { makeLoader } from './loader.js';
 import { makeBackup, readBackup, putBack } from './backup.js';
 import { sidesOf, fullName, bareSide } from './sides.js';
 import { startShare } from './parts/share.js';
-startPicker(); document.head.append(Object.assign(document.createElement('style'), { textContent: THEME + COMPUTER + PHONE + hidden() }));
+startPicker(); document.head.append(Object.assign(document.createElement('style'), { textContent: THEME + COMPUTER + PHONE + RAIL + hidden() }));
 
 const $ = id => document.getElementById(id), copy = o => structuredClone(o);
 const press = (box, on) => { for (const b of $(box).querySelectorAll('button')) b.setAttribute('aria-pressed', b === on); };
@@ -228,7 +229,7 @@ const big = makeBig(document.body), chip = makeChip($('msg')), allIds = () => [.
 const gallery = makeGallery($, { rail: true, picture: async id => { if (card.life[id]) return loadImage(card.life[id]); await settle(); return cut(viewer, 1000, viewOf(id)); }, tap: (id, pic) => big(pic?.src || (pic || $('stage').querySelector('canvas:not(.bg)')).toDataURL(), async () => id === 'compare' ? png(await gallery.compareFile(true)) : card.life[id] ? asPng(card.life[id]) : png(id === 'angle' ? cut(viewer, 1600) : cut(viewer, 1600, viewOf(id)))), product: () => card, ids, viewer: () => viewer, live: () => !!card, setMode: (m, dir) => { now.mode = m; viewer.setMode(m, now.look.pose === 'flat' ? 'closed' : now.look.pose, dir); },
   one: (name, id, free) => get.one(name, async () => { if (free?.call) return png(backdrop.behind(await free())); if (LIFE_IDS.includes(id)) return asPng(card.life[id]); await settle(); const n = seeing ? 2000 : +$('size').value || 4000; return png(backdrop.behind(viewer.draw(n, n, { ...(free ? { fit: true } : { view: viewOf(id) }), transparent: true }))); }),
   bare: side => bareSide(now, side), size: () => sizeText(now), front, say });
-const get = makeDownloads($, { product: () => card, ids: allIds, ready: () => !busy && !!card, client: () => now.company, chip, background: () => backdrop.now(), image: async id => { if (id === 'compare') return png(backdrop.behind(await gallery.compareFile(backdrop.isDark()))); if (card.life[id]) return asPng(card.life[id]); await settle(); return png(backdrop.behind(cut(viewer, 2000, viewOf(id)))); }, before: () => checked(true), pdf: async tell => { await settle(); return savePdf(viewer, now, sheet, { ...maker(), blob: true }, tell); } });
+const get = makeDownloads($, { product: () => card, ids: allIds, ready: () => !busy && !!card, client: () => now.company, chip, sheet: makeSheet(document.body), background: () => backdrop.now(), image: async id => { if (id === 'compare') return png(backdrop.behind(await gallery.compareFile(backdrop.isDark()))); if (card.life[id]) return asPng(card.life[id]); await settle(); return png(backdrop.behind(cut(viewer, 2000, viewOf(id)))); }, before: () => checked(true), pdf: async tell => { await settle(); return savePdf(viewer, now, sheet, { ...maker(), blob: true }, tell); } });
 $('clientSide').innerHTML = ABOUT; $('answerSide').innerHTML = ANSWER + FEEDBACK; const mail = makeFeedback($, { product: () => fullName(now), link: () => share.address() || location.origin, maker: () => maker(), say }), shell = makeShell($, { home: document.body, menu: () => true, link: () => share.link(), title: () => fullName(now), say }); $('toClient').onclick = () => $('client').click(); $('toEdit').onclick = () => $('edit').click(); const about = makeAbout($, { product: () => card, full: () => now, shape: () => now.shape, say, designer: () => maker().name, kind: () => shapeOf(now).name, size: () => sizeText(now), date: () => now.at || Date.now() });
 // Approve and Ask for a change really work here too: the answer is saved and shows on Edit at once
 const answer = makeAnswer($, { product: () => card, answer: () => now.status === 'approved' ? { is: 'approved', at: now.approvedOn || Date.now() } : answerOf(now), say, designer: () => maker().name, sent: () => 'Saved. You will see it on Edit too.', send: async (_, a) => { const p = now, id = `own_${p.id}-v${p.version}`, doc = { link: 'own', product: p.id, version: p.version, name: p.name, client: p.company, ...a }; await store.set('answers/' + id, doc); if (a.is === 'change' && p.status === 'approved') { p.status = 'sent'; changed(p, false); } hear([...answers.filter(q => q.id !== id), { ...doc, id }]); } });
@@ -260,7 +261,7 @@ function lifeOf(p) {
   for (const { id } of LIFE) { const f = have[id]; if (f && (f[0] === '@' ? own.includes(f) && !p.art : (p.lifeFor?.[id] ?? artOf(p)) === artOf(p))) out[id] = f; } return out;
 }
 let answers = []; const answerOf = p => answers.filter(q => q.product === p.id && q.is && (q.version || 1) === p.version).sort((x, y) => x.at < y.at ? 1 : -1)[0];
-share = startShare({ lookOf, now: () => now, products: () => products.filter(p => !p.deleted), store: () => store, sheetOf: p => getSheet(p), sides, maker: () => maker(), lifeOf, fileUrl, say, seeing: () => seeing, draw: () => list.draw(), loader: makeLoader($('wait')), busy: () => busy || win.isOpen() || paused, shape: shapeOf, size: sizeText, answer: q => answerOf(q) });
+share = startShare({ lookOf, now: () => now, products: () => products.filter(p => !p.deleted), store: () => store, sheetOf: p => getSheet(p), sides, maker: () => maker(), lifeOf, fileUrl, say, chip, seeing: () => seeing, draw: () => list.draw(), loader: makeLoader($('wait')), busy: () => busy || win.isOpen() || paused, shape: shapeOf, size: sizeText, answer: q => answerOf(q) });
 // a change you marked as done is finished. If the client writes again, it is new and shows again
 const isDone = p => { const a = answerOf(p); return a?.is === 'change' && a.at === p.doneAt; };
 const approvedNew = p => p.status === 'approved' && p.approvedFrom === 'client' && answerOf(p)?.is === 'approved' && answerOf(p).at !== p.doneAt, changeNew = p => p.status !== 'approved' && answerOf(p)?.is === 'change' && !isDone(p);

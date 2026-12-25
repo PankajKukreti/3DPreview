@@ -7,7 +7,7 @@ export function makeLoader(box) {
   box.classList.add('loader'); box.setAttribute('role', 'status');
   box.innerHTML = '<div class="loadTile"><img alt=""></div><b></b><div class="loadRow"><div class="loadBar"><i></i></div><small></small></div><p class="loadFact"></p><button class="dark" hidden>Try again</button>';
   const [tile, name, row, fact, again] = box.children, pic = tile.firstChild, fill = row.firstChild.firstChild, left = row.lastChild; pic.src = LOGO; let timer = 0, facts = 0, at = 0, shown = 0, real = 0, job = {}, n = Math.floor(Math.random() * FACTS.length);
-  const next = () => { fact.style.opacity = 0; setTimeout(() => { fact.textContent = FACTS[n++ % FACTS.length]; fact.style.opacity = 1; }, 250); };
+  let note = ''; const next = () => { if (note) { fact.textContent = note; fact.classList.add('need'); return; } fact.style.opacity = 0; setTimeout(() => { fact.textContent = FACTS[n++ % FACTS.length]; fact.style.opacity = 1; }, 250); };
   const stop = () => { clearInterval(timer); clearInterval(facts); timer = facts = 0; };
   function tick() {
     const t = (Date.now() - at) / 1000, k = t / job.usual, guess = k < 1 ? 88 * k : 88 + 10 * (1 - Math.exp(1 - k)), want = Math.max(real, guess); shown += (want - shown) * .12; fill.style.width = shown + '%';
@@ -16,8 +16,8 @@ export function makeLoader(box) {
   return {
     on: () => box.classList.contains('on'),
     // key: the time is learned under this name on your own computer.
-    start({ src, title, key, usual = 6, again: job2 }) {
-      if (!timer) { at = Date.now(); shown = real = 0; } job = { key, usual: times()[key] || usual, again: job2 }; pic.src = src || LOGO; name.textContent = title; again.hidden = true; again.onclick = job2; box.classList.add('on'); box.inert = false; stop(); fact.classList.remove('need'); next(); facts = setInterval(next, 4500); tick(); timer = setInterval(tick, 80);
+    start({ src, title, key, usual = 6, again: job2, note: job2note = '' }) {
+      if (!timer) { at = Date.now(); shown = real = 0; } job = { key, usual: times()[key] || usual, again: job2 }; pic.src = src || LOGO; name.textContent = title; note = job2note; again.hidden = true; again.onclick = job2; box.classList.add('on'); box.inert = false; stop(); fact.classList.toggle('need', !!note); fact.textContent = note; next(); facts = setInterval(next, 4500); tick(); timer = setInterval(tick, 80);
     },
     step(share) { real = Math.max(real, share * 97); },
     async done(words, wait = 220) {

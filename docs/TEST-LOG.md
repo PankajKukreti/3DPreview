@@ -7,3 +7,5 @@
 | v31 | Locked files stay locked, link picture and name | server check | ok |
 | v31 | Nothing lost since v30, no green, no locked file on the client page | guard | ok |
 | v31 | Real phone: feel of hold and swipe, saving on an iPhone, WhatsApp | not possible here | he tests |
+| v32 | Finger on the product turns, beside it swipes, small pictures, Keyline, zip on the phone, store page, client link, Edit | phone 360 x 690 and computer 1440 x 860, one can, one box, link without sign-in | ok |
+| v32 | Booth, bottles, separate images, PDF, real phone | not checked | he tries |
