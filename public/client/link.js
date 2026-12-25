@@ -1,6 +1,7 @@
-// VERSION v32b
+// VERSION v33
 // link.js: opens the client page from a shared link, and keeps it up to date by itself.
 import { keepFresh } from '../theme/fresh.js';
+import { ALL_LIFE } from '../life.js';
 import { mount, closedPage } from './client.js';
 import { look, CSS } from './page.js';
 import { THEME } from '../theme/theme.js';
@@ -12,7 +13,7 @@ import { storeTab } from '../parts/onlinestore.js';
 keepFresh(() => { const page = [...document.querySelectorAll('*')].find(e => e.shadowRoot)?.shadowRoot; return ![...(page?.querySelectorAll('textarea') || [])].some(f => f.value.trim()); });
 const host = document.createElement('div'), cover = document.createElement('div'); for (const e of [...document.body.children]) if (e.tagName !== 'SCRIPT') e.remove(); document.documentElement.className = ''; document.body.style.cssText = 'margin:0;display:block'; document.body.append(host, cover);
 const root = cover.attachShadow({ mode: 'open' }); root.innerHTML = `<style>${look()}</style><style>${CSS}${THEME}:host{z-index:60}:host(.gone){opacity:0;pointer-events:none;transition:opacity var(--soft-move)}#wait{position:fixed}</style><div id="wait"></div><div id="closed"></div>`;
-const loader = makeLoader(root.getElementById('wait')), closed = root.getElementById('closed'), wait = ms => new Promise(r => setTimeout(r, ms)), LIFE = ['main', 'next', 'use'];
+const loader = makeLoader(root.getElementById('wait')), closed = root.getElementById('closed'), wait = ms => new Promise(r => setTimeout(r, ms)), LIFE = ALL_LIFE;
 // the product itself from the first moment: the store page knows it from the tab before, a link brings its picture and name with the page
 let known = null; try { known = storeTab && JSON.parse(localStorage.getItem('packstudio-store')); } catch { }
 const card = document.querySelector('meta[property="og:image"]')?.content; if (card && !known) root.getElementById('wait').style.background = '#e6e6e6';

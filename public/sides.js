@@ -1,7 +1,9 @@
+// VERSION v33
 // sides.js: the names of the sides, which side faces you, and which sides have a design on them. Used by every screen, the pictures and the PDF.
 import { shapeOf } from './shapes.js';
 import { rectOf } from './panels.js';
 export const SIDE_NAMES = { front: 'Front', angle: '3D view', back: 'Back', left: 'Left side', right: 'Right side', top: 'Top' };
+export const sideName = (p, id) => id === 'left' && p?.shape === 'book' ? 'Spine' : SIDE_NAMES[id];
 export const fullName = p => [p.name, p.variant].filter(Boolean).join(' ');
 
 export function facing({ p, t }) {                                 // which side is facing right now
@@ -14,7 +16,7 @@ export const bareSide = (p, side) => { const s = shapeOf(p); return side !== 'an
 // where each side lies on the flat design, in the points of the keyline page
 function places(p) {
   const s = shapeOf(p), out = {}, L = s.label;
-  if (L) for (const [name, at, w] of L.panels) { const id = /back/i.test(name) ? 'back' : /right/i.test(name) ? 'right' : /left|^side/i.test(name) ? 'left' : ''; if (id) out[id] = [s.area.x + s.area.w * at / L.w, s.area.y, s.area.x + s.area.w * (at + w) / L.w, s.area.y + s.area.h]; }
+  if (L) for (const [name, at, w] of L.panels) { const id = /back/i.test(name) ? 'back' : /right/i.test(name) ? 'right' : /left|^side|^spine/i.test(name) ? 'left' : ''; if (id) out[id] = [s.area.x + s.area.w * at / L.w, s.area.y, s.area.x + s.area.w * (at + w) / L.w, s.area.y + s.area.h]; }
   else for (const q of s.panels) if (['back', 'left', 'right', 'top'].includes(q.id)) out[q.id] = rectOf(q);
   return out;
 }

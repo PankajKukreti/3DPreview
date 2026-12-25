@@ -1,7 +1,9 @@
+// VERSION v33
 // shapes.js: the product shapes the Studio knows. A design is matched to a shape by the size of its artboard.
 import { PANELS, BOX } from './panels.js';
 import { CAN_PANELS } from './can.js';
 import { BOTTLE_PANELS } from './bottle.js';
+import { BOOK, BOOK_PANELS, BOOK_LABEL } from './book.js';
 import { BOOTH, SLOTS, boothPanels } from './booth.js';
 
 export const SHAPES = {
@@ -17,6 +19,11 @@ export const SHAPES = {
     name: 'Handle bottle', noun: 'Bottle', page: { w: 817.66, h: 453.54 }, area: { x: 67.1, y: 47.56, w: 711.5, h: 368.5 }, scale: 11.4,
     panels: [{ id: 'wrap', pts: [[67.1, 47.56], [778.6, 47.56], [778.6, 416.06], [67.1, 416.06]], art: 1 }], label: { w: 251, h: 130, panels: BOTTLE_PANELS }, size: () => ({ w: 138, d: 74, h: 218, top: 74 }),
   },
+};
+// the book's cover, laid flat: back, spine, front. 72 points = 1 inch
+SHAPES.book = {
+  name: 'Paperback book', noun: 'Book', unit: 'in', page: { w: 834.264, h: 560.88 }, area: { x: 0, y: 0, w: 834.264, h: 560.88 }, scale: 4.1667,
+  panels: [{ id: 'wrap', pts: [[0, 0], [834.264, 0], [834.264, 560.88], [0, 560.88]], art: 1 }], label: { ...BOOK_LABEL, panels: BOOK_PANELS }, size: () => ({ ...BOOK, top: BOOK.d }),
 };
 // the booth's flat sheet: header above, then left side, front and right side in a row. 72 points = 1 inch, 3 inch margin
 SHAPES.booth = {

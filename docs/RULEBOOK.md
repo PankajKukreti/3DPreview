@@ -1,7 +1,7 @@
 # THE RULE BOOK · Real 3D Preview
 **One file. Nothing else to read.** Read all of it before every build. A new decision replaces the old rule here, at once.
 
-**Mistake counter: 252243 · Rating: 0 of 10**
+**Mistake counter: 282252 · Rating: 0 of 10**
 
 ## 0. LOCKED: hardcoded rules. They never change
 
@@ -25,6 +25,10 @@
 | 14 | One job, one way to do it: one view, one OK. If two things on the screen do the same, one goes |
 | 15 | The store is made from the same pieces as the client page. No new pieces |
 | 17 | Phone: the first screen ends with Background, right above the downloads. The product keeps its size, the space round it grows |
+| 18 | A new product is only a new product: same screens, same buttons, same words. Nothing else goes into that build |
+| 19 | Desktop and laptop: all four icons. Mobile: only the chosen one |
+| 20 | No address is given before it was opened. Say what opens there today |
+| 21 | He tests look and feel. One check here: it opens, and the other products are the same |
 | 16 | Hints are movement, never text: one small wobble, once. No flicker |
 
 **Before “ready”, five questions about the part that changed:** many or few (1, 6, 10)? long or missing? another product? another device, a slow phone? is everything from the last version still there?
@@ -813,3 +817,20 @@ Everything stays where it is on the live page. Locked.
 8. One job, one way: one view, one button, one hint.
 9. New pages are made from pieces that exist already.
 10. A real phone decides, not my simulated one. What was not tried on a real phone is said plainly.
+
+#### v33: the book, and the own address
+
+**What went wrong:** six other changes were mixed into one new product. A new logo animation was planned although a loading screen exists. The smart build list was not opened first.
+**The rule:** open SMART-BUILD.md before every build. Its first line is the most important one: never make what is already made.
+
+| Points | What went wrong | What to do | Total |
+|---|---|---|---|
+| **+10002** | An address was given without checking it, steps he had already done were asked again | **Check first, then answer** | 262245 |
+| **+5001** | The old page design shows for a second when the tool starts | **The loading screen goes away last** | 267246 |
+| **+3** | The selection jumps over other pictures, colourful pictures stood before the plain ones, logo without life | **One tap, one movement. Plain first, colourful last** | 267249 |
+| **+1** | Checks took longer than the work | **He tests, one check here** | 267250 |
+| **+10000** | Wanted to change icons that were finalised | **Look at the finished screens first** | 277250 |
+| **+2** | RGB line floats, too many things in one build | **One thing at a time** | 277252 |
+| **+5000** | Smart build list not used | **Open it before every build** | 282252 |
+
+**Plus points: 20.** The spine text ran from bottom to top. Seen before the print, told once, with the reason.

@@ -1,14 +1,17 @@
-// VERSION v32c
+// VERSION v33
 // gallery.js: the middle of both screens. Left column: only photos of the product. Top right, small: Flat view, Keyline, Compare size.
 // Your tool and the client page use this same piece, so they cannot differ. Nothing here changes unless you click it.
-import { SIDE_NAMES, facing, fullName } from './sides.js';
+import { ALL_LIFE } from './life.js';
+import { sideName, SIDE_NAMES, facing, fullName } from './sides.js';
 import { picture } from './pictures.js';
 import { makeCompare, trim } from './parts/compare.js';
 import { isOn } from './parts.js';
 import { ICON } from './icons.js';
 import { breathe, glideIn, wobble } from './theme/glide.js';
 import { makeRail } from './phone/rail.js';
-export const LIFE_IDS = ['main', 'next', 'use'], NAME = { ...SIDE_NAMES, '3d': 'Front', compare: 'Compare size', keyline: 'Keyline', flat: 'Flat view', main: 'Main picture', next: 'Where used', use: 'In use' };
+export const LIFE_IDS = ALL_LIFE, NAME = { ...SIDE_NAMES, '3d': 'Front', compare: 'Compare size', keyline: 'Keyline', flat: 'Flat view', main: 'Main picture', next: 'Where used', use: 'In use', stand: 'Front and spine', tilt: 'Tilted', above: 'From above', pair: 'Front and back' };
+// a book shows its plain sides first and the photos last
+export const inOrder = (p, photos, sides) => p.shape === 'book' ? [...sides, ...photos] : [...photos, ...sides];
 export const viewOf = id => id === '3d' ? 'front' : id;
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 
@@ -19,6 +22,7 @@ export function makeGallery($, on) {
   const inSight = () => { if (innerWidth <= 900 && stage.getBoundingClientRect().top < 40) stage.scrollIntoView({ behavior: 'smooth', block: 'start' }); };          // on a phone the small pictures are below: go up, so the change is seen
   function thumbs() {
     const p = on.product(); if (!p) return; const all = on.ids(); rail?.fill(); setTimeout(more); $('thumbs').style.setProperty('--n', all.length);
+    NAME.left = sideName(p, 'left');
     // the same pictures as before: the row stays, only a picture that is new changes
     const have = [...$('thumbs').querySelectorAll('button')], same = have.filter(b => b.dataset.id !== 'compare'); if (mine === p && same.length === all.length && same.every((b, i) => b.dataset.id === all[i])) { for (const b of same) { const src = p.life[b.dataset.id] || p.thumbs[b.dataset.id], i = b.querySelector('img'); if (!src) continue; if (!i) { b.append(el('img', { src, alt: '', draggable: false })); b.classList.remove('wait'); } else if (i.getAttribute('src') !== src) i.src = src; } return lit(); } mine = p;
     $('thumbs').replaceChildren(...all.map(id => { const src = p.life[id] || p.thumbs[id], b = el('button', { title: NAME[id], onclick: () => { show(id); inSight(); } }); b.setAttribute('aria-label', b.title); if (src) b.append(el('img', { src, alt: '', draggable: false })); else b.classList.add('wait'); b.dataset.id = id; return b; })); lit();

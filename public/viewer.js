@@ -1,9 +1,10 @@
-// VERSION v32c
+// VERSION v33
 // viewer.js: lights the product, folds or unrolls it, and draws it. The shapes are in panels.js (box) and can.js.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { PANELS, CAP, RISE, Q, K, P, BOARD, panelGeometry, paperGrain, makeCap, lineGeometry, makeLabels } from './panels.js';
 import { makeCan } from './can.js';
+import { makeBook } from './book.js';
 import { makeBottle } from './bottle.js';
 import { makeBooth, setBooth } from './booth.js';
 import { studioRoom } from './studiolight.js';
@@ -84,7 +85,7 @@ export function createViewer(host, { look = {}, maxTexture = innerWidth < 800 ? 
   const cap = makeCap(capMat); cap.matrixAutoUpdate = false; root.add(cap);
 
   let labels = makeLabels(0); root.add(labels);
-  const MAKE = { can: makeCan, bottle: makeBottle, booth: makeBooth }, solids = {};    // made the first time they are needed
+  const MAKE = { can: makeCan, bottle: makeBottle, booth: makeBooth, book: makeBook }, solids = {};    // made the first time they are needed
   const solid = () => solids[shape] ??= (o => { scene.add(o.root); return o; })(MAKE[shape]({ artShader, redMat, grain, scene }));
   let shape = 'box', roll = 0; const isRound = () => shape !== 'box';   // roll: 0 the label is on the product, 1 it lies flat
 
@@ -245,7 +246,7 @@ export function createViewer(host, { look = {}, maxTexture = innerWidth < 800 ? 
   controls.addEventListener('change', () => { dirty = true; });
 
   const VIEWS = { angle: [.62, .42, 1], angleL: [-.6, .36, 1], angleR: [.6, .36, 1], front: [0, .07, 1], back: [0, .07, -1], left: [-1, .07, 0], right: [1, .07, 0], top: [0, 1, .02], bottom: [0, -1, .02], inside: [.8, .5, -1], straight: [0, .0151, 1] };
-  const viewOf = name => new THREE.Vector3(...(name === 'angle' && isRound() ? shape === 'bottle' ? [-.5, .3, 1] : shape === 'booth' ? [.55, .2, 1] : [.62, .5, 1] : VIEWS[name]));
+  const viewOf = name => new THREE.Vector3(...(name === 'angle' && isRound() ? shape === 'bottle' ? [-.5, .3, 1] : shape === 'booth' ? [.55, .2, 1] : shape === 'book' ? [-.62, .26, 1] : [.62, .5, 1] : VIEWS[name]));
   const LEFT = { turn: THREE.MOUSE.ROTATE, move: THREE.MOUSE.PAN }; let hand = false;
   let finger = false, level = false; const ray = new THREE.Raycaster();
   const quiet = () => innerWidth <= 900 && matchMedia('(pointer:coarse)').matches && !finger;          // on a phone a finger beside the product swipes and scrolls. On the product it turns, see phone/rail.js

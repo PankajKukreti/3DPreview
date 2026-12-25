@@ -1,4 +1,4 @@
-// VERSION v32b
+// VERSION v33
 // studio.js: joins the screen to the box. One product is open at a time and every change saves itself.
 import { glideIn } from './theme/glide.js';
 import { keepFresh } from './theme/fresh.js';
@@ -14,7 +14,7 @@ import { openStore } from './store.js';
 import { canvas, loadImage, readDesign, toBlob, wrap, nameParts } from './artwork.js';
 import { saveFile, fileName, sizeText } from './downloads.js';
 import { cut, png, asPng } from './pictures.js';
-import { makeGallery, LIFE_IDS, viewOf } from './gallery.js';
+import { makeGallery, inOrder, LIFE_IDS, viewOf } from './gallery.js';
 import { makeDownloads } from './parts/downloads.js';
 import { makeAbout, ABOUT } from './parts/about.js';
 import { makeAnswer, ANSWER } from './parts/answer.js';
@@ -34,7 +34,7 @@ import { shapeOf } from './shapes.js';
 import { K } from './panels.js';
 import { keylineSvg } from './keyline.js';
 import { startPicker } from './picker.js';
-import { LIFE } from './life.js';
+import { ALL_LIFE } from './life.js';
 import { startProductWindow, smallOf } from './product.js';
 import { makeLoader } from './loader.js';
 import { makeBackup, readBackup, putBack } from './backup.js';
@@ -121,8 +121,8 @@ async function show(moveCamera = true) {
 }
 // what the middle and the client's panel show: the real-life pictures and a small image of every side
 let card = null; const small = {};
-async function makeCard(p) { const have = lifeOf(p), life = {}; for (const id of LIFE_IDS) if (have[id]) try { life[id] = await fileUrl(have[id]); } catch { } card = { id: p.id, name: p.name, variant: p.variant, version: p.version, whatChanged: p.whatChanged, life, cover: p.thumb, thumbs: small[p.id] ??= {}, sides: p.sides }; }
-const clientIds = () => ['angle', '3d', ...LIFE_IDS.filter(id => card.life[id]), ...(card.sides || [])], ids = clientIds;
+async function makeCard(p) { const have = lifeOf(p), life = {}; for (const id of LIFE_IDS) if (have[id]) try { life[id] = await fileUrl(have[id]); } catch { } card = { id: p.id, shape: p.shape, name: p.name, variant: p.variant, version: p.version, whatChanged: p.whatChanged, life, cover: p.thumb, thumbs: small[p.id] ??= {}, sides: p.sides }; }
+const clientIds = () => ['angle', '3d', ...inOrder(now, LIFE_IDS.filter(id => card.life[id]), card.sides || [])], ids = clientIds;
 let imagesT; function sideImages(again) {
   clearTimeout(imagesT); imagesT = setTimeout(async () => { const p = now, mine = card; let first = !again; for (const id of ['angle', '3d', ...(mine.sides || [])]) { if (mine.thumbs[id] && !again) continue; while (viewer.moving() && p === now) await pause(120); if (p !== now || mine !== card) return; mine.thumbs[id] = cut(viewer, 180, viewOf(id)).toDataURL('image/webp', .85); gallery.thumbs(); await pause(40); }
     if (p === now && mine === card && !viewer.moving()) { mine.story = null; storyOf(); } }, 250);
@@ -262,7 +262,7 @@ const fileUrl = id => id[0] === '@' ? id.slice(1) : store.fileUrl(id);   // @ = 
 // a product shows only its own pictures, and only those made for the design it has now
 function lifeOf(p) {
   const own = Object.values(madeFrom(p)?.life || {}), have = p.life || madeFrom(p)?.life || {}, out = {};
-  for (const { id } of LIFE) { const f = have[id]; if (f && (f[0] === '@' ? own.includes(f) && !p.art : (p.lifeFor?.[id] ?? artOf(p)) === artOf(p))) out[id] = f; } return out;
+  for (const id of ALL_LIFE) { const f = have[id]; if (f && (f[0] === '@' ? own.includes(f) && !p.art : (p.lifeFor?.[id] ?? artOf(p)) === artOf(p))) out[id] = f; } return out;
 }
 let answers = []; const answerOf = p => answers.filter(q => q.product === p.id && q.is && (q.version || 1) === p.version).sort((x, y) => x.at < y.at ? 1 : -1)[0];
 share = startShare({ lookOf, now: () => now, products: () => products.filter(p => !p.deleted), store: () => store, sheetOf: p => getSheet(p), sides, maker: () => maker(), lifeOf, fileUrl, say, chip, seeing: () => seeing, draw: () => list.draw(), loader: makeLoader($('wait')), busy: () => busy || win.isOpen() || paused, shape: shapeOf, size: sizeText, answer: q => answerOf(q) });

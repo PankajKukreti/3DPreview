@@ -1,8 +1,10 @@
+// VERSION v33
 // keyline.js: the keyline file for Illustrator. Red lines, panel names, no-print areas and the photo are separate named groups.
 // Every group here is left out again when the finished design is imported.
 import { PANELS, CAP, keyLines, rectOf } from './panels.js';
 import { CAN_PANELS } from './can.js';
 import { BOTTLE_PANELS, OUTLINE } from './bottle.js';
+import { BOOK_PANELS } from './book.js';
 import { boothPanels } from './booth.js';
 import { shapeOf } from './shapes.js';
 
@@ -13,7 +15,7 @@ const NAMES = {                                                    // panel: nam
 };
 
 export function keylineSvg(product, photo, facts) {
-  const flat = product.shape === 'booth' && boothPanels(product.booth), page = flat ? { w: (Math.max(...flat.map(q => q[2] + q[4])) + 6) * 72, h: (Math.max(...flat.map(q => q[3] + q[5])) + 6) * 72 } : shapeOf(product).page, bottle = product.shape === 'bottle', can = product.shape === 'can' || bottle, u = bottle ? .6 : can ? 1 : 5;   // u: text and line size for this artboard
+  const flat = product.shape === 'booth' && boothPanels(product.booth), page = flat ? { w: (Math.max(...flat.map(q => q[2] + q[4])) + 6) * 72, h: (Math.max(...flat.map(q => q[3] + q[5])) + 6) * 72 } : shapeOf(product).page, bottle = product.shape === 'bottle', can = product.shape === 'can' || bottle, u = bottle ? .6 : can || product.shape === 'book' ? 1 : 5;   // u: text and line size for this artboard
   const text = (t, x, y, size, { bold, colour = INK, turn, anchor = 'middle' } = {}) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="Arial, Helvetica, sans-serif" font-size="${(size * u).toFixed(1)}"${bold ? ' font-weight="700"' : ''} fill="${colour}" text-anchor="${anchor}"${turn ? ` transform="rotate(180 ${x.toFixed(1)} ${y.toFixed(1)})"` : ''}>${esc(t)}</text>`;
   const names = [], areas = [], lines = [];
 
@@ -22,6 +24,8 @@ export function keylineSvg(product, photo, facts) {
       const X = 216 + x * 72, Y = 216 + y * 72, mid = X + w * 36, at = Y + h * 36; lines.push(`<rect x="${X}" y="${Y}" width="${w * 72}" height="${h * 72}"/>`);
       names.push(text(name, mid, at, 24, { bold: true }), text(`${w} × ${h} in`, mid, at + 130, 15, { colour: SOFT }));
     }
+  } else if (product.shape === 'book') {
+    for (const [name, s, w, size] of BOOK_PANELS) { const x = s * 72 / 25.4, W = w * 72 / 25.4; lines.push(`<rect x="${x.toFixed(2)}" y="0" width="${W.toFixed(2)}" height="${page.h}"/>`); names.push(text(name, x + W / 2, page.h / 2, 22, { bold: true }), text(size, x + W / 2, page.h / 2 + 22, 13, { colour: SOFT })); }
   } else if (bottle) {
     const X = 67.1, Y = 47.56, mm = 72 / 25.4, at = (s, y) => `${(X + s * mm).toFixed(2)} ${(Y + y * mm).toFixed(2)}`, H = 368.5;
     const right = OUTLINE.map(([y, h]) => at(125.7 + h, y)), left = OUTLINE.map(([y, h]) => at(125.3 - h, y)).reverse();
@@ -58,9 +62,9 @@ export function keylineSvg(product, photo, facts) {
 
   // top right: small photo with the product's name
   const booth = product.shape === 'booth', size = bottle ? 40 : can ? 106 : booth ? 560 : 1450, px = page.w - size - (bottle ? 6 : can ? 24 : booth ? 330 : 190), py = bottle ? 3 : can ? 10 : booth ? 60 : 190, info = [];
-  info.push(`<image x="${px}" y="${py}" width="${size}" height="${size}" xlink:href="${photo}"/>`);
+  if (product.shape !== 'book') info.push(`<image x="${px}" y="${py}" width="${size}" height="${size}" xlink:href="${photo}"/>`);
   const tx = can ? px - (bottle ? 8 : 14) : px + size / 2, ty = bottle ? 15 : can ? py + 30 : booth ? py + size + 95 : py + size + 34 * u, anchor = can ? 'end' : 'middle', step = bottle ? 10 : can ? 20 : 26 * u;
-  info.push(text(product.name, tx, ty, can ? 20 : booth ? 17 : 24, { bold: true, anchor }), ...(bottle ? [facts.filter(Boolean).join('  ·  ')] : facts.filter(Boolean)).map((f, i) => text(f, tx, ty + step * (i + 1), 13, { colour: SOFT, anchor })));
+  if (product.shape !== 'book') info.push(text(product.name, tx, ty, can ? 20 : booth ? 17 : 24, { bold: true, anchor }), ...(bottle ? [facts.filter(Boolean).join('  ·  ')] : facts.filter(Boolean)).map((f, i) => text(f, tx, ty + step * (i + 1), 13, { colour: SOFT, anchor })));
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${page.w} ${page.h}" width="${page.w}pt" height="${page.h}pt">
@@ -68,6 +72,6 @@ export function keylineSvg(product, photo, facts) {
 <g id="Photo">${info.join('')}</g>
 <g id="No_print_area">${areas.length ? areas.join('') : ''}</g>
 <g id="Names">${names.join('')}</g>
-<g id="Keyline" fill="none" stroke="${RED}" stroke-width="${bottle ? .7 : can ? 1 : 4}">${lines.join('')}</g>
+<g id="Keyline" fill="none" stroke="${RED}" stroke-width="${bottle ? .7 : can || product.shape === 'book' ? 1 : 4}">${lines.join('')}</g>
 </svg>`.replace('<g id="No_print_area"></g>\n', '');
 }

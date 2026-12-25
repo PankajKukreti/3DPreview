@@ -1,6 +1,8 @@
+// VERSION v33
 // life.js: three real-life pictures for a product. The tool writes the prompt, ChatGPT makes the picture, you add it in the product window.
 import { toBlob, loadImage } from './artwork.js';
 export const LIFE = [{ id: 'main', name: 'Main picture' }, { id: 'next', name: 'Where used' }, { id: 'use', name: 'In use' }];
+export const SHOOT = ['stand', 'tilt', 'above', 'pair'], ALL_LIFE = [...LIFE.map(q => q.id), ...SHOOT];                          // a product shoot, made for the book
 
 const LIKE = [[80, 'an egg cup'], [130, 'a coffee mug'], [250, 'a wine glass'], [380, 'a wine bottle'], [700, 'a kitchen chair seat'], [1e9, 'a standing adult, about 170 cm']];
 // the same rules in every prompt: the pack stays as it is in the attached picture, only the scene changes

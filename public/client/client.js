@@ -1,4 +1,4 @@
-// VERSION v32c
+// VERSION v33
 // client.js: the page a client opens by link. It is put together from the same pieces as your tool.
 import { look, CSS, BODY, ICON, STORE_PHONE } from './page.js';
 import { THEME } from '../theme/theme.js';
@@ -15,7 +15,7 @@ import { cut, png, asPng, asCanvas, picture } from '../pictures.js';
 import { makeBackground } from '../parts/background.js';
 import { makeStore, storeTab } from '../parts/onlinestore.js';
 import { hidden } from '../parts.js';
-import { makeGallery, LIFE_IDS, viewOf } from '../gallery.js';
+import { makeGallery, inOrder, LIFE_IDS, viewOf } from '../gallery.js';
 import { makeDownloads } from '../parts/downloads.js';
 import { makeAbout } from '../parts/about.js';
 import { makeAnswer } from '../parts/answer.js';
@@ -31,7 +31,7 @@ export function mount(host, give) {
   const root = host.shadowRoot || host.attachShadow({ mode: 'open' }); root.innerHTML = `<style>${look()}</style><style>${CSS}${THEME}${COMPUTER}${storeTab ? STORE_PHONE + `@media(max-width:900px){${PHONE.match(/^#thumbs.*$/gm).join('')}}` + RAIL : PHONE + RAIL}${hidden()}</style>${BODY}`; const $ = id => root.getElementById(id);
   let now = null, live = false, viewer = null, able = null, again = 0, checkT;
   const asStore = () => !!storeTab;                                  // the store shows the same pictures as the client page, only the straight front comes first
-  const ids = () => asStore() ? ['3d', 'angle', ...LIFE_IDS.filter(id => now.life[id]), ...(now.sides || []).filter(id => live || !now.pics || now.pics[id])] : ['angle', '3d', ...LIFE_IDS.filter(id => now.life[id]), ...(now.sides || []).filter(id => live || !now.pics || now.pics[id])];
+  const ids = () => asStore() ? ['3d', 'angle', ...inOrder(now, LIFE_IDS.filter(id => now.life[id]), (now.sides || []).filter(id => live || !now.pics || now.pics[id]))] : ['angle', '3d', ...inOrder(now, LIFE_IDS.filter(id => now.life[id]), (now.sides || []).filter(id => live || !now.pics || now.pics[id]))];
   const chip = makeChip($('say')), say = t => { $('tip').classList.remove('on'); chip(t); };
   const link = () => location.origin + location.pathname + (now.id === give.products[0].id ? '' : '?p=' + now.id), all = () => [...ids(), ...(gallery.hasCompare() ? ['compare'] : [])], big = makeBig($('page'));
   const image = async id => id === 'compare' ? png(backdrop.behind(await gallery.compareFile(backdrop.isDark()))) : now.life[id] ? asPng(now.life[id]) : png(backdrop.behind(now.pics?.[id] ? await asCanvas(now.pics[id]) : cut(viewer, 2000, viewOf(id))));

@@ -1,8 +1,9 @@
+// VERSION v33
 // share.js: one link for each client, kept up to date by itself. Sharing starts with the product you have open.
 // Pictures are made with the second 3D, so your tool stays free. A link always shows the last complete version.
 import { toBlob, canvas } from '../artwork.js';
 import { savePdf } from '../pdf.js';
-import { LIFE } from '../life.js';
+import { ALL_LIFE } from '../life.js';
 import { ICON } from '../icons.js';
 import * as real from '../client/real3d.js';
 import { cut, asCanvas } from '../pictures.js';
@@ -36,7 +37,7 @@ export function startShare(ask) {
   async function pack(p, had, tick) {                              // everything the client's page needs for one product
     const m = mark(p), store = ask.store(); p.sides = await ask.sides(p); const v = await real.start(); await real.put(forReal(p)); const pics = {}, small = {}, files = [], doc = plain(p), ids = ['3d', 'angle', ...p.sides], have = ask.lifeOf(p);
     for (const id of ids) { await wait(60); const c = cut(v, 1600, viewOf(id)); const t = canvas(180, 180), g = t.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, 180, 180); small[id] = t.toDataURL('image/webp', .8); files.push(toBlob(c, 'image/webp', .95).then(b => store.upload(b)).then(f => { pics[id] = f; tick(1 / (ids.length + 2)); })); }
-    for (const q of LIFE) if (have[q.id]) { if (have[q.id][0] !== '@') pics[q.id] = have[q.id]; else { const i = new Image(); i.src = await ask.fileUrl(have[q.id]); await i.decode(); const c = canvas(i.naturalWidth, i.naturalHeight); c.getContext('2d').drawImage(i, 0, 0); files.push(toBlob(c, 'image/jpeg', .92).then(b => store.upload(b)).then(f => { pics[q.id] = f; })); } }
+    for (const q of ALL_LIFE.map(id => ({ id }))) if (have[q.id]) { if (have[q.id][0] !== '@') pics[q.id] = have[q.id]; else { const i = new Image(); i.src = await ask.fileUrl(have[q.id]); await i.decode(); const c = canvas(i.naturalWidth, i.naturalHeight); c.getContext('2d').drawImage(i, 0, 0); files.push(toBlob(c, 'image/jpeg', .92).then(b => store.upload(b)).then(f => { pics[q.id] = f; })); } }
     const card = await cardOf(cut(v, 800, viewOf('angle'))); let design = had?.design; const from = p.art || 'first';
     if (!design || had.from !== from) { const s = await ask.sheetOf(p), k = Math.min(1, 4096 / s.width, Math.sqrt(14.5e6 / (s.width * s.height))), c = canvas(s.width * k, s.height * k), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(s, 0, 0, c.width, c.height); design = await store.upload(await toBlob(c, 'image/webp', .9)); }
     tick(1 / (ids.length + 2)); const pdf = window.LIVE ? await store.upload(await savePdf(v, p, await ask.sheetOf(p), { ...ask.maker(), blob: true }, () => { })) : null; await Promise.all(files); tick(1 / (ids.length + 2));
