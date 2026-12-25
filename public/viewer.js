@@ -145,6 +145,14 @@ export function createViewer(host, { look = {}, maxTexture = innerWidth < 800 ? 
     return Math.max(tall / t, (far ? far * 1.3 : wide) / (t * aspect)) * (client && !far ? 1.14 : 1.2) + wide * .4;
   };
   const withLabels = b => { if (isRound()) b.max.y += solid().head; else { b.min.x -= 2.35; b.max.x += 2.35; } return b; };
+  // on a phone the product is the hero: it fills about 90% of the picture, and stays whole from every side
+  const fillPhone = (b, phi) => {
+    const s = b.getSize(new THREE.Vector3()), t = Math.tan(camera.fov * Math.PI / 360), wide = Math.hypot(s.x, s.z) * .5; let d = wide / (t * camera.aspect * .94) + wide * .3;
+    for (let a = 0; a < Math.PI; a += Math.PI / 12) {
+      const u = new THREE.Vector3().setFromSphericalCoords(1, phi, a), up = new THREE.Vector3(0, 1, 0).addScaledVector(u, -u.y).normalize();
+      for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) { const c = new THREE.Vector3(x * s.x / 2, y * s.y / 2, z * s.z / 2); d = Math.max(d, c.dot(u) + Math.abs(c.dot(up)) / (t * .97)); }
+    } return d;
+  };
   function moveCamera(dir, instant, folds, delay = 0) {          // glide to a direction, framed on the box
     let b = bounds.clone();
     if (folds !== undefined) { const keep = getFolds(), was = S.pose; setFolds(folds); b = bounds.clone(); S.pose = was; setFolds(keep); }
@@ -152,7 +160,7 @@ export function createViewer(host, { look = {}, maxTexture = innerWidth < 800 ? 
     const target = b.getCenter(new THREE.Vector3()), d = fitDistance(b) * (mode === 'flat' ? isRound() ? .95 : .8 : 1);
     const from = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
     const to = dir ? new THREE.Spherical().setFromVector3(dir) : from.clone();
-    to.radius = d; to.phi = Math.min(Q - .015, Math.max(.02, to.phi));
+    to.phi = Math.min(Q - .015, Math.max(.02, to.phi)); to.radius = innerWidth <= 900 && mode !== 'flat' && !(isRound() && solid().reach?.()) ? fillPhone(b, to.phi) : d;
     while (to.theta - from.theta > Math.PI) to.theta -= 2 * Math.PI;
     while (to.theta - from.theta < -Math.PI) to.theta += 2 * Math.PI;
     camTween = { from, to, t0: performance.now() + delay, ms: instant ? 0 : folds !== undefined ? 1800 : 800, c0: controls.target.clone(), c1: target };

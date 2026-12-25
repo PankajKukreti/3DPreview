@@ -1,6 +1,6 @@
 # READ EACH AND EVERY LINE. DO NOT SKIP ANYTHING. THEN START.
 
-This is for any AI, or any person, who builds a tool for a client. One web tool, which shows packaging in 3D, took 29 versions and **16970 mistake points**. “He” is the owner of the tool, who gave the points. “I” is the AI that built it. Every point has a reason, and every reason is written here. **If you skip a line, you will repeat that mistake.**
+This is for any AI, or any person, who builds a tool for a client. One web tool, which shows packaging in 3D, took 29 versions and **16973 mistake points**. “He” is the owner of the tool, who gave the points. “I” is the AI that built it. Every point has a reason, and every reason is written here. **If you skip a line, you will repeat that mistake.**
 
 Why this order comes first: the same feedback had to be given two, three and four times, because it was read quickly and not fully.
 
@@ -82,7 +82,7 @@ Why this order comes first: the same feedback had to be given two, three and fou
 
 **Do this: Look at the finished screen as the client before you send it.**
 
-## Where the 16970 points come from
+## Where the 16973 points come from
 
 | Reason | Points |
 |---|---|
@@ -92,9 +92,9 @@ Why this order comes first: the same feedback had to be given two, three and fou
 | Client link broken, but reported as checked | **500** |
 | Five faults in a row on the last evening, 50 for each | **250** |
 | Finished work damaged | **50** |
-| All other points, large and small | **215** |
+| All other points, large and small | **218** |
 
-**Four reasons make 16455 of the 16970 points:** repeating, not telling the better way, wasting his time, and saying “checked” when it was not.
+**Four reasons make 16455 of the 16973 points:** repeating, not telling the better way, wasting his time, and saying “checked” when it was not.
 
 ## The 9 rules
 
@@ -299,3 +299,6 @@ Why this order comes first: the same feedback had to be given two, three and fou
 | **+1** | After midnight an approval showed the date of the day before. Found by looking at the picture | **Show every date in the time of the person who looks** | 8484 |
 | **+1** | Kept going deep after he had said to stop | **When he says stop, stop. Give a short answer and wait** | 8485 |
 | **+8485** | Doubled. On a phone, Edit and Client page were broken: words over each other, products in a tall column, small pictures taking a quarter of the width. Only the client link had been checked on a phone | **Open every screen on a phone, 390 and 360 wide, signed in and not signed in, before every zip. One phone layout for all screens** | 16970 |
+| **+1** | The installed app still had white behind its icon. A transparent icon was made, but Android always puts a white shape behind one | **Make two app icons: transparent for computers, and one filled to the edges for phones** | 16971 |
+| **+1** | On a phone, the online store page did not look like a real store: grey box, Close button in the middle, the name twice, small pictures in a row | **Put the page beside a real store on the same phone before sending. The product comes first, on white, and nothing is said twice** | 16972 |
+| **+1** | He gave three screenshots of real stores, and I only copied where things were placed. The size was missed: there the product fills 90% of the width, ours filled 44% | **Measure his examples before designing. The product is the hero: about 60% of a phone screen, edge to edge. Everything else follows below it** | 16973 |

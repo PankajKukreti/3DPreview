@@ -26,5 +26,5 @@ export function makeStore($, on) {
       el('div', { className: 'price', innerHTML: '<b>₹000</b><i>Dummy price</i>' }), el('dl', {}, ...facts),
       el('div', {}, el('h2', { textContent: 'About this item' }), el('ul', {}, ...LOREM.map(w => el('li', { textContent: w })))), el('div', { className: 'end' }, get));
   }
-  return { fresh() { fill(); page.classList.add('instore'); document.title = fullName(on.product()) + ' · Online store'; } };
+  return { fresh() { fill(); page.classList.add('instore'); const top = $('shopTop') || el('div', { id: 'shopTop' }); top.replaceChildren(...[...shop.firstElementChild.children].map(c => c.cloneNode(true))); $('mid').prepend(top); document.title = fullName(on.product()) + ' · Online store'; } };
 }

@@ -3,7 +3,7 @@ import { look, CSS, BODY, ICON } from './page.js';
 import * as real from './real3d.js';
 import { cut, png, asPng, asCanvas, picture } from '../pictures.js';
 import { makeBackground } from '../parts/background.js';
-import { makeStore } from '../parts/onlinestore.js';
+import { makeStore, storeTab } from '../parts/onlinestore.js';
 import { hidden } from '../parts.js';
 import { makeGallery, LIFE_IDS, viewOf } from '../gallery.js';
 import { makeDownloads } from '../parts/downloads.js';
@@ -20,11 +20,12 @@ const open_ = url => window.open(url, '_blank');
 export function mount(host, give) {
   const root = host.shadowRoot || host.attachShadow({ mode: 'open' }); root.innerHTML = `<style>${look()}</style><style>${CSS}${hidden()}</style>${BODY}`; const $ = id => root.getElementById(id);
   let now = null, live = false, viewer = null, able = null, again = 0, checkT;
-  const ids = () => ['angle', '3d', ...LIFE_IDS.filter(id => now.life[id]), ...(now.sides || []).filter(id => live || !now.pics || now.pics[id])];
+  const asStore = () => !!storeTab && innerWidth <= 900;             // the store page on a phone starts with the straight front, and a finger goes to the next picture
+  const ids = () => [...(asStore() ? ['3d', 'angle'] : ['angle', '3d']), ...LIFE_IDS.filter(id => now.life[id]), ...(now.sides || []).filter(id => live || !now.pics || now.pics[id])];
   let sayT; const say = t => { $('tip').classList.remove('on'); $('say').textContent = t; $('say').classList.add('on'); clearTimeout(sayT); sayT = setTimeout(() => $('say').classList.remove('on'), 4000); };
   const image = async id => now.life[id] ? asPng(now.life[id]) : png(backdrop.behind(now.pics?.[id] ? await asCanvas(now.pics[id]) : cut(viewer, 2000, viewOf(id))));
   const get = makeDownloads($, { product: () => now, ids, image, ready: () => !!now.pics || live, client: () => give.client, say, pdf: async () => { if (now.pdf) return now.pdf(); if (!live) throw new Error('Please wait a moment, then try again.'); const { savePdf } = await import('../pdf.js'); return savePdf(viewer, now, await now.sheet(), { ...give.maker, blob: true }, () => { }); } });
-  const gallery = makeGallery($, { product: () => now, ids, viewer: () => viewer, live: () => live, setMode: (m, dir) => viewer.setMode(m, 'closed', dir), one: (name, id, free) => get.one(name, async () => free?.call ? png(backdrop.behind(await free())) : free ? png(backdrop.behind(cut(viewer, 2000))) : image(id)), shown: check, bare: side => bareSide(now, side), size: () => now.size, person: () => !live && now.shape === 'booth' && now.look?.person !== false, front: async () => live ? viewer.draw(1400, 1400, { view: 'front', transparent: true, person: false }) : picture(now.pics['3d']), say });
+  const gallery = makeGallery($, { product: () => now, ids, swipe: asStore, viewer: () => viewer, live: () => live, setMode: (m, dir) => viewer.setMode(m, 'closed', dir), one: (name, id, free) => get.one(name, async () => free?.call ? png(backdrop.behind(await free())) : free ? png(backdrop.behind(cut(viewer, 2000))) : image(id)), shown: check, bare: side => bareSide(now, side), size: () => now.size, person: () => !live && now.shape === 'booth' && now.look?.person !== false, front: async () => live ? viewer.draw(1400, 1400, { view: 'front', transparent: true, person: false }) : picture(now.pics['3d']), say });
   const backdrop = makeBackground($, { viewer: () => live ? viewer : null, sheet: () => now?.sheet(), changed: () => { if (LIFE_IDS.includes(gallery.showing())) gallery.show('angle'); } });
   const about = makeAbout($, { product: () => now, shape: p => p.shape, say, designer: () => give.designer, kind: p => p.kind, size: p => p.size, date: p => p.date }), answer = makeAnswer($, { product: () => now, answer: give.answer, send: give.send, say, designer: () => give.designer });
   const shop = makeStore($, { root, product: () => ({ ...now, company: give.client }), tab: p => open_(`${location.pathname}?store=${p.id}`) });
@@ -45,7 +46,7 @@ export function mount(host, give) {
   }
   async function open(p) {
     answer.leave(); const first = !now; now = p; live = false; if (!first) { $('page').classList.add('swap'); await wait(200); if (now !== p) return; }
-    items(); $('title').textContent = $('title').title = p.name; $('subtitle').textContent = [give.client, 'Version ' + p.version].filter(Boolean).join(' · '); gallery.reset(); backdrop.reset(); gallery.still(); get.count(); about.fill(); answer.fill(); shop.fresh(); $('page').classList.remove('swap'); bring(p);
+    items(); $('title').textContent = $('title').title = p.name; $('subtitle').textContent = [give.client, 'Version ' + p.version].filter(Boolean).join(' · '); gallery.reset(); backdrop.reset(); gallery.still(); get.count(); about.fill(); answer.fill(); shop.fresh(); if (asStore()) gallery.show('3d'); if (!first) host.scrollTo({ top: 0, behavior: 'smooth' }); $('page').classList.remove('swap'); bring(p);
   }
   $('wide').onclick = () => { const on = $('page').classList.toggle('wide'); $('wide').setAttribute('aria-expanded', on); $('wide').title = on ? 'Show only pictures' : 'Show full names'; $('wide').setAttribute('aria-label', $('wide').title); };
   open(give.products.find(p => p.id === give.first) || give.products[0]);

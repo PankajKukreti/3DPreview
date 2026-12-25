@@ -4,4 +4,4 @@ export const safeName = (...parts) => parts.filter(Boolean).join(' - ').replace(
 export const thing = shape => ({ box: 'box', can: 'can', bottle: 'bottle', booth: 'booth' })[shape || 'box'] || 'product';      // a booth is not a pack
 
 // on a phone the products are one row that slides sideways: the open one is always in view
-export const intoView = b => { const row = b?.closest('aside'); if (row && row.scrollWidth > row.clientWidth) row.scrollLeft += b.getBoundingClientRect().left - row.getBoundingClientRect().left - 40; };
+export const intoView = b => { const row = b?.closest('ul'); if (row && row.scrollWidth > row.clientWidth) row.scrollLeft += b.getBoundingClientRect().left - row.getBoundingClientRect().left - 40; };
