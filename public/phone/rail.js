@@ -1,9 +1,9 @@
 // rail.js: the pictures on a phone, in one row. One of them is the real 3D.
-// The smart part: a finger ON the product turns it. A finger BESIDE it swipes to the next picture or scrolls the page. The phone does the swipe itself.
+// A finger on the product turns it. A finger on the strip beside it, or on any photo, swipes to the next picture. The phone does the swipe itself.
 import { trim } from '../parts/compare.js';
 const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
 
-// on = { product(), ids(), hasCompare(), picture(id), compare(), seen(id), tap(id, pic), hit(x, y) is the product there, finger(yes), live(), changed(), level: turns only left and right }
+// on = { product(), ids(), hasCompare(), picture(id), compare(), seen(id), tap(id, pic), finger(true) gives the finger to the 3D, live(), changed(), level: turns only left and right }
 export function makeRail($, on) {
   const stage = $('gstage'), three = $('stage'), side = $('compare'), small = matchMedia('(max-width:900px)');
   const rail = el('div', { id: 'rail' }), first = el('div', { className: 'slide' });
@@ -15,7 +15,7 @@ export function makeRail($, on) {
     active = small.matches; key = ''; stage.classList.toggle('railed', active);
     if (active) first.append(three, $('soon'));
     else { stage.prepend(three); three.after($('soon')); stage.append(side); side.classList.remove('on'); }
-    return true;
+    grip(); return true;
   }
   small.addEventListener('change', () => { if (place()) on.changed(); });
 
@@ -42,32 +42,21 @@ export function makeRail($, on) {
     at = i; near(); on.seen(ids[at]);
   }, { passive: true });
 
-  // where the finger starts decides what it does
-  let mine = false, turning = false, x = 0, y = 0, t0 = 0, quiet = 0;
-  first.addEventListener('pointerdown', e => {
-    if (e.pointerType !== 'touch') return;
-    if (!e.isPrimary) return;                                       // the second finger belongs to the first one
-    mine = on.live() && on.hit(e.clientX, e.clientY); turning = mine && !on.level; on.finger(mine);
-  }, true);
-  first.addEventListener('touchstart', e => {
-    if (e.touches.length === 1) { x = e.touches[0].clientX; y = e.touches[0].clientY; t0 = Date.now(); }
-    if (turning) e.preventDefault();
-  }, { passive: false });
-  first.addEventListener('touchmove', e => {
-    if (!mine) return; if (turning) return e.preventDefault();
-    const a = Math.abs(e.touches[0].clientX - x), b = Math.abs(e.touches[0].clientY - y);        // on the store page: sideways turns, up and down scrolls
-    if (a > b) { turning = true; e.preventDefault(); } else if (b > 4) mine = false;
-  }, { passive: false });
-  first.addEventListener('touchend', e => {
-    const q = e.changedTouches[0], still = Math.hypot(q.clientX - x, q.clientY - y) < 8 && Date.now() - t0 < 300;
-    if (turning && !on.level && still && !e.touches.length) { quiet = Date.now(); on.tap('angle'); }
-    if (!e.touches.length) mine = turning = false;
-  });
+  // The browser itself knows what the finger does, nothing is worked out while you touch.
+  // On the product: it only turns. On the online store page sideways turns, up and down scrolls.
+  // On the two strips beside it: the phone swipes to the next picture.
+  const grip = () => { if (active) three.style.setProperty('touch-action', on.level ? 'pan-y' : 'none', 'important'); else three.style.removeProperty('touch-action'); };
+  const give = () => { if (active && on.live()) on.finger(true); };
+  for (const edge of ['left', 'right']) {
+    const strip = el('div', { className: 'strip' });
+    strip.style.cssText = `position:absolute;top:0;bottom:0;${edge}:0;width:13%;z-index:3;touch-action:manipulation`;
+    first.append(strip);
+  }
   rail.addEventListener('contextmenu', e => e.preventDefault());
   let down = null; rail.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
   rail.addEventListener('click', e => {
-    if (on.level || Date.now() - quiet < 500 || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 8) return;
-    if (ids[at] === 'angle' && !on.hit(e.clientX, e.clientY)) return;
+    if (on.level || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 8) return;
+    if (e.target.classList.contains('strip')) return;
     on.tap(ids[at], slides.get(ids[at])?.querySelector('.pic'));
   });
 
@@ -82,9 +71,9 @@ export function makeRail($, on) {
         rail.replaceChildren(...ids.map((id, i) => { if (i === was) return first; const s = el('div', { className: 'slide' }); slides.set(id, s); return s; }));
         at = Math.max(0, Math.min(at, ids.length - 1)); rail.scrollTo({ left: at * rail.clientWidth, behavior: 'instant' });
       }
-      for (const id of ids) if (!p.life[id]) quick(id, p.thumbs[id]); if (on.live()) near();
+      for (const id of ids) if (!p.life[id]) quick(id, p.thumbs[id]); if (on.live()) { near(); give(); }
     },
-    fresh() { for (const s of slides.values()) s.full = false; near(); },
+    fresh() { for (const s of slides.values()) s.full = false; near(); give(); },
     go(id, soft) { const i = Math.max(0, ids.indexOf(id)); if (!soft) at = i; rail.scrollTo({ left: i * rail.clientWidth, behavior: soft ? 'smooth' : 'instant' }); near(); },
   };
 }
