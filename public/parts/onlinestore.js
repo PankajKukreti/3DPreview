@@ -12,8 +12,8 @@ const STARS = `<span class="stars" role="img" aria-label="4 out of 5 stars">${[1
 export const storeTab = new URLSearchParams(location.search).get('store');
 export function makeStore($, on) {
   const line = $('storeLine'); if (!isOn('store') || !line) { if (line) line.hidden = true; return { fresh() { } }; }
-  line.firstElementChild.onclick = () => on.tab(on.product());
-  if (!storeTab) return { fresh() { const yes = on.product().shape !== 'booth'; line.classList.toggle('on', yes); line.inert = !yes; } };             // a booth is not sold online, so it has no store page
+  line.firstElementChild.onclick = () => on.tab(on.product()); line.querySelector('.cardStars').innerHTML = STARS;
+  if (!storeTab) return { fresh() { const yes = on.product().shape !== 'booth'; line.classList.toggle('on', yes); line.inert = !yes; const p = on.product(), src = p.thumbs?.angle || p.cover; if (src) line.querySelector('.cardPic').innerHTML = `<img src="${src}" alt="">`; } };             // a booth is not sold online, so it has no store page
   const page = $('page'), side = on.root.querySelector('aside.r'), shop = el('section', { id: 'shop' }), back = el('button', { id: 'shopBack', innerHTML: ICON.x + '<span>Close</span>', title: 'Close this tab' }); side.append(shop); $('gstage').append(back, el('div', { id: 'shopTag', textContent: 'Demo page' }));
   // the 3D page is still open in its own tab. If the browser does not close this one, it becomes the normal page
   back.onclick = () => { window.close(); setTimeout(() => location.replace(location.pathname === '/own-store' ? '/' : location.pathname), 250); };

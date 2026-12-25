@@ -83,8 +83,25 @@ async function client(request, env, path, later) {                        // wha
   return json({ error: 'wrong' }, 405);
 }
 
+// ---------- the picture and the name WhatsApp shows with a client's link. The page itself stays the same ----------
+const GUARDED = ['/studio.js', '/history.js', '/products.js', '/product.js', '/backup.js', '/share.js', '/parts/share.js', '/parts/settings.js', '/parts/invite.js'];
+const safe = t => String(t || '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+async function card(request, env, url, id, page) {
+  if (page.status !== 200 || !/html/.test(page.headers.get('Content-Type') || '') || await tooMany(request, env.DB)) return page;
+  let s = await get(env.DB, 'shares/' + id); if (!s) return page; if (s.moved) s = await get(env.DB, 'shares/' + s.moved); if (isOff(s)) return page;
+  const p = (s.products || []).find(q => q.id === url.searchParams.get('p')) || (s.products || [])[0]; if (!p) return page;
+  const name = safe([p.name, p.variant].filter(Boolean).join(' · ')), pic = p.card && `${url.origin}/api/files/${p.card}`, html = await page.text(), headers = new Headers(page.headers); for (const h of ['ETag', 'Content-Length', 'Last-Modified']) headers.delete(h); headers.set('Cache-Control', 'no-cache');
+  const tags = `<title>${name}</title><meta property="og:title" content="${name}"><meta property="og:type" content="website"><meta property="og:url" content="${safe(url.href)}">` + (pic ? `<meta property="og:image" content="${pic}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="800"><meta property="og:image:height" content="800">` : '');
+  return new Response(html.replace(/<title>[^<]*<\/title>/, () => tags), { status: 200, headers });
+}
+
 export async function onRequest({ request, env, next, waitUntil }) {
   const url = new URL(request.url), path = url.pathname.split('/').filter(Boolean);
+  let clean = ''; try { clean = '/' + decodeURIComponent(url.pathname).split('/').filter(Boolean).join('/').toLowerCase(); } catch { }
+  if (clean && path[0] !== 'api' && !GUARDED.includes(clean)) {                  // a normal page or file: open for everybody
+    const page = await next(); if (path.length !== 1 || !LINK.test(path[0]) || path[0] === 'own-store' || request.method !== 'GET' || !env.DB) return page;
+    try { await setup(env.DB); return await card(request, env, url, path[0], page.clone()); } catch (e) { console.error(e); return page; }
+  }
   if (!env.DB || !env.FILES) return json({ error: 'setup', missing: ['DB', 'FILES'].filter(k => !env[k]) }, path[0] === 'api' ? 503 : 401);
   try {
     if (!['GET', 'HEAD'].includes(request.method) && request.headers.get('Origin') !== url.origin) return json({ error: 'wrong' }, 403);

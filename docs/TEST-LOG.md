@@ -1,0 +1,9 @@
+# Test log: not changed = not tested again
+
+| Version | What | How | Result |
+|---|---|---|---|
+| v31 | Computer: Edit and Client page | screen 1440 x 860, one can | as the approved picture |
+| v31 | Phone: client link without sign-in | 360 x 690, one can | see the message with the zip |
+| v31 | Locked files stay locked, link picture and name | server check | ok |
+| v31 | Nothing lost since v30, no green, no locked file on the client page | guard | ok |
+| v31 | Real phone: feel of hold and swipe, saving on an iPhone, WhatsApp | not possible here | he tests |

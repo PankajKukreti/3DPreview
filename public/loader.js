@@ -11,20 +11,20 @@ export function makeLoader(box) {
   const stop = () => { clearInterval(timer); clearInterval(facts); timer = facts = 0; };
   function tick() {
     const t = (Date.now() - at) / 1000, k = t / job.usual, guess = k < 1 ? 88 * k : 88 + 10 * (1 - Math.exp(1 - k)), want = Math.max(real, guess); shown += (want - shown) * .12; fill.style.width = shown + '%';
-    const s = real > 30 ? Math.min(job.usual * 2, t / real * (100 - real)) : job.usual - t; left.textContent = s > 1 ? `${Math.ceil(s)} sec left` : 'Almost done'; if (t > job.usual + 15) { clearInterval(facts); facts = 0; fact.textContent = 'Taking longer than usual. Your work is safe.'; } again.hidden = !job.again || t < job.usual + 25;
+    const s = real > 30 ? Math.min(job.usual * 2, t / real * (100 - real)) : job.usual - t; left.textContent = s > 1 ? `${Math.ceil(s)} sec left` : 'Almost done'; if (t > job.usual + 15) { clearInterval(facts); facts = 0; fact.textContent = 'Taking longer than usual. Your work is safe.'; fact.classList.add('need'); } again.hidden = !job.again || t < job.usual + 25;
   }
   return {
     on: () => box.classList.contains('on'),
     // key: the time is learned under this name on your own computer.
     start({ src, title, key, usual = 6, again: job2 }) {
-      if (!timer) { at = Date.now(); shown = real = 0; } job = { key, usual: times()[key] || usual, again: job2 }; pic.src = src || LOGO; name.textContent = title; again.hidden = true; again.onclick = job2; box.classList.add('on'); box.inert = false; stop(); next(); facts = setInterval(next, 4500); tick(); timer = setInterval(tick, 80);
+      if (!timer) { at = Date.now(); shown = real = 0; } job = { key, usual: times()[key] || usual, again: job2 }; pic.src = src || LOGO; name.textContent = title; again.hidden = true; again.onclick = job2; box.classList.add('on'); box.inert = false; stop(); fact.classList.remove('need'); next(); facts = setInterval(next, 4500); tick(); timer = setInterval(tick, 80);
     },
     step(share) { real = Math.max(real, share * 97); },
     async done(words, wait = 220) {
       if (timer && job.key) { const t = (Date.now() - at) / 1000, all = times(); all[job.key] = Math.max(1, Math.round((all[job.key] ? (all[job.key] + t) / 2 : t) * 10) / 10); try { localStorage.setItem('packstudio-times', JSON.stringify(all)); } catch { } }
       stop(); fill.style.width = '100%'; if (words) name.textContent = words; left.textContent = 'Done'; again.hidden = true; await new Promise(r => setTimeout(r, wait)); if (!timer) { box.classList.remove('on'); box.inert = true; }
     },
-    fail(why) { stop(); fill.style.width = '0'; name.textContent = why; left.textContent = ''; fact.textContent = 'Your saved work is safe.'; again.hidden = !job.again; },
+    fail(why) { stop(); fill.style.width = '0'; name.textContent = why; left.textContent = ''; fact.textContent = 'Your saved work is safe.'; fact.classList.add('need'); again.hidden = !job.again; },
     off() { stop(); box.classList.remove('on'); box.inert = true; },
   };
 }

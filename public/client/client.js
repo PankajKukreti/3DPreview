@@ -1,5 +1,13 @@
 // client.js: the page a client opens by link. It is put together from the same pieces as your tool.
-import { look, CSS, BODY, ICON } from './page.js';
+import { look, CSS, BODY, ICON, STORE_PHONE } from './page.js';
+import { THEME } from '../theme/theme.js';
+import { PHONE } from '../phone/look.js';
+import { COMPUTER } from '../computer/look.js';
+import { makeShell } from '../phone/shell.js';
+import { makeBig } from '../phone/big.js';
+import { makeChip } from '../parts/chip.js';
+import { makeFeedback } from '../parts/feedback.js';
+import { fullName } from '../sides.js';
 import * as real from './real3d.js';
 import { cut, png, asPng, asCanvas, picture } from '../pictures.js';
 import { makeBackground } from '../parts/background.js';
@@ -18,35 +26,37 @@ const open_ = url => window.open(url, '_blank');
 
 // give = { client, designer, maker, products, answer(p), send(p, a) }. A product brings: sheet(), life {id: address}, thumbs, pics, sides, pdf()
 export function mount(host, give) {
-  const root = host.shadowRoot || host.attachShadow({ mode: 'open' }); root.innerHTML = `<style>${look()}</style><style>${CSS}${hidden()}</style>${BODY}`; const $ = id => root.getElementById(id);
+  const root = host.shadowRoot || host.attachShadow({ mode: 'open' }); root.innerHTML = `<style>${look()}</style><style>${CSS}${THEME}${COMPUTER}${storeTab ? STORE_PHONE : PHONE}${hidden()}</style>${BODY}`; const $ = id => root.getElementById(id);
   let now = null, live = false, viewer = null, able = null, again = 0, checkT;
   const asStore = () => !!storeTab && innerWidth <= 900;             // the store page on a phone starts with the straight front, and a finger goes to the next picture
   const ids = () => [...(asStore() ? ['3d', 'angle'] : ['angle', '3d']), ...LIFE_IDS.filter(id => now.life[id]), ...(now.sides || []).filter(id => live || !now.pics || now.pics[id])];
-  let sayT; const say = t => { $('tip').classList.remove('on'); $('say').textContent = t; $('say').classList.add('on'); clearTimeout(sayT); sayT = setTimeout(() => $('say').classList.remove('on'), 4000); };
-  const image = async id => now.life[id] ? asPng(now.life[id]) : png(backdrop.behind(now.pics?.[id] ? await asCanvas(now.pics[id]) : cut(viewer, 2000, viewOf(id))));
-  const get = makeDownloads($, { product: () => now, ids, image, ready: () => !!now.pics || live, client: () => give.client, say, pdf: async () => { if (now.pdf) return now.pdf(); if (!live) throw new Error('Please wait a moment, then try again.'); const { savePdf } = await import('../pdf.js'); return savePdf(viewer, now, await now.sheet(), { ...give.maker, blob: true }, () => { }); } });
-  const gallery = makeGallery($, { product: () => now, ids, swipe: asStore, viewer: () => viewer, live: () => live, setMode: (m, dir) => viewer.setMode(m, 'closed', dir), one: (name, id, free) => get.one(name, async () => free?.call ? png(backdrop.behind(await free())) : free ? png(backdrop.behind(cut(viewer, 2000))) : image(id)), shown: check, bare: side => bareSide(now, side), size: () => now.size, person: () => !live && now.shape === 'booth' && now.look?.person !== false, front: async () => live ? viewer.draw(1400, 1400, { view: 'front', transparent: true, person: false }) : picture(now.pics['3d']), say });
+  const chip = makeChip($('say')), say = t => { $('tip').classList.remove('on'); chip(t); };
+  const link = () => location.origin + location.pathname + (now.id === give.products[0].id ? '' : '?p=' + now.id), all = () => [...ids(), ...(gallery.hasCompare() ? ['compare'] : [])], big = makeBig($('page'));
+  const image = async id => id === 'compare' ? png(backdrop.behind(await gallery.compareFile(backdrop.isDark()))) : now.life[id] ? asPng(now.life[id]) : png(backdrop.behind(now.pics?.[id] ? await asCanvas(now.pics[id]) : cut(viewer, 2000, viewOf(id))));
+  const get = makeDownloads($, { product: () => now, ids: all, image, ready: () => !!now.pics || live, client: () => give.client, chip, background: () => backdrop.now(), pdf: async () => { if (now.pdf) return now.pdf(); if (!live) throw new Error('Please wait a moment, then try again.'); const { savePdf } = await import('../pdf.js'); return savePdf(viewer, now, await now.sheet(), { ...give.maker, blob: true }, () => { }); } });
+  const gallery = makeGallery($, { rail: !storeTab, picture: async id => now.life[id] ? picture(now.life[id]) : now.pics?.[id] ? asCanvas(now.pics[id]) : live ? cut(viewer, 1000, viewOf(id)) : null, tap: (id, pic, free) => big(pic?.src || (pic || $('stage').querySelector('canvas:not(.bg)')).toDataURL(), async () => id === 'compare' ? png(await gallery.compareFile(true)) : now.life[id] ? asPng(now.life[id]) : png(id === 'angle' && live ? cut(viewer, 1600) : now.pics?.[id] ? await asCanvas(now.pics[id]) : cut(viewer, 1600, viewOf(id)))), product: () => now, ids, swipe: asStore, viewer: () => viewer, live: () => live, setMode: (m, dir) => viewer.setMode(m, 'closed', dir), one: (name, id, free) => get.one(name, async () => free?.call ? png(backdrop.behind(await free())) : free ? png(backdrop.behind(cut(viewer, 2000))) : image(id)), shown: check, bare: side => bareSide(now, side), size: () => now.size, person: () => !live && now.shape === 'booth' && now.look?.person !== false, front: async () => live ? viewer.draw(1400, 1400, { view: 'front', transparent: true, person: false }) : picture(now.pics['3d']), say });
   const backdrop = makeBackground($, { viewer: () => live ? viewer : null, sheet: () => now?.sheet(), changed: () => { if (LIFE_IDS.includes(gallery.showing())) gallery.show('angle'); } });
   const about = makeAbout($, { product: () => now, shape: p => p.shape, say, designer: () => give.designer, kind: p => p.kind, size: p => p.size, date: p => p.date }), answer = makeAnswer($, { product: () => now, answer: give.answer, send: give.send, say, designer: () => give.designer });
+  const mail = makeFeedback($, { product: () => fullName(now), link, maker: () => give.maker || { name: give.designer }, say }), shell = storeTab ? null : makeShell($, { home: $('page'), menu: () => $('items').children.length > 1, link, title: () => fullName(now), say });
   const shop = makeStore($, { root, product: () => ({ ...now, company: give.client }), tab: p => open_(`${location.pathname}?store=${p.id}`) });
-  const hooks = { onLost: () => { able = live = false; gallery.reset(); gallery.still(); }, onMove: () => gallery.turned() }; real.show($('stage'), hooks);
+  const hooks = { onLost: () => { able = live = false; gallery.soon(now.pics?.angle || now.thumbs.angle); gallery.onlyPicture(); gallery.reset(); gallery.still(); }, onMove: () => gallery.turned() }; real.show($('stage'), hooks);
 
   // never an empty page: if the 3D shows nothing, it is started once more, and if that fails the picture takes its place
   const inked = () => { const c = $('stage').querySelector('canvas:not(.bg)'); if (!c?.width) return false; const t = document.createElement('canvas'); t.width = t.height = 32; const x = t.getContext('2d', { willReadFrequently: true }); x.drawImage(c, 0, 0, 32, 32); return x.getImageData(0, 0, 32, 32).data.some((v, i) => i % 4 === 3 && v > 20); };
   function check() { clearTimeout(checkT); checkT = setTimeout(() => { if (!live || !gallery.plain() || gallery.mode() !== 'design') return; if (!$('stage').querySelector('canvas')) real.show($('stage'), hooks); if (inked()) return; live = false; gallery.lit(); gallery.still(); if (again++ < 1) bring(now); else able = false; }, 1200); }
   async function bring(p) {                                        // the 3D gets ready quietly behind the picture. If it cannot run, the pictures stay
-    able ??= real.canShow(); if (!able) return;
-    await real.use(async () => { if (p !== now) return; try { viewer = await real.start(); if (p !== now || !await real.put(p) || p !== now) return; live = true; backdrop.apply(); gallery.thumbs(); if (gallery.plain()) viewer.setView(viewOf(gallery.showing())); gallery.firstTip(); check(); } catch (e) { console.warn('3D is not available here, showing pictures', e?.message); able = false; } });
+    able ??= real.canShow(); if (!able) return gallery.onlyPicture();
+    await real.use(async () => { if (p !== now) return; try { viewer = await real.start(); if (p !== now || !await real.put(p) || p !== now) return; live = true; backdrop.apply(); gallery.here(); gallery.thumbs(); if (gallery.plain()) viewer.setView(viewOf(gallery.showing())); gallery.firstTip(); check(); } catch (e) { console.warn('3D is not available here, showing pictures', e?.message); able = false; gallery.onlyPicture(); } });
   }
 
   function items() {
     const m = new Map(); for (const p of give.products) m.set(keyOf(p), [...(m.get(keyOf(p)) || []), p]); $('page').classList.toggle('alone', m.size < 2);
-    $('items').replaceChildren(...[...m.values()].map(list => { const on = list.includes(now), p = on ? now : list[0], b = el('button', { className: 'item', title: p.name, onclick: () => list.includes(now) || open(p) }, el('img', { src: p.thumbs.angle || p.thumbs['3d'] || '', alt: '' }), el('span', {}, el('b', { textContent: p.name }), el('small', { textContent: list.length > 1 ? list.length + ' variants' : p.kind }))); if (on) b.setAttribute('aria-current', 'true'); return el('li', { className: on ? 'on' : '' }, b); })); intoView($('items').querySelector('[aria-current]'));
+    $('items').replaceChildren(...[...m.values()].map(list => { const on = list.includes(now), p = on ? now : list[0], b = el('button', { className: 'item', title: p.name, onclick: () => { shell?.close(); if (!list.includes(now)) open(p); } }, el('img', { src: p.thumbs.angle || p.thumbs['3d'] || '', alt: '' }), el('span', {}, el('b', { textContent: p.name }), el('small', { textContent: list.length > 1 ? list.length + ' variants' : p.kind }))); if (on) b.setAttribute('aria-current', 'true'); return el('li', { className: on ? 'on' : '' }, b); })); intoView($('items').querySelector('[aria-current]'));
     const mates = give.products.filter(q => keyOf(q) === keyOf(now)); $('sizes').hidden = mates.length < 2; $('sizes').replaceChildren(...mates.map(q => { const b = el('button', { textContent: q.variant, onclick: () => q === now || open(q) }); b.setAttribute('aria-pressed', q === now); return b; }));
   }
   async function open(p) {
     answer.leave(); const first = !now; now = p; live = false; if (!first) { $('page').classList.add('swap'); await wait(200); if (now !== p) return; }
-    items(); $('title').textContent = $('title').title = p.name; $('subtitle').textContent = [give.client, 'Version ' + p.version].filter(Boolean).join(' · '); gallery.reset(); backdrop.reset(); gallery.still(); get.count(); about.fill(); answer.fill(); shop.fresh(); if (asStore()) gallery.show('3d'); if (!first) host.scrollTo({ top: 0, behavior: 'smooth' }); $('page').classList.remove('swap'); bring(p);
+    items(); shell?.fresh(); mail.fill(); $('title').textContent = $('title').title = p.name; $('subtitle').textContent = [give.client, 'Version ' + p.version].filter(Boolean).join(' · '); gallery.reset(); gallery.soon(p.thumbs.angle || p.pics?.angle); backdrop.reset(); if (!gallery.phone()) gallery.still(); get.count(); about.fill(); answer.fill(); shop.fresh(); if (asStore()) gallery.show('3d'); if (!first) host.scrollTo({ top: 0, behavior: 'smooth' }); $('page').classList.remove('swap'); bring(p);
   }
   $('wide').onclick = () => { const on = $('page').classList.toggle('wide'); $('wide').setAttribute('aria-expanded', on); $('wide').title = on ? 'Show only pictures' : 'Show full names'; $('wide').setAttribute('aria-label', $('wide').title); };
   open(give.products.find(p => p.id === give.first) || give.products[0]);

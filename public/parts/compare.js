@@ -7,7 +7,7 @@ const hand = () => `<path transform="translate(0 -190)" ${LINE} stroke-linejoin=
 const person = () => { const h = PERSON_HALF, all = [...h, ...[...h].reverse().map(([x, y]) => [-x, y])]; let d = `M${all[0]}`; all.forEach((_, i) => { const a = all[(i + 1) % all.length], b = all[(i + 2) % all.length]; d += `Q${a} ${(a[0] + b[0]) / 2},${(a[1] + b[1]) / 2}`; }); return `<g transform="translate(320 -1700) scale(10)"><path d="${d}Z" ${LINE}/><ellipse cy="11.6" rx="8.4" ry="11.6" ${LINE}/></g>`; };
 
 // only the product itself, with nothing empty round it
-function trim(img) {
+export function trim(img) {
   const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, k = Math.min(1, 1400 / w), c = Object.assign(document.createElement('canvas'), { width: Math.round(w * k), height: Math.round(h * k) }), g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, c.width, c.height);
   const d = g.getImageData(0, 0, c.width, c.height).data; let a = c.width, b = 0, t = c.height, e = 0; for (let i = 3, n = 0; i < d.length; i += 4, n++) if (d[i] > 190) { const x = n % c.width, y = (n / c.width) | 0; if (x < a) a = x; if (x > b) b = x; if (y < t) t = y; if (y > e) e = y; }
   if (b <= a || e <= t) return null; const o = Object.assign(document.createElement('canvas'), { width: b - a + 1, height: e - t + 1 }); o.getContext('2d').drawImage(c, -a, -t); return o;
@@ -15,10 +15,10 @@ function trim(img) {
 
 // on = { product(), size() in words, front() the picture from the front, person() true when a person is already in that picture, say(text) }
 export function makeCompare($, on) {
-  let shown = null, turn = 0; const box = $('compare'); box.onclick = () => close(); box.title = 'Click to go back to 3D view';
+  let shown = null, turn = 0; const box = $('compare'); box.onclick = () => { if (!on.phone?.()) close(); }; box.title = 'Click to go back to 3D view';
   const sizeOf = () => { const t = on.size() || '', n = (t.match(/[\d.]+/g) || []).map(Number), inch = /in$/.test(t), k = inch ? 25.4 : 1; return n.length === 3 && { w: n[0] * k, h: n[2] * k, say: inch ? `${n[2]} in, ${Math.round(n[2] * 2.54)} cm` : `${n[2]} mm`, inch }; };
-  function draw() {
-    if (!shown) return; const { pic, src, z, name, alone } = shown, W = box.clientWidth, H = box.clientHeight, big = z.h > 600, other = big ? { w: 640, h: PERSON, say: '170 cm', name: 'Person', art: person() } : { w: 150, h: HAND, say: '190 mm', name: 'Adult hand', art: hand() };
+  function draw(W = box.clientWidth, H = box.clientHeight) {
+    if (!shown) return; const { pic, src, z, name, alone } = shown, big = z.h > 600, other = big ? { w: 640, h: PERSON, say: '170 cm', name: 'Person', art: person() } : { w: 150, h: HAND, say: '190 mm', name: 'Adult hand', art: hand() };
     if (alone) { const k = Math.min((W - 40) / pic.width, (H - 150) / pic.height); box.querySelector('svg').outerHTML = `<svg width="${W}" height="${H}"><image href="${src}" x="${(W - pic.width * k) / 2}" y="${(H - pic.height * k) / 2}" width="${pic.width * k}" height="${pic.height * k}"/></svg>`; return; }
     const mm = z.inch ? z.h / pic.height : z.w / pic.width, pw = pic.width * mm, ph = pic.height * mm, side = W < 600 ? 80 : 110, gap = W < 600 ? 26 : 90, s = Math.min((H - 190) / Math.max(ph, other.h), (W - side * 2 - gap) / (pw + other.w)), low = H - 90 - Math.max(0, (H - 190 - Math.max(ph, other.h) * s) / 2), x = (W - (pw + other.w) * s - gap) / 2, x2 = x + pw * s + gap;
     const line = (at, h, text, right) => { const y = low - h * s, d = right ? 1 : -1; return `<path d="M${at - 6} ${y}H${at + 6}M${at - 6} ${low}H${at + 6}M${at} ${y}V${low}" stroke="currentColor" stroke-opacity=".75" stroke-width="1.5"/>${text.split(', ').map((t, i, all) => `<text x="${at + d * 10}" y="${(y + low) / 2 + 5 + (i - (all.length - 1) / 2) * 20}" text-anchor="${right ? 'start' : 'end'}">${t}</text>`).join('')}`; };
@@ -30,12 +30,17 @@ export function makeCompare($, on) {
     const z = sizeOf(), mine = ++turn; if (!z || shown) return; 
     try { const pic = trim(await on.front()); if (mine !== turn || !pic) return; shown = { pic, src: pic.toDataURL('image/png'), z, name: fullName(on.product()), alone: on.person?.() }; draw(); box.classList.add('on'); box.inert = false; on.opened?.(); } catch (e) { console.warn(e); on.say('Please try again in a moment.'); }
   }
+  const make = async () => { const z = sizeOf(), pic = z && trim(await on.front()); if (!pic) return false; shown = { pic, src: pic.toDataURL('image/png'), z, name: fullName(on.product()), alone: on.person?.() }; return true; };
+  // on a phone it is one of the pictures: drawn quietly, always there
+  async function fresh() { const mine = ++turn; try { if (!await make() || mine !== turn) return false; draw(); box.classList.add('on'); box.inert = false; return true; } catch (e) { console.warn(e); return false; } }
+  // for the download: always the same large picture, whatever is open
+  async function file(dark) { const was = shown, size = [1100, 1100], colour = box.style.color; if (!shown && !await make()) return null; draw(...size); box.style.color = dark ? '#fff' : '#1d2320'; const c = await picture(); box.style.color = colour; shown = was; if (was) draw(); return c; }
   function close(quiet) { turn++; if (!shown) return; shown = null; if (quiet !== true) on.closed?.(); box.classList.remove('on'); box.inert = true; }
-  addEventListener('resize', draw); addEventListener('keydown', e => { if (e.key === 'Escape' && shown) { e.stopPropagation(); close(); } }, true);
+  addEventListener('resize', () => draw()); addEventListener('keydown', e => { if (e.key === 'Escape' && shown) { e.stopPropagation(); close(); } }, true);
   // the comparison as a picture, twice as sharp as on the screen, still without a background
   async function picture() {
     const s = box.querySelector('svg').cloneNode(true), w = +s.getAttribute('width'), h = +s.getAttribute('height'), k = Math.max(1, 2400 / w); s.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); s.setAttribute('viewBox', `0 0 ${w} ${h}`); s.setAttribute('width', w * k); s.setAttribute('height', h * k); s.style.color = getComputedStyle(box).color;
     const i = new Image(); i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(s)); await i.decode(); const c = Object.assign(document.createElement('canvas'), { width: Math.round(w * k), height: Math.round(h * k) }); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); return c;
   }
-  return { open, close, picture, on: () => !!shown };
+  return { open, fresh, file, close, picture, on: () => !!shown };
 }

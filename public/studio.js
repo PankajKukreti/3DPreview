@@ -17,6 +17,13 @@ import { makeAbout, ABOUT } from './parts/about.js';
 import { makeAnswer, ANSWER } from './parts/answer.js';
 import { longDate } from './words.js';
 import { ICON } from './icons.js';
+import { THEME } from './theme/theme.js';
+import { PHONE } from './phone/look.js';
+import { COMPUTER } from './computer/look.js';
+import { makeShell } from './phone/shell.js';
+import { makeBig } from './phone/big.js';
+import { makeChip } from './parts/chip.js';
+import { makeFeedback, FEEDBACK } from './parts/feedback.js';
 import { savePdf } from './pdf.js';
 import { startProducts, folderOf } from './products.js';
 import { shapeOf } from './shapes.js';
@@ -29,7 +36,7 @@ import { makeLoader } from './loader.js';
 import { makeBackup, readBackup, putBack } from './backup.js';
 import { sidesOf, fullName, bareSide } from './sides.js';
 import { startShare } from './parts/share.js';
-startPicker(); document.head.append(Object.assign(document.createElement('style'), { textContent: hidden() }));
+startPicker(); document.head.append(Object.assign(document.createElement('style'), { textContent: THEME + COMPUTER + PHONE + hidden() }));
 
 const $ = id => document.getElementById(id), copy = o => structuredClone(o);
 const press = (box, on) => { for (const b of $(box).querySelectorAll('button')) b.setAttribute('aria-pressed', b === on); };
@@ -65,7 +72,7 @@ async function write() {
     if (p.stale && p === now && !busy) picture(p);
     const { id, stale, ...doc } = p;
     try { await store.save(id, JSON.parse(JSON.stringify(doc))); }
-    catch (e) { dirty.add(p); note('save failed ' + (e?.code || e?.message)); $('saved').textContent = e?.code === 'quota_exceeded' ? 'Storage is full' : 'Not saved yet, trying again'; await pause(5000); return; }
+    catch (e) { dirty.add(p); note('save failed ' + (e?.code || e?.message)); $('saved').textContent = e?.code === 'quota_exceeded' ? 'Storage is full' : 'Not saved yet, trying again'; if (innerWidth <= 900) say($('saved').textContent); await pause(5000); return; }
   }
   if (!dirty.size) $('saved').textContent = savedText();
 }
@@ -120,12 +127,12 @@ const lastSeen = p => { try { localStorage.setItem('packstudio-last', JSON.strin
 const loader = makeLoader($('load'));
 function loading(p) {                                             // it ends only when the 3D is ready
   let was = null; if (!p) try { was = JSON.parse(localStorage.getItem('packstudio-last')); } catch { }
-  loader.start({ src: p?.thumb, title: p ? p.title || 'Opening ' + fullName(p) : was ? 'Opening ' + was.name : 'Opening your products', key: ready ? p?.id : 'start', usual: ready ? 5 : 8, again: () => location.reload() }); document.querySelector('.r').classList.add('wait');
+  loader.start({ src: p?.thumb, title: p?.title || (p || was ? 'Loading in 3D' : 'Opening your products'), key: ready ? p?.id : 'start', usual: ready ? 5 : 8, again: () => location.reload() }); document.querySelector('.r').classList.add('wait');
 }
-const loaded = () => { loader.done(); document.querySelector('.r').classList.remove('wait'); };
+const loaded = () => { loader.done(); gallery.here(); document.querySelector('.r').classList.remove('wait'); };
 const inTime = job => Promise.race([job, new Promise((_, no) => setTimeout(() => no(new Error('Opening took longer than 60 seconds. Check your internet.')), 60000))]);
 let ready = null;                                                 // the product that is fully on the screen
-const openIt = p => { document.documentElement.scrollTop = 0; return run('Opening ' + p.name + '…', () => openProduct(p), true); };          // on a phone the list is below the picture: go up, so the opened product is seen
+const openIt = p => { shell.close(); if (p === now) return; document.documentElement.scrollTop = 0; return run('Opening ' + p.name + '…', () => openProduct(p), true); };          // on a phone the list is below the picture: go up, so the opened product is seen
 // effects you try on Edit stay on Edit. The client sees the clean look, or the one you chose with Use for client
 const CLEAN = { light: 100, lightAngle: -30, shadow: 100, shadowKind: 'none', material: 'standard', person: false }, effects = l => Object.fromEntries(Object.keys(CLEAN).map(k => [k, l[k] ?? CLEAN[k]])), clientLook = p => ({ ...CLEAN, ...p.clientLook }), lookOf = p => ({ ...p.look, ...clientLook(p) }), same = (a, b) => Object.keys(CLEAN).every(k => a[k] === b[k]), trying = p => !same(effects(p.look), clientLook(p));
 function fillTry() { const a = !same(effects(now.look), CLEAN), b = trying(now); $('tryLook').classList.toggle('hide', !a && !b); $('lookReset').hidden = !a; $('lookUse').hidden = !b; $('lookUse').textContent = a ? 'Use for client' : 'Reset for client too'; }
@@ -217,14 +224,15 @@ function checked(pdf) {
 }
 // ---------- the middle, the downloads and the client's side: the same pieces as on the client's page ----------
 let seeing = false; const settle = async () => { while (viewer.moving()) await pause(80); };          // seeing: you look at what the client sees
-const gallery = makeGallery($, { product: () => card, ids, viewer: () => viewer, live: () => !!card, setMode: (m, dir) => { now.mode = m; viewer.setMode(m, now.look.pose === 'flat' ? 'closed' : now.look.pose, dir); },
+const big = makeBig(document.body), chip = makeChip($('msg')), allIds = () => [...clientIds(), ...(gallery.hasCompare() ? ['compare'] : [])], front = async () => { await settle(); return viewer.draw(1400, 1400, { view: 'front', transparent: true, person: false }); };
+const gallery = makeGallery($, { rail: true, picture: async id => { if (card.life[id]) return loadImage(card.life[id]); await settle(); return cut(viewer, 1000, viewOf(id)); }, tap: (id, pic) => big(pic?.src || (pic || $('stage').querySelector('canvas:not(.bg)')).toDataURL(), async () => id === 'compare' ? png(await gallery.compareFile(true)) : card.life[id] ? asPng(card.life[id]) : png(id === 'angle' ? cut(viewer, 1600) : cut(viewer, 1600, viewOf(id)))), product: () => card, ids, viewer: () => viewer, live: () => !!card, setMode: (m, dir) => { now.mode = m; viewer.setMode(m, now.look.pose === 'flat' ? 'closed' : now.look.pose, dir); },
   one: (name, id, free) => get.one(name, async () => { if (free?.call) return png(backdrop.behind(await free())); if (LIFE_IDS.includes(id)) return asPng(card.life[id]); await settle(); const n = seeing ? 2000 : +$('size').value || 4000; return png(backdrop.behind(viewer.draw(n, n, { ...(free ? { fit: true } : { view: viewOf(id) }), transparent: true }))); }),
-  bare: side => bareSide(now, side), size: () => sizeText(now), front: async () => { await settle(); return viewer.draw(1400, 1400, { view: 'front', transparent: true, person: false }); }, say });
-const get = makeDownloads($, { product: () => card, ids: clientIds, ready: () => !busy && !!card, client: () => now.company, say, image: async id => { if (card.life[id]) return asPng(card.life[id]); await settle(); return png(backdrop.behind(cut(viewer, 2000, viewOf(id)))); }, before: () => checked(true), pdf: async tell => { await settle(); return savePdf(viewer, now, sheet, { ...maker(), blob: true }, tell); } });
-$('clientSide').innerHTML = ABOUT; $('answerSide').innerHTML = ANSWER; const about = makeAbout($, { product: () => card, full: () => now, shape: () => now.shape, say, designer: () => maker().name, kind: () => shapeOf(now).name, size: () => sizeText(now), date: () => now.at || Date.now() });
+  bare: side => bareSide(now, side), size: () => sizeText(now), front, say });
+const get = makeDownloads($, { product: () => card, ids: allIds, ready: () => !busy && !!card, client: () => now.company, chip, background: () => backdrop.now(), image: async id => { if (id === 'compare') return png(backdrop.behind(await gallery.compareFile(backdrop.isDark()))); if (card.life[id]) return asPng(card.life[id]); await settle(); return png(backdrop.behind(cut(viewer, 2000, viewOf(id)))); }, before: () => checked(true), pdf: async tell => { await settle(); return savePdf(viewer, now, sheet, { ...maker(), blob: true }, tell); } });
+$('clientSide').innerHTML = ABOUT; $('answerSide').innerHTML = ANSWER + FEEDBACK; const mail = makeFeedback($, { product: () => fullName(now), link: () => share.address() || location.origin, maker: () => maker(), say }), shell = makeShell($, { home: document.body, menu: () => true, link: () => share.link(), title: () => fullName(now), say }); $('toClient').onclick = () => $('client').click(); $('toEdit').onclick = () => $('edit').click(); const about = makeAbout($, { product: () => card, full: () => now, shape: () => now.shape, say, designer: () => maker().name, kind: () => shapeOf(now).name, size: () => sizeText(now), date: () => now.at || Date.now() });
 // Approve and Ask for a change really work here too: the answer is saved and shows on Edit at once
 const answer = makeAnswer($, { product: () => card, answer: () => now.status === 'approved' ? { is: 'approved', at: now.approvedOn || Date.now() } : answerOf(now), say, designer: () => maker().name, sent: () => 'Saved. You will see it on Edit too.', send: async (_, a) => { const p = now, id = `own_${p.id}-v${p.version}`, doc = { link: 'own', product: p.id, version: p.version, name: p.name, client: p.company, ...a }; await store.set('answers/' + id, doc); if (a.is === 'change' && p.status === 'approved') { p.status = 'sent'; changed(p, false); } hear([...answers.filter(q => q.id !== id), { ...doc, id }]); } });
-const panel = { fill() { about.fill(); answer.fill(); }, answer: () => answer.fill(), leave: () => answer.leave() };
+const panel = { fill() { mail.fill(); about.fill(); answer.fill(); }, answer: () => answer.fill(), leave: () => answer.leave() };
 // two screens, one job each. Edit: make changes. Client page: check and send
 const asClient = job => { const t = trying(now) && !seeing; if (t) viewer.setLook(clientLook(now)); try { return job(); } finally { if (t) viewer.setLook(effects(now.look)); } };        // drawn with the client's look, then back at once
 let want = false, moving = false; const pressed = () => { $('edit').setAttribute('aria-pressed', !want); $('client').setAttribute('aria-pressed', want); };
@@ -235,7 +243,7 @@ async function screen(client) {
     const two = storyOf(), pics = [...$('story').children]; pics.forEach((p, i) => { p.src = two[i]; }); await Promise.all(pics.map(p => p.decode().catch(() => { }))); c.lastElementChild.textContent = 'Client page'; c.className = ''; void c.offsetWidth; c.className = 'on client'; await pause(300); swap(to); await pause(850); c.classList.remove('on'); await pause(260); } } catch (e) { console.warn(e); if (want !== seeing) swap(want); } finally { c.className = ''; toEdit.off(); moving = false; }
 }
 function swap(client) {
-  undoOff(); seeing = client; document.body.classList.toggle('seeing', seeing); backdrop.reset(); shop.fresh(); $('title').title = seeing ? now.name : now.name + '. Click to rename'; $('toolSide').hidden = seeing; $('clientSide').hidden = $('answerSide').hidden = !seeing;
+  undoOff(); seeing = client; document.body.classList.toggle('seeing', seeing); backdrop.reset(); shop.fresh(); $('title').title = seeing ? now.name : now.name + '. Click to rename'; $('toolSide').hidden = seeing; $('clientSide').hidden = $('answerSide').hidden = $('toEdit').hidden = !seeing;
   if (trying(now)) { viewer.setLook(seeing ? clientLook(now) : effects(now.look)); if (seeing) sideImages(true); viewer.centre(); }
   panel.leave(); panel.fill(); gallery.thumbs(); gallery.show('angle'); share.box();
 }
@@ -280,7 +288,7 @@ $('stage').addEventListener('pointerdown', () => document.activeElement?.blur())
 $('stage').addEventListener('dblclick', () => viewer.centre());
 
 // ---------- version and what's new ----------
-window.VERSION_NAME = VERSION; $('versionName').innerHTML = ICON.clock + '<span></span>'; $('versionName').lastChild.textContent = 'Version history · ' + VERSION.split(' ')[0]; $('signOut').innerHTML = ICON.leave + '<span>Sign out</span>';
+window.VERSION_NAME = VERSION; $('versionName').innerHTML = ICON.clock + '<span></span>'; $('versionName').lastChild.textContent = 'Version history'; $('versionName').lastChild.append(el('em', { textContent: ' · ' + VERSION.split(' ')[0], style: 'font-style:normal' })); $('signOut').innerHTML = ICON.leave + '<span>Sign out</span>';
 $('newsList').append(...VERSIONS.map(v => el('div', {}, el('h3', { textContent: v.name }), el('p', { className: 'note', style: 'margin:0', textContent: v.why }), el('ul', {}, ...v.changes.map(c => el('li', { textContent: c }))))));
 $('newsNext').querySelector('ol').append(...NEXT.map(t => el('li', { textContent: t })));
 const news = on => { $('news').classList.toggle('on', on); $('news').inert = !on; if (on) $('newsClose').focus(); else $('versionName').focus(); };

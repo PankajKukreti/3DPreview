@@ -4,6 +4,7 @@ import { sizeText } from './downloads.js';
 import { ICON } from './icons.js';
 import { intoView } from './words.js';
 import { fullName } from './sides.js';
+import { isOn } from './parts.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
@@ -50,7 +51,7 @@ export function startProducts(ask) {
 
   const mates = p => live().filter(q => (q.group || q.id) === (p.group || p.id)).sort((a, b) => (a.sizeAt || 0) - (b.sizeAt || 0)), leads = items => items.filter(p => mates(p)[0] === p);
   // the client's answer: only the colour of the card. Light green when approved, light yellow when a change is asked
-  const told = all => { const a = all.map(ask.answer); return a.includes('change') ? ' no' : a.length && a.every(x => x === 'approved') ? ' yes' : ''; }, WORDS = { '': '', ' yes': 'Approved', ' no': 'Client asked for a change' };
+  const told = all => { if (!isOn('answer')) return ''; const a = all.map(ask.answer); return a.includes('change') ? ' no' : a.length && a.every(x => x === 'approved') ? ' yes' : ''; }, WORDS = { '': '', ' yes': 'Approved', ' no': 'Client asked for a change' };
   // one row for a product. Its variants show below it when it is open
   function row(p) {
     const all = mates(p), many = all.length > 1, now = ask.now(), on = all.includes(now), shown = on ? now : p, says = told(all), li = el('li', { className: 'card' + (on ? ' on' : '') + says }); li.dataset.id = shown.id;
@@ -69,8 +70,16 @@ export function startProducts(ask) {
     const now = ask.now(); $('list').replaceChildren(wideRow(), ...folders().flatMap((f, n) => [...(n ? [el('li', { className: 'between' })] : []), ...inside(f).map(p => {
       const says = told([p]), b = el('button', { className: 'round' + says, title: [fullName(p), f, WORDS[says]].filter(Boolean).join(' · '), onclick: () => p !== ask.now() && ask.open(p) }, el('img', { src: p.thumb || PLAIN, alt: '', draggable: false }), el('span', {}, fullName(p), el('small', { textContent: f }))); b.dataset.id = p.id; b.setAttribute('aria-label', b.title); if (p === now) b.setAttribute('aria-current', 'true'); return el('li', {}, b); })])); intoView($('list').querySelector('[aria-current]'));
   }
+  // on a phone: the client as a heading, one line for each product. The three dots stand only at the open one, on Edit
+  function lines() {
+    const now = ask.now(); $('list').replaceChildren(...folders().flatMap(f => [el('li', { className: 'head2', textContent: f }), ...inside(f).map(p => {
+      const li = el('li'), many = mates(p).length > 1; if (renaming === p) { li.append(field(p.name, 'Product name', v => ask.rename(p, v))); return li; }
+      const b = el('button', { className: 'line', onclick: () => ask.open(p) }, el('img', { src: p.thumb || PLAIN, alt: '' }), el('span', { textContent: fullName(p) })); b.dataset.id = p.id; li.append(b);
+      if (p === now) { b.setAttribute('aria-current', 'true'); if (!only()) li.append(dots(p.name, () => [['Rename', () => { renaming = p; draw(); }], ['Add variant', () => ask.addSize(p)], ['Make a copy', () => ask.copyOf(p)], ...(leads(live()).length > 1 ? [[many ? 'Delete with all variants' : 'Delete', () => ask.remove(p), 1]] : [])])); } return li; })]));
+  }
+  matchMedia('(max-width:900px)').addEventListener('change', () => draw());
   function draw() {
-    if (dragging || !ask.now()) return; if (only()) return circles(); const all = folders(), gone = ask.products().filter(p => p.deleted); opened ??= folderOf(ask.now());
+    if (dragging || !ask.now()) return; if (innerWidth <= 900) return lines(); if (only()) return circles(); const all = folders(), gone = ask.products().filter(p => p.deleted); opened ??= folderOf(ask.now());
     $('list').replaceChildren(...all.map(f => {
       const items = inside(f), open = f === opened, box = el('li', { className: 'folder' + (open ? ' open' : told(items) === ' no' ? ' no' : '') });
       if (renaming === f) box.append(field(f, 'Folder name', v => { const list = all.map(q => q === f ? v : q); items.forEach(p => ask.edit(p, () => { p.company = v; })); opened = v; ask.setOrder(list); }));

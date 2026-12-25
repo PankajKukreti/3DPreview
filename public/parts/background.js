@@ -30,7 +30,13 @@ export function makeBackground($, on) {
     s.classList.toggle('darkTop', dark(1)); s.classList.toggle('darkBottom', dark(-1)); draw();
   }
   draw();
+  const tone = c => { const [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), hi = Math.max(r, g, b), lo = Math.min(r, g, b), d = hi - lo; if (d < 28) return hi > 235 ? 'White' : hi < 50 ? 'Black' : 'Grey';
+    const h = 60 * (hi === r ? ((g - b) / d + 6) % 6 : hi === g ? (b - r) / d + 2 : (r - g) / d + 4), dim = hi < 140; return h < 14 || h >= 345 ? (lo > 130 ? 'Pink' : 'Red') : h < 42 ? dim ? 'Brown' : 'Orange' : h < 68 ? 'Yellow' : h < 165 ? 'Green' : h < 192 ? 'Turquoise' : h < 256 ? 'Blue' : h < 292 ? 'Purple' : 'Pink'; };
+  const WORD = { grey: 'Grey', white: 'White', black: 'Black', gradient: 'Gradient', clear: 'No' };
   return {
+    // what is chosen, in simple words: for the message and the file name
+    now() { const w = WORD[kind] || tone(own); return { name: w + ' background', word: w + ' background', dot: kind === 'gradient' ? css() : kind === 'clear' ? 'repeating-conic-gradient(#aaa 0 25%,#fff 0 50%) 0 0/7px 7px' : PLAIN[kind] || own }; },
+    isDark: () => $('gstage').classList.contains('darkTop'),
     apply, async reset() { kind = 'grey'; turn = 180; apply(); await learn(); draw(); },                  // every opening starts on the soft grey
     behind(pic) { if (kind === 'clear') return pic; const c = canvas(pic.width, pic.height), x = c.getContext('2d'); paintBackground(x, c.width, c.height, bg()); x.drawImage(pic, 0, 0); return c; },
   };

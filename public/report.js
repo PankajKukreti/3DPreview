@@ -7,7 +7,7 @@ export class Friendly extends Error {}                            // a mistake t
 
 let timer;
 export function say(text, stay) {
-  $('tip')?.classList.remove('on'); $('msg').textContent = text; $('msg').classList.add('on'); clearTimeout(timer);
+  $('tip')?.classList.remove('on'); $('msg').onclick = null; $('msg').classList.remove('tap'); $('msg').textContent = text; $('msg').classList.add('on'); clearTimeout(timer);
   if (!stay) timer = setTimeout(quiet, 6000);
 }
 export const quiet = () => { clearTimeout(timer); $('msg').classList.remove('on'); };

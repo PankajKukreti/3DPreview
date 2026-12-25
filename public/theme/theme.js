@@ -1,0 +1,22 @@
+// theme.js: one theme for phone and computer. Colours, buttons, views, messages, loading. Change it here and both change.
+export const THEME = `
+:root,:host,.seeing{--go:#1d2320;--main:#1d2320;--main2:#1d2320;--cream:#fbf2d5;--cream2:#f8ebc2;--cream3:#f3e2ac;--honey:#ebcd8c;--picked:#fff;--line:#e0e5e2;--thin:#c3cac6;--red:#b3423a}
+button:not(:disabled):active{transform:scale(.985)}button{transition:background .2s,opacity .2s,transform .12s}
+.dark,.go,.btn.dark,#share .btn.dark,#update,#feed{background:var(--cream);border-color:var(--cream);color:var(--ink);font-weight:600}
+.dark:hover,.go:hover,.btn.dark:hover,#update:hover,#feed:hover{background:var(--cream2);border-color:var(--cream2)}
+.dark:active,.go:active,#update:active,#feed:active{background:var(--cream3)}
+#mode,#screens{background:#fff;border-radius:22px;padding:4px;gap:2px;box-shadow:none;margin:0}#screens{box-shadow:inset 0 0 0 1px var(--line)}
+#mode button,#screens button{background:none;border:0;border-radius:18px;font-weight:400;color:#4a544e}#mode button:hover,#screens button:hover{background:#fdf9ec}
+#mode [aria-pressed=true],#screens [aria-pressed=true],#screens #client[aria-pressed=true]{background:var(--cream);border:0;color:var(--ink);font-weight:600}
+#bgPart{display:flex;align-items:center;justify-content:space-between}#bgPart h2{margin:0}#bgs{display:flex;gap:9px;margin-right:3px}#bgs span{display:none}#bgs>*{padding:0}#bgs i{width:22px;height:22px}#bgs svg{width:14px;height:14px}#bgs [aria-pressed=true] i,#bgs .on i{outline-width:1.5px}#bgs [data-b=clear] i{background-size:9px 9px}
+#acts .btn,#acts .btn.dark{background:#fff;color:var(--ink);border:1px solid var(--thin)}#acts .btn:hover{background:#fdf9ec}#acts .btn:active{background:var(--cream)}
+#list li.on,#list .sizes,#items li.on{background:#fff}#list li.on .item,#list li.on .item:hover,#items li.on .item,#items li.on .item:hover{background:none}
+#say,#msg{background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;overflow:hidden;white-space:nowrap;box-shadow:0 6px 20px #0003;font-size:14px}#msg:not(:has(b)),#say:not(:has(b)){white-space:normal}
+.chip b{font-weight:400;display:inline-flex;align-items:center;gap:8px}.chip i{width:14px;height:14px;border-radius:50%;border:1.5px solid #fff;flex:none}.chip s{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--honey);transition:width .5s ease-out}#say.tap,#msg.tap{pointer-events:auto;cursor:pointer}
+.loadTile{width:min(260px,52vw,38vh);border:0;border-radius:0;background:none;animation:none;overflow:visible}.loadTile img{opacity:.6}.loader b{font-size:16px;font-weight:600;letter-spacing:0;margin:14px 0}.loadRow{display:block;width:140px}.loadBar{height:4px;background:#d3d8d5}.loadBar i{background:var(--honey)}.loader small{display:none}.loader p:not(.need){display:none}
+#soon{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;pointer-events:none;opacity:0;transition:opacity .4s ease-in-out}#soon.on{opacity:1}#soon canvas{max-width:52%;max-height:52%;opacity:.55}#soon.still canvas{max-width:70%;max-height:78%;opacity:1}#soon b{font-weight:600;font-size:16px}#soon s{width:140px;height:4px;border-radius:2px;background:#cfd4d1;overflow:hidden}#soon s:after{content:"";display:block;height:4px;border-radius:2px;background:var(--honey);animation:soon 7s cubic-bezier(.1,.7,.3,1) both}#soon.still b,#soon.still s{display:none}@keyframes soon{from{width:4%}to{width:94%}}.darkTop #soon b{color:#fff}
+#feedPart{padding:18px 0;border-top:1px solid var(--line);margin:0;border-bottom:0}#feed{width:100%;min-height:46px}#byLine{display:none}
+.cardPic,.cardStars,.cardGo,#menuGo,#shareGo,#toClient,#toEdit,#menuLogo,#shade,#rail,#dots,#rgbLine{display:none}
+#foot #signOut{color:var(--red)}
+#big{position:fixed;inset:0;z-index:70;background:#0d0f0e;opacity:0;pointer-events:none;transition:opacity .25s ease-in-out;overflow:auto;overscroll-behavior:contain;display:grid;place-items:center;touch-action:pinch-zoom}#big.on{opacity:1;pointer-events:auto}#big.near{touch-action:manipulation;display:block}#big img{width:100%;max-height:100dvh;object-fit:contain;-webkit-touch-callout:default}#big.near img{width:230%;max-height:none}#big button{position:fixed;right:8px;top:8px;width:48px;min-height:48px;padding:0;border:0;background:none;color:#fff;display:grid;place-items:center}#big svg{width:24px;height:24px}
+`;
