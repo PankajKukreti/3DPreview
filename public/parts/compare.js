@@ -1,3 +1,4 @@
+// VERSION v32c
 // compare.js: the product beside something everybody knows, both at their true size. A hand for small packs, a person for big ones.
 import { PERSON_HALF } from '../booth.js';
 import { fullName } from '../sides.js';
@@ -20,7 +21,7 @@ export function makeCompare($, on) {
   function draw(W = box.clientWidth, H = box.clientHeight) {
     if (!shown) return; const { pic, src, z, name, alone } = shown, big = z.h > 600, other = big ? { w: 640, h: PERSON, say: '170 cm', name: 'Person', art: person() } : { w: 150, h: HAND, say: '190 mm', name: 'Adult hand', art: hand() };
     if (alone) { const k = Math.min((W - 40) / pic.width, (H - 150) / pic.height); box.querySelector('svg').outerHTML = `<svg width="${W}" height="${H}"><image href="${src}" x="${(W - pic.width * k) / 2}" y="${(H - pic.height * k) / 2}" width="${pic.width * k}" height="${pic.height * k}"/></svg>`; return; }
-    const mm = z.inch ? z.h / pic.height : z.w / pic.width, pw = pic.width * mm, ph = pic.height * mm, side = W < 600 ? 80 : 110, gap = W < 600 ? 26 : 90, s = Math.min((H - 190) / Math.max(ph, other.h), (W - side * 2 - gap) / (pw + other.w)), low = H - 90 - Math.max(0, (H - 190 - Math.max(ph, other.h) * s) / 2), x = (W - (pw + other.w) * s - gap) / 2, x2 = x + pw * s + gap;
+    const mm = z.inch ? z.h / pic.height : z.w / pic.width, pw = pic.width * mm, ph = pic.height * mm, side = W < 600 ? 84 : 110, gap = W < 600 ? 20 : 90, air = W < 600 ? 74 : 190, foot = W < 600 ? 54 : 90, s = Math.min((H - air) / Math.max(ph, other.h), (W - side * 2 - gap) / (pw + other.w)), low = H - foot - Math.max(0, (H - air - Math.max(ph, other.h) * s) / 2), x = (W - (pw + other.w) * s - gap) / 2, x2 = x + pw * s + gap;
     const line = (at, h, text, right) => { const y = low - h * s, d = right ? 1 : -1; return `<path d="M${at - 6} ${y}H${at + 6}M${at - 6} ${low}H${at + 6}M${at} ${y}V${low}" stroke="currentColor" stroke-opacity=".75" stroke-width="1.5"/>${text.split(', ').map((t, i, all) => `<text x="${at + d * 10}" y="${(y + low) / 2 + 5 + (i - (all.length - 1) / 2) * 20}" text-anchor="${right ? 'start' : 'end'}">${t}</text>`).join('')}`; };
     const lines = name.split(' ').reduce((L, w) => { const last = L[L.length - 1]; W < 600 && last && (last + ' ' + w).length > 14 ? L.push(w) : L[Math.max(0, L.length - 1)] = [last, w].filter(Boolean).join(' '); return L; }, []);          // a long name takes two lines on a phone
     const safe = t => t.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);

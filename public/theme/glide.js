@@ -1,4 +1,4 @@
-// VERSION v32b
+// VERSION v32c
 // glide.js: one movement for everything you can choose. The mark glides from the old choice to the new one, and its frame breathes a little with it.
 const EASE = 'cubic-bezier(.25,.8,.3,1)', calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -9,6 +9,9 @@ export function breathe(bar) {
   f.getAnimations().forEach(a => a.cancel());
   f.animate([{ left: 0, right: 0 }, { left: '-6px', right: '-6px', offset: .4 }, { left: 0, right: 0 }], { duration: 300, easing: 'ease-in-out' });
 }
+
+// a small tilt left and right, once: you can touch me
+export const wobble = (e, delay = 0) => { if (e && !calm()) e.animate([{ rotate: '0deg' }, { rotate: '-7deg' }, { rotate: '6deg' }, { rotate: '-3deg' }, { rotate: '0deg' }], { duration: 520, delay, easing: 'ease-in-out' }); };
 
 // row = where the choices are, part = what carries the mark inside a choice (empty: the choice itself), frame = the row breathes too
 export function glideIn(row, { part = '', frame = false } = {}) {

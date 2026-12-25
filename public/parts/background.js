@@ -1,7 +1,9 @@
+// VERSION v32c
 // background.js: six backgrounds, the most used first. What is selected is what you see and what you download.
 // It is only for the screen you are on: nothing is saved and nobody else sees it.
 import { paintBackground, designGradients } from '../backgrounds.js';
 import { canvas } from '../artwork.js';
+import { makePixel } from './pixel.js';
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const PLAIN = { grey: '#e6e6e6', white: '#ffffff', black: '#111111' };
 const light = c => { const [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); return r * .3 + g * .59 + b * .11; };
@@ -15,13 +17,12 @@ export function makeBackground($, on) {
   add('grey', 'Grey').onclick = () => pick('grey'); add('white', 'White').onclick = () => pick('white'); add('clear', 'Transparent').onclick = () => pick('clear');
   add('gradient', 'Gradient').onclick = () => { if (kind === 'gradient') turn = (turn + 45) % 360; pick('gradient'); };          // click again: it turns a little
   add('black', 'Black').onclick = () => pick('black');
-  const colour = el('input', { type: 'color', value: own }); colour.setAttribute('aria-label', 'Own colour'); add('own', 'Own colour', 'label').firstChild.after(colour); colour.oninput = () => { own = colour.value; pick('own'); };
+  const pixel = makePixel($, { background: bg, chosen: c => { own = c; pick('own'); } }); add('own', 'Own colour').onclick = () => pixel.open(own); b.own.setAttribute('aria-label', 'Own colour'); b.own.firstChild.innerHTML = PLUS;          // always the +, so it never looks like White or Black
   async function pick(k) { kind = k; if (k === 'gradient') await learn(); apply(); on.changed(); }
   async function learn() { try { const s = await on.sheet(); if (!s || s === known) return; known = s; const [g] = designGradients(s); if (g) two = [g[0], g.at(-1)]; } catch { } }                    // the two strongest colours of the design
   function draw() {
-    for (const k in b) k === 'own' ? b[k].classList.toggle('on', kind === k) : b[k].setAttribute('aria-pressed', kind === k); const g = b.gradient, lit = kind === 'gradient';
+    for (const k in b) b[k].setAttribute('aria-pressed', kind === k); const g = b.gradient, lit = kind === 'gradient';
     g.firstChild.style.background = css(); g.firstChild.style.color = light(two[0]) + light(two[1]) > 300 ? '#1d2320' : '#fff'; g.firstChild.innerHTML = lit ? TURN : ''; g.lastChild.textContent = lit ? 'Turn' : 'Gradient'; g.title = lit ? 'Click to turn the gradient' : 'Gradient from the design colours';
-    b.own.firstChild.style.background = kind === 'own' ? own : ''; b.own.firstChild.innerHTML = kind === 'own' ? '' : PLUS;
   }
   function apply() {
     const now = bg(), s = $('gstage'); on.viewer()?.setBackground(now); s.classList.toggle('clear', kind === 'clear'); s.style.background = kind === 'gradient' ? css() : kind === 'grey' || kind === 'clear' ? '' : now.colour; 

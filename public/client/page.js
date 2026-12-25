@@ -1,3 +1,4 @@
+// VERSION v32c
 // page.js: the client page. Everything both screens share comes from the main tool: its style (the "look" part of index.html),
 // the middle, the downloads and the client's panel. Only what the client page has extra is written here.
 import { ABOUT } from '../parts/about.js';
@@ -26,8 +27,8 @@ export const STORE_PHONE = `@media(max-width:900px){#page,#page.alone{display:fl
 #acts #one{display:none}#acts{position:fixed;z-index:5;left:0;right:0;bottom:0;background:#fff;margin:0;border:0;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}#acts{grid-template-columns:1fr 1fr;gap:12px}.long{display:none}.short{display:inline}#say{position:fixed;bottom:84px}textarea{font-size:16px}
 /* the store page on a phone: like a real store. White, the product alone, dots, and a swipe goes to the next picture */
 .instore #titleBox,.instore #shopBack,.instore #shopTag,.instore #printNote,.instore #shop>:first-child{display:none!important}.instore .bar1{display:flex;justify-content:space-between}.instore #topRight:after{content:"Demo page";font-size:13px;color:var(--soft)}.instore #shopTop{display:block;order:0;padding:14px 16px 6px;flex:none}#shopTop h1{font-size:18px;line-height:1.3;white-space:normal;font-weight:600;margin:0 0 6px}#shopTop .rate{display:flex;align-items:center;gap:8px;font-size:14px}#shopTop .stars{display:inline-flex}#shopTop .stars svg{width:16px;height:16px}#shopTop i{font-style:normal;font-size:12px;background:#fff1c9;color:#5c4a10;border-radius:6px;padding:2px 8px}
-.instore #gallery:not(.large) #gstage{background:#fff;margin-bottom:0;height:clamp(300px,calc(100svh - 264px),130vw)}.instore #stage .bg{display:none}.instore .r{display:block!important}
-.instore #thumbs{margin-bottom:0;display:flex;flex-direction:row;justify-content:center;gap:0;padding:4px 16px 10px}.instore #thumbs button{width:26px;height:26px;aspect-ratio:auto;border:0;background:none;display:grid;place-items:center}.instore #thumbs img{display:none}.instore #thumbs button:after{content:"";width:9px;height:9px;border-radius:50%;background:#b4bab7;transition:background var(--soft-move)}.instore #thumbs [aria-pressed=true]{border:0}.instore #thumbs [aria-pressed=true]:after{background:var(--ink)}}
+.instore #gallery:not(.large) #gstage{background:#fff;margin-bottom:0;height:clamp(280px,46svh,400px)}.instore #stage .bg{display:none}.instore #gallery:not(.large){flex:none;min-height:0}.instore .slide>.pic{max-width:72%;max-height:88%}#shop>*{padding:12px 0!important}#shop .price b{font-size:22px!important}#shop ul{gap:6px!important;font-size:14px}#shop h2{font-size:15px;margin:0 0 6px!important}.instore .r{display:block!important}
+}
 `;
 export const BODY = `<div id="page"><div class="top bar1"><div id="titleBox"><h1 id="title"></h1><small id="subtitle"></small></div>${brand}<div id="topRight"></div></div>
 <aside class="l"><h2><span>Products</span><button class="wideGo" id="wide" aria-expanded="false" title="Show full names" aria-label="Show full names">${ICON.more}</button></h2><ul id="items"></ul></aside>

@@ -1,4 +1,4 @@
-// VERSION v32b
+// VERSION v32c
 // gallery.js: the middle of both screens. Left column: only photos of the product. Top right, small: Flat view, Keyline, Compare size.
 // Your tool and the client page use this same piece, so they cannot differ. Nothing here changes unless you click it.
 import { SIDE_NAMES, facing, fullName } from './sides.js';
@@ -6,7 +6,7 @@ import { picture } from './pictures.js';
 import { makeCompare, trim } from './parts/compare.js';
 import { isOn } from './parts.js';
 import { ICON } from './icons.js';
-import { breathe, glideIn } from './theme/glide.js';
+import { breathe, glideIn, wobble } from './theme/glide.js';
 import { makeRail } from './phone/rail.js';
 export const LIFE_IDS = ['main', 'next', 'use'], NAME = { ...SIDE_NAMES, '3d': 'Front', compare: 'Compare size', keyline: 'Keyline', flat: 'Flat view', main: 'Main picture', next: 'Where used', use: 'In use' };
 export const viewOf = id => id === '3d' ? 'front' : id;
@@ -19,13 +19,15 @@ export function makeGallery($, on) {
   const inSight = () => { if (innerWidth <= 900 && stage.getBoundingClientRect().top < 40) stage.scrollIntoView({ behavior: 'smooth', block: 'start' }); };          // on a phone the small pictures are below: go up, so the change is seen
   function thumbs() {
     const p = on.product(); if (!p) return; const all = on.ids(); rail?.fill(); setTimeout(more); $('thumbs').style.setProperty('--n', all.length);
+    // the same pictures as before: the row stays, only a picture that is new changes
+    const have = [...$('thumbs').querySelectorAll('button')], same = have.filter(b => b.dataset.id !== 'compare'); if (mine === p && same.length === all.length && same.every((b, i) => b.dataset.id === all[i])) { for (const b of same) { const src = p.life[b.dataset.id] || p.thumbs[b.dataset.id], i = b.querySelector('img'); if (!src) continue; if (!i) { b.append(el('img', { src, alt: '', draggable: false })); b.classList.remove('wait'); } else if (i.getAttribute('src') !== src) i.src = src; } return lit(); } mine = p;
     $('thumbs').replaceChildren(...all.map(id => { const src = p.life[id] || p.thumbs[id], b = el('button', { title: NAME[id], onclick: () => { show(id); inSight(); } }); b.setAttribute('aria-label', b.title); if (src) b.append(el('img', { src, alt: '', draggable: false })); else b.classList.add('wait'); b.dataset.id = id; return b; })); lit();
   }
   // on a phone Compare size is one of the small pictures. Everywhere the open one is in sight
   function more() { if (phone() && hasCompare() && !$('thumbs').querySelector('[data-id=compare]')) { const b = el('button', { title: NAME.compare, innerHTML: ICON.size, onclick: () => show('compare') }); b.setAttribute('aria-label', NAME.compare); b.dataset.id = 'compare'; $('thumbs').append(b); } glide(); }
   // the yellow behind the chosen view glides to the next one, and its icon grows in while the old one goes
   const bar = $('mode'), pill = el('i', { className: 'pill' }); bar.prepend(pill);
-  let lastView = null; for (const id of ['thumbs', 'bgs']) if ($(id)) glideIn($(id), { part: id === 'bgs' ? 'i' : '' });
+  let mine = null, greeted = null, back3d = 0, lastView = null; for (const id of ['thumbs', 'bgs']) if ($(id)) glideIn($(id), { part: id === 'bgs' ? 'i' : '' });
   const views = () => [...bar.querySelectorAll('button')];
   function glide() {
     const on2 = views().find(b => !b.hidden && b.getAttribute('aria-pressed') === 'true'); pill.style.opacity = on2 ? 1 : 0; const small = phone(); if (on2 && lastView && lastView !== on2) breathe(bar); lastView = on2 || lastView;
@@ -33,10 +35,13 @@ export function makeGallery($, on) {
     else { bar.style.width = ''; if (on2) Object.assign(pill.style, { left: on2.offsetLeft + 'px', width: on2.offsetWidth + 'px' }); }
   }
   addEventListener('resize', () => requestAnimationFrame(glide));
+  // when a product stands there, its small pictures wobble once, one after the other. In Flat view and Keyline the 3D view does it, once per visit
+  function hello() { const p = on.product(); if (greeted === p) return; greeted = p; setTimeout(() => { if (on.product() === p) [...$('thumbs').querySelectorAll('button')].forEach((b, i) => wobble(b, i * 110)); }, 1300); }
+  function wayBack() { if (back3d || mode === 'design') return; back3d = setTimeout(() => { if (mode === 'design') { back3d = 0; return; } const b = views().find(b => b.dataset.m === 'design'); wobble(b?.lastElementChild); }, 3000); }
   function lit() {
     const now = life(showing) ? showing : mode !== 'design' ? '' : free ? 'angle' : showing;                    // 3D view on the right and the photo on the left always agree
     for (const b of $('thumbs').children) b.setAttribute('aria-pressed', !beside() && b.dataset.id === now);
-    $('mode').hidden = !on.live(); for (const b of views()) { if (b.dataset.m === 'compare') { b.hidden = !on.size() || !isOn('compare'); b.setAttribute('aria-pressed', beside()); } else b.setAttribute('aria-pressed', !beside() && !life(showing) && b.dataset.m === mode); } stage.classList.toggle('flat', mode === 'flat' && !life(showing)); stage.classList.toggle('is3d', in3d(showing)); if (phone()) { for (const b of views()) b.setAttribute('aria-pressed', showing === 'angle' && b.dataset.m === mode); for (const b of $('thumbs').children) { const on2 = b.dataset.id === showing; b.setAttribute('aria-pressed', on2); if (on2 && $('thumbs').scrollWidth > $('thumbs').clientWidth) $('thumbs').scrollTo({ left: b.offsetLeft - $('thumbs').clientWidth / 2 + 24, behavior: 'smooth' }); } } glide();
+    $('mode').hidden = !on.live(); for (const b of views()) { if (b.dataset.m === 'compare') { b.hidden = !on.size() || !isOn('compare'); b.setAttribute('aria-pressed', beside()); } else b.setAttribute('aria-pressed', !beside() && !life(showing) && b.dataset.m === mode); } stage.classList.toggle('flat', mode === 'flat' && !life(showing)); stage.classList.toggle('is3d', in3d(showing)); if (phone()) { for (const b of views()) b.setAttribute('aria-pressed', showing === 'angle' && b.dataset.m === mode); for (const b of $('thumbs').children) { const on2 = b.dataset.id === showing; b.setAttribute('aria-pressed', on2); if (on2 && $('thumbs').scrollWidth > $('thumbs').clientWidth) $('thumbs').scrollTo({ left: b.offsetLeft - $('thumbs').clientWidth / 2 + 24, behavior: 'smooth' }); } } glide(); wayBack();
     const name = beside() || mode !== 'design' && !life(showing) ? '' : NAME[now]; if (name) $('sideName').textContent = name; $('sideName').classList.toggle('on', !!name);              // the name of the side you see, top left
   }
   // help for moving the product: only the first time, never again
@@ -85,7 +90,7 @@ export function makeGallery($, on) {
     compareFile: dark => compare.file(dark),
     // the product is getting ready: its picture, soft, with a line. off: the 3D comes in and turns a little
     soon(src) { const s = $('soon'), p = on.product(); stage.classList.remove('ready'); s.className = 'on'; const b = document.createElement('b'), l = document.createElement('s'); b.textContent = 'Loading in 3D'; s.replaceChildren(b, l); if (src) { const i = new Image(); i.onload = () => { const c = on.product() === p && trim(i); if (c && s.isConnected) { s.querySelector('canvas')?.remove(); s.prepend(c); } }; i.src = src; } },
-    here() { stage.classList.add('ready'); $('soon').className = ''; rail?.fresh(); setTimeout(nod, 450); },
+    here() { stage.classList.add('ready'); $('soon').className = ''; rail?.fresh(); setTimeout(nod, 450); hello(); },
     onlyPicture() { $('soon').className = phone() ? 'on still' : ''; },
     turned() { if (phone()) try { localStorage.setItem('packstudio-turned', '1'); } catch { } if (!free) { free = true; lit(); } tip(); },         // you turned it by hand: no side is lit, and nothing else changes
     reset() { compare.close(true); rail?.go('angle'); showing = 'angle'; free = false; mode = 'design'; turn++; whole(); large(false); $('pictures').replaceChildren(); thumbs(); },

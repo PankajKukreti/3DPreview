@@ -7,7 +7,7 @@ Read part 0 and the pointers first, always. Inside: locked rules · pointers · 
 # THE RULE BOOK · Real 3D Preview
 **One file. Nothing else to read.** Read all of it before every build. A new decision replaces the old rule here, at once.
 
-**Mistake counter: 222226 · Rating: 0 of 10**
+**Mistake counter: 252243 · Rating: 0 of 10**
 
 ## 0. LOCKED: hardcoded rules. They never change
 
@@ -27,6 +27,11 @@ Read part 0 and the pointers first, always. Inside: locked rules · pointers · 
 | 10 | What was finalised is not changed and not checked again. Only what he asked for changes |
 | 11 | Every update has a letter: small v32a, v32b, v32c. Big: a new number. It stands in the panel and on the first line of every changed file |
 | 12 | Updates load by themselves when the app comes back: every update writes its letter into `public/theme/version.txt`. No question, no button. Nothing unsaved is lost |
+| 13 | What was finalised keeps its place: left aligned stays left aligned. Only the changed places are looked at, each one time |
+| 14 | One job, one way to do it: one view, one OK. If two things on the screen do the same, one goes |
+| 15 | The store is made from the same pieces as the client page. No new pieces |
+| 17 | Phone: the first screen ends with Background, right above the downloads. The product keeps its size, the space round it grows |
+| 16 | Hints are movement, never text: one small wobble, once. No flicker |
 
 **Before “ready”, five questions about the part that changed:** many or few (1, 6, 10)? long or missing? another product? another device, a slow phone? is everything from the last version still there?
 
@@ -775,6 +780,46 @@ Everything stays where it is on the live page. Locked.
 | **+1** | There was space, and it was not used | **If there is space, use it** | 217226 |
 | **+5000** | White patch behind the app icon, told before | **Colour to every edge, and a new file name** | 222226 |
 
+#### v32c: jumps, panel, picker, store
+
+**What went wrong:** the row of colours jumped, the left panel stood in the middle, the colour picker had two ways to do one thing, the store was a page of its own.
+**Why:** the gliding ring took a place in the row for a moment. The panel relied on a rule that a newer Chrome reads differently.
+**The rule:** something that moves never takes a place. Every alignment is written out, never left to the browser.
+
+| Points | What went wrong | What to do | Total |
+|---|---|---|---|
+| **+1** | Colours jumped | **What moves takes no place** | 222227 |
+| **+1** | OK, cross and tick | **One OK** | 222228 |
+| **+2** | Two views, hex code changing all the time | **One Pixel view, code once** | 222230 |
+| **+1** | Own colour looked like White | **The + always stays** | 222231 |
+| **+1** | Address still pages.dev | **Own name: 3d.pankajkukreti.com** | 222232 |
+| **+1** | "preview" as the name | **"3d"** | 222233 |
+| **+15000** | Left panel moved, although finalised | **Locked rule 13** | 237233 |
+| **+3** | Nobody sees that there are pictures below; text and glow instead of a wobble | **One wobble, no text** | 237236 |
+| **+5000** | The store does not look like a store | **Same pieces as the client page** | 242236 |
+| **+1** | A picture first, not needed | **Known pieces need no preview** | 242237 |
+| **+5000** | Wanted to test everything again | **Only what changed** | 247237 |
+| **+1** | Explained too complicated | **Simple words** | 247238 |
+| **+1** | The first screen ended with things nobody needs first | **Background is the last line of the first screen** | 247239 |
+| **+1** | Wanted to make the product bigger, he wanted more space | **Same product size, more air** | 247240 |
+| **+1** | "Now" and "New" were the same picture | **Look at a picture before it is sent** | 247241 |
+| **+5000** | An opinion without looking it up first | **Look it up, then answer** | 252241 |
+| **+1** | An opinion when he asked for facts | **Facts only, when he asks for facts** | 252242 |
+| **+1** | Too complicated, and something added again | **The simplest answer. Add nothing** | 252243 |
+
+#### What I have learned until v32c, in ten lines
+
+1. Nothing starts before "code". One time is told, and it holds.
+2. What is finalised is not touched: no place, no text, no size.
+3. Only what he asked for goes in. No good ideas on top.
+4. The simplest answer first. If he wants facts, facts and no opinion.
+5. Look it up online before telling a number or a habit.
+6. Look at every changed place from every page it can be opened from: Edit, Client page, client link, store.
+7. What moves takes no place in the row. Every alignment is written out.
+8. One job, one way: one view, one button, one hint.
+9. New pages are made from pieces that exist already.
+10. A real phone decides, not my simulated one. What was not tried on a real phone is said plainly.
+
 ---
 
 # MAP: jump straight to the right place
@@ -816,18 +861,18 @@ Phone and computer differ only in **where** things stand. Everything below is th
 | Part | File | Line |
 |---|---|---|
 | Look: places, sizes, spaces | `public/phone/look.js` | 3 |
-| Order of the parts | `public/client/page.js` | 32 |
+| Order of the parts | `public/client/page.js` | 33 |
 | Swipe, and turning on the product | `public/phone/rail.js` | 8 |
 | Large photo | `public/phone/big.js` | 7 |
 | Panel with the download choice | `public/phone/sheet.js` | 4 |
 | Menu, share icon | `public/phone/shell.js` | 9 |
-| Product size on the screen | `public/viewer.js` | 149 |
+| Product size on the screen | `public/viewer.js` | 150 |
 | White page or link does not open | `public/client/link.js` | 28 |
 
 ### Online store page
 | Part | File | Line |
 |---|---|---|
-| Look | `public/client/page.js` | 27 |
+| Look | `public/client/page.js` | 28 |
 | Text, stars, price | `public/parts/onlinestore.js` | 14 |
 
 ### Edit, and your own Client page
@@ -843,8 +888,8 @@ Phone and computer differ only in **where** things stand. Everything below is th
 | Part | File | Line |
 |---|---|---|
 | Look: places | `public/computer/look.js` | 2 |
-| Narrow product strip | `public/client/page.js` | 17 |
-| Order of the parts | `public/client/page.js` | 32 |
+| Narrow product strip | `public/client/page.js` | 18 |
+| Order of the parts | `public/client/page.js` | 33 |
 | White page or link does not open | `public/client/link.js` | 28 |
 
 ### Online store page
@@ -877,15 +922,15 @@ Phone and computer differ only in **where** things stand. Everything below is th
 ### Parts
 | Part | File | Line |
 |---|---|---|
-| Background | `public/parts/background.js` | 11 |
+| Background | `public/parts/background.js` | 13 |
 | Downloads: images, PDF | `public/parts/downloads.js` | 12 |
 | About, sizes | `public/parts/about.js` | 10 |
-| Compare size | `public/parts/compare.js` | 17 |
+| Compare size | `public/parts/compare.js` | 18 |
 | Approve, Ask for a change | `public/parts/answer.js` | 8 |
 | Answer tab on Edit | `public/parts/waiting.js` | 8 |
 | Share link | `public/parts/share.js` | 21 |
 | 3D view, Flat view, Keyline | `public/gallery.js` | 16 |
-| Turning, camera, light | `public/viewer.js` | 156 |
+| Turning, camera, light | `public/viewer.js` | 157 |
 | Loading screen | `public/loader.js` | 6 |
 
 ### Look and words
@@ -935,8 +980,8 @@ Phone and computer differ only in **where** things stand. Everything below is th
   wait: 25, open_: 27, mount: 30, root: 31, asStore: 33, chip: 35, link: 36, image: 37, gallery: 39, backdrop: 40, about: 41, mail: 42, shop: 43, hooks: 44, inked: 47, check: 48, bring: 49, items: 54, open: 59, closedPage: 72
 - **`public/client/link.js`** (49 lines): VERSION v32b  
   loader: 15, LINK: 20, store: 21, idOf: 22, read: 23, build: 24, pics: 25, show: 28
-- **`public/client/page.js`** (36 lines): page.js: the client page. Everything both screens share comes from the main tool: its style (the "look" part of index.html),  
-  look: 9
+- **`public/client/page.js`** (37 lines): VERSION v32c  
+  look: 10
 - **`public/client/real3d.js`** (26 lines): real3d.js: the second 3D, for the client page, for checking a new design, and for making the client's pictures.  
   canShow: 3, LOOK: 6, viewer: 7, show: 9, hide: 10, start: 11, wide: 18
 - **`public/client/zip.js`** (14 lines): zip.js: packs pictures into one file. They are already small, so nothing is squeezed.  
@@ -944,10 +989,10 @@ Phone and computer differ only in **where** things stand. Everything below is th
 - **`public/computer/look.js`** (13 lines): computer/look.js: only the places on a computer. The theme is in theme/theme.js
 - **`public/downloads.js`** (18 lines): downloads.js: pictures and the client PDF. File names and types are chosen here, not by the person.  
   saveFile: 6, clean: 10, fileName: 11, breathe: 13, clear: 15, sizeText: 17
-- **`public/gallery.js`** (94 lines): VERSION v32b  
-  LIFE_IDS: 11, viewOf: 12, makeGallery: 16, stage: 17, beside: 18, inSight: 19, thumbs: 20, more: 25, views: 29, glide: 30, words: 43, firstTip: 45, near: 48, still: 50, show: 51, slide: 58, setMode: 64, large: 72, hasCompare: 76, seen: 80
-- **`public/history.js`** (44 lines): VERSION v32b  
-  VERSIONS: 3, NEXT: 42
+- **`public/gallery.js`** (99 lines): VERSION v32c  
+  LIFE_IDS: 11, viewOf: 12, makeGallery: 16, stage: 17, beside: 18, inSight: 19, thumbs: 20, more: 27, views: 31, glide: 32, hello: 39, wayBack: 40, words: 48, firstTip: 50, near: 53, still: 55, show: 56, slide: 63, setMode: 69, large: 77, hasCompare: 81, seen: 85
+- **`public/history.js`** (45 lines): VERSION v32c  
+  VERSIONS: 3, NEXT: 43
 - **`public/icons.js`** (4 lines): icons.js: the small line icons, the same on every screen.  
   ICON: 3
 - **`public/index.html`** (248 lines): styles and page
@@ -971,12 +1016,12 @@ Phone and computer differ only in **where** things stand. Everything below is th
   makeAbout: 10, sizes: 11
 - **`public/parts/answer.js`** (35 lines): answer.js: Approve design or Ask for a change. Every button here really works, on your screen and on the client's.  
   makeAnswer: 8, settled: 10, card: 11, answer: 12, approve: 26
-- **`public/parts/background.js`** (44 lines): background.js: six backgrounds, the most used first. What is selected is what you see and what you download.  
-  PLAIN: 6, light: 7, icon: 8, makeBackground: 11, kind: 12, colour: 18, pick: 19, learn: 20, draw: 21, apply: 26, tone: 33, WORD: 35
+- **`public/parts/background.js`** (45 lines): VERSION v32c  
+  PLAIN: 8, light: 9, icon: 10, makeBackground: 13, kind: 14, pixel: 20, pick: 21, learn: 22, draw: 23, apply: 27, tone: 34, WORD: 36
 - **`public/parts/chip.js`** (16 lines): chip.js: the one message, bottom centre: what it is about, and what is happening. It never jumps: the same message changes its words.  
   makeChip: 4
-- **`public/parts/compare.js`** (47 lines): compare.js: the product beside something everybody knows, both at their true size. A hand for small packs, a person for big ones.  
-  hand: 6, person: 7, trim: 10, makeCompare: 17, shown: 18, sizeOf: 19, draw: 20, open: 29, make: 33, fresh: 35, file: 37, close: 38, picture: 41
+- **`public/parts/compare.js`** (48 lines): VERSION v32c  
+  hand: 7, person: 8, trim: 11, makeCompare: 18, shown: 19, sizeOf: 20, draw: 21, open: 30, make: 34, fresh: 36, file: 38, close: 39, picture: 42
 - **`public/parts/downloads.js`** (58 lines): downloads.js: Download images, Download detailed PDF, and only the picture you see. Every step says which product and what is happening.  
   wait: 8, phone: 9, makeDownloads: 12, lock: 14, appleSave: 27, images: 31
 - **`public/parts/feedback.js`** (16 lines): feedback.js: Send feedback opens the email of the phone or computer, with the product and its link already written.  
@@ -985,8 +1030,10 @@ Phone and computer differ only in **where** things stand. Everything below is th
   start: 3
 - **`public/parts/invite.js`** (24 lines): invite.js: Invite a friend. One link for one person, with full access. Only you see this part.  
   MAIL: 6, start: 7, shut: 11, draw: 12, open: 21
-- **`public/parts/onlinestore.js`** (31 lines): VERSION v32b  
+- **`public/parts/onlinestore.js`** (31 lines): VERSION v32c  
   LOREM: 8, STARS: 10, makeStore: 14, fill: 21
+- **`public/parts/pixel.js`** (47 lines): VERSION v32c  
+  makePixel: 14, shot: 17, open: 26
 - **`public/parts/settings.js`** (68 lines): settings.js: More settings on Edit. Product, light and shadow, picture and PDF. Backup is in studio.js.  
   press: 12, startSettings: 15, number: 17, dial: 34, fillShadow: 35, oldLooks: 38, fillLook: 39, fillMaterial: 48, balls: 49, fill: 55
 - **`public/parts/share.js`** (106 lines): share.js: one link for each client, kept up to date by itself. Sharing starts with the product you have open.  
@@ -999,7 +1046,7 @@ Phone and computer differ only in **where** things stand. Everything below is th
   open: 2, layer: 4, back: 5
 - **`public/phone/big.js`** (30 lines): big.js: a tap on the photo shows it large on a dark screen. Two fingers zoom, two taps too. Close: the cross, a swipe up or down, or Back.  
   zoomOut: 5, makeBig: 7, near: 11, shut: 12
-- **`public/phone/look.js`** (53 lines): VERSION v32b
+- **`public/phone/look.js`** (52 lines): VERSION v32c
 - **`public/phone/rail.js`** (81 lines): VERSION v32b  
   makeRail: 8, active: 11, place: 14, load: 27, quick: 35, near: 39, grip: 49, give: 50, down: 57
 - **`public/phone/sheet.js`** (14 lines): sheet.js: a small panel that comes up from the bottom of the phone with a few choices. A tap outside or Back closes it.  
@@ -1030,11 +1077,11 @@ Phone and computer differ only in **where** things stand. Everything below is th
   studioRoom: 5, lobe: 7, lights: 8, lightDial: 15, show: 18, turn: 19
 - **`public/theme/fresh.js`** (13 lines): VERSION v32b  
   read: 3, keepFresh: 5
-- **`public/theme/glide.js`** (25 lines): VERSION v32b  
-  EASE: 3, breathe: 6, glideIn: 14, chosen: 15
-- **`public/theme/theme.js`** (28 lines): VERSION v32b
-- **`public/viewer.js`** (360 lines): viewer.js: lights the product, folds or unrolls it, and draws it. The shapes are in panels.js (box) and can.js.  
-  pose: 14, POSES: 16, ease: 21, MODES: 25, DEFAULT_LOOK: 32, createViewer: 37, lamps: 50, grain: 59, uWhite: 61, MAKE: 86, solid: 87, shape: 88, setBoard: 94, fold: 99, foldBox: 105, applyMix: 131, getFolds: 139, setFolds: 140, foldsFor: 141, fitDistance: 142, withLabels: 147, fillPhone: 149, moveCamera: 156, aimLights: 168, applyLook: 178, wallLine: 188, paint: 195, draw: 196, picture: 201, sharp: 202, resize: 203, frame: 212, pressed: 241, VIEWS: 246, viewOf: 247, LEFT: 248, quiet: 250, hold: 251, setMix: 252, size: 253
+- **`public/theme/glide.js`** (28 lines): VERSION v32c  
+  EASE: 3, breathe: 6, wobble: 14, glideIn: 17, chosen: 18
+- **`public/theme/theme.js`** (28 lines): VERSION v32c
+- **`public/viewer.js`** (361 lines): VERSION v32c  
+  pose: 15, POSES: 17, ease: 22, MODES: 26, DEFAULT_LOOK: 33, createViewer: 38, lamps: 51, grain: 60, uWhite: 62, MAKE: 87, solid: 88, shape: 89, setBoard: 95, fold: 100, foldBox: 106, applyMix: 132, getFolds: 140, setFolds: 141, foldsFor: 142, fitDistance: 143, withLabels: 148, fillPhone: 150, moveCamera: 157, aimLights: 169, applyLook: 179, wallLine: 189, paint: 196, draw: 197, picture: 202, sharp: 203, resize: 204, frame: 213, pressed: 242, VIEWS: 247, viewOf: 248, LEFT: 249, quiet: 251, hold: 252, setMix: 253, size: 254
 - **`public/words.js`** (8 lines): words.js: the words and dates every screen shares. Read each one aloud: would a normal person say it?  
   longDate: 2, safeName: 3, thing: 4, intoView: 7
 
@@ -1053,6 +1100,8 @@ Phone and computer differ only in **where** things stand. Everything below is th
 | v32 | Booth, bottles, separate images, PDF, real phone | not checked | he tries |
 
 **v32b, 25 Dec 2026, simulated phone 360 px and computer:** panel closes, Back, refresh on Version history and Client page, store 6 = client page 6 pictures, pill width, chosen mark on pictures and backgrounds, automatic update (5 seconds away: no, 70 seconds away: yes). Not tested: a real phone, the installed app and its icon, the smoothness of the movement.
+
+**v32c, 25 Dec 2026, simulated phone 360 px:** left panel on Edit and Client page, colours stand still (measured), Pixel view with OK and Back, own colour keeps the +, wobble of 3D view, Compare size, store with 6 small pictures, first screen ends with Background. Not tested: a real phone, a computer, the other products, client link, wide boxes with the new space.
 
 ---
 

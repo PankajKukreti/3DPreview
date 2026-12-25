@@ -1,4 +1,4 @@
-// VERSION v32b
+// VERSION v32c
 // client.js: the page a client opens by link. It is put together from the same pieces as your tool.
 import { look, CSS, BODY, ICON, STORE_PHONE } from './page.js';
 import { THEME } from '../theme/theme.js';
@@ -28,7 +28,7 @@ const open_ = url => window.open(url, '_blank');
 
 // give = { client, designer, maker, products, answer(p), send(p, a) }. A product brings: sheet(), life {id: address}, thumbs, pics, sides, pdf()
 export function mount(host, give) {
-  const root = host.shadowRoot || host.attachShadow({ mode: 'open' }); root.innerHTML = `<style>${look()}</style><style>${CSS}${THEME}${COMPUTER}${storeTab ? STORE_PHONE + RAIL : PHONE + RAIL}${hidden()}</style>${BODY}`; const $ = id => root.getElementById(id);
+  const root = host.shadowRoot || host.attachShadow({ mode: 'open' }); root.innerHTML = `<style>${look()}</style><style>${CSS}${THEME}${COMPUTER}${storeTab ? STORE_PHONE + `@media(max-width:900px){${PHONE.match(/^#thumbs.*$/gm).join('')}}` + RAIL : PHONE + RAIL}${hidden()}</style>${BODY}`; const $ = id => root.getElementById(id);
   let now = null, live = false, viewer = null, able = null, again = 0, checkT;
   const asStore = () => !!storeTab;                                  // the store shows the same pictures as the client page, only the straight front comes first
   const ids = () => asStore() ? ['3d', 'angle', ...LIFE_IDS.filter(id => now.life[id]), ...(now.sides || []).filter(id => live || !now.pics || now.pics[id])] : ['angle', '3d', ...LIFE_IDS.filter(id => now.life[id]), ...(now.sides || []).filter(id => live || !now.pics || now.pics[id])];

@@ -1,7 +1,7 @@
 # THE RULE BOOK · Real 3D Preview
 **One file. Nothing else to read.** Read all of it before every build. A new decision replaces the old rule here, at once.
 
-**Mistake counter: 222226 · Rating: 0 of 10**
+**Mistake counter: 252243 · Rating: 0 of 10**
 
 ## 0. LOCKED: hardcoded rules. They never change
 
@@ -21,6 +21,11 @@
 | 10 | What was finalised is not changed and not checked again. Only what he asked for changes |
 | 11 | Every update has a letter: small v32a, v32b, v32c. Big: a new number. It stands in the panel and on the first line of every changed file |
 | 12 | Updates load by themselves when the app comes back: every update writes its letter into `public/theme/version.txt`. No question, no button. Nothing unsaved is lost |
+| 13 | What was finalised keeps its place: left aligned stays left aligned. Only the changed places are looked at, each one time |
+| 14 | One job, one way to do it: one view, one OK. If two things on the screen do the same, one goes |
+| 15 | The store is made from the same pieces as the client page. No new pieces |
+| 17 | Phone: the first screen ends with Background, right above the downloads. The product keeps its size, the space round it grows |
+| 16 | Hints are movement, never text: one small wobble, once. No flicker |
 
 **Before “ready”, five questions about the part that changed:** many or few (1, 6, 10)? long or missing? another product? another device, a slow phone? is everything from the last version still there?
 
@@ -768,3 +773,43 @@ Everything stays where it is on the live page. Locked.
 | **+1** | The pill stood still, only the inside moved | **The frame breathes too** | 217225 |
 | **+1** | There was space, and it was not used | **If there is space, use it** | 217226 |
 | **+5000** | White patch behind the app icon, told before | **Colour to every edge, and a new file name** | 222226 |
+
+#### v32c: jumps, panel, picker, store
+
+**What went wrong:** the row of colours jumped, the left panel stood in the middle, the colour picker had two ways to do one thing, the store was a page of its own.
+**Why:** the gliding ring took a place in the row for a moment. The panel relied on a rule that a newer Chrome reads differently.
+**The rule:** something that moves never takes a place. Every alignment is written out, never left to the browser.
+
+| Points | What went wrong | What to do | Total |
+|---|---|---|---|
+| **+1** | Colours jumped | **What moves takes no place** | 222227 |
+| **+1** | OK, cross and tick | **One OK** | 222228 |
+| **+2** | Two views, hex code changing all the time | **One Pixel view, code once** | 222230 |
+| **+1** | Own colour looked like White | **The + always stays** | 222231 |
+| **+1** | Address still pages.dev | **Own name: 3d.pankajkukreti.com** | 222232 |
+| **+1** | "preview" as the name | **"3d"** | 222233 |
+| **+15000** | Left panel moved, although finalised | **Locked rule 13** | 237233 |
+| **+3** | Nobody sees that there are pictures below; text and glow instead of a wobble | **One wobble, no text** | 237236 |
+| **+5000** | The store does not look like a store | **Same pieces as the client page** | 242236 |
+| **+1** | A picture first, not needed | **Known pieces need no preview** | 242237 |
+| **+5000** | Wanted to test everything again | **Only what changed** | 247237 |
+| **+1** | Explained too complicated | **Simple words** | 247238 |
+| **+1** | The first screen ended with things nobody needs first | **Background is the last line of the first screen** | 247239 |
+| **+1** | Wanted to make the product bigger, he wanted more space | **Same product size, more air** | 247240 |
+| **+1** | "Now" and "New" were the same picture | **Look at a picture before it is sent** | 247241 |
+| **+5000** | An opinion without looking it up first | **Look it up, then answer** | 252241 |
+| **+1** | An opinion when he asked for facts | **Facts only, when he asks for facts** | 252242 |
+| **+1** | Too complicated, and something added again | **The simplest answer. Add nothing** | 252243 |
+
+#### What I have learned until v32c, in ten lines
+
+1. Nothing starts before "code". One time is told, and it holds.
+2. What is finalised is not touched: no place, no text, no size.
+3. Only what he asked for goes in. No good ideas on top.
+4. The simplest answer first. If he wants facts, facts and no opinion.
+5. Look it up online before telling a number or a habit.
+6. Look at every changed place from every page it can be opened from: Edit, Client page, client link, store.
+7. What moves takes no place in the row. Every alignment is written out.
+8. One job, one way: one view, one button, one hint.
+9. New pages are made from pieces that exist already.
+10. A real phone decides, not my simulated one. What was not tried on a real phone is said plainly.

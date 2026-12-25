@@ -1,3 +1,4 @@
+// VERSION v32c
 // viewer.js: lights the product, folds or unrolls it, and draws it. The shapes are in panels.js (box) and can.js.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -151,7 +152,7 @@ export function createViewer(host, { look = {}, maxTexture = innerWidth < 800 ? 
     for (let a = 0; a < Math.PI; a += Math.PI / 12) {
       const u = new THREE.Vector3().setFromSphericalCoords(1, phi, a), up = new THREE.Vector3(0, 1, 0).addScaledVector(u, -u.y).normalize();
       for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) { const c = new THREE.Vector3(x * s.x / 2, y * s.y / 2, z * s.z / 2); d = Math.max(d, c.dot(u) + Math.abs(c.dot(up)) / (t * .92)); }
-    } return d;
+    } const now = innerHeight - 286, was = Math.max(284, now - (document.body.classList.contains('seeing') ? 96 : 48)); return level ? d : d * Math.max(1, now / was);          // a taller area gives more space round the product, not a larger product
   };
   function moveCamera(dir, instant, folds, delay = 0) { sway = null; controls.minPolarAngle = 0; controls.maxPolarAngle = Q - .015;          // glide to a direction, framed on the box
     let b = bounds.clone();

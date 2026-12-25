@@ -55,6 +55,7 @@
   "/parts/about.js",
   "/parts/answer.js",
   "/parts/background.js",
+  "/parts/pixel.js",
   "/parts/chip.js",
   "/parts/compare.js",
   "/parts/downloads.js",
