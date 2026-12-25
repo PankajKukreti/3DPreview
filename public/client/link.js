@@ -1,4 +1,6 @@
+// VERSION v32b
 // link.js: opens the client page from a shared link, and keeps it up to date by itself.
+import { keepFresh } from '../theme/fresh.js';
 import { mount, closedPage } from './client.js';
 import { look, CSS } from './page.js';
 import { THEME } from '../theme/theme.js';
@@ -6,6 +8,8 @@ import { makeLoader } from '../loader.js';
 import { picture } from '../pictures.js';
 import { openStore } from '../store.js';
 import { storeTab } from '../parts/onlinestore.js';
+// a newer version loads by itself, but never while the client is writing
+keepFresh(() => { const page = [...document.querySelectorAll('*')].find(e => e.shadowRoot)?.shadowRoot; return ![...(page?.querySelectorAll('textarea') || [])].some(f => f.value.trim()); });
 const host = document.createElement('div'), cover = document.createElement('div'); for (const e of [...document.body.children]) if (e.tagName !== 'SCRIPT') e.remove(); document.documentElement.className = ''; document.body.style.cssText = 'margin:0;display:block'; document.body.append(host, cover);
 const root = cover.attachShadow({ mode: 'open' }); root.innerHTML = `<style>${look()}</style><style>${CSS}${THEME}:host{z-index:60}:host(.gone){opacity:0;pointer-events:none;transition:opacity var(--soft-move)}#wait{position:fixed}</style><div id="wait"></div><div id="closed"></div>`;
 const loader = makeLoader(root.getElementById('wait')), closed = root.getElementById('closed'), wait = ms => new Promise(r => setTimeout(r, ms)), LIFE = ['main', 'next', 'use'];
@@ -28,7 +32,7 @@ async function show(d) {
   if (shown !== d.made) {
     const list = await build(d); document.title = d.client + ' · Real 3D Preview';
     if (page) { page.renew(list, d.client); page.say('New version'); }
-    else page = mount(host, { client: d.client, first: storeTab || new URLSearchParams(location.search).get('p'), designer: d.designer, maker: d.maker, products: list, answer: p => mine[idOf(p)] || (p.status === 'approved' ? { is: 'approved', at: p.approvedOn || p.date } : null), send: async (p, a) => { if (!navigator.onLine) throw new Error('offline'); await store.set(`answers/${LINK}_${idOf(p)}`, { link: LINK, product: p.id, version: p.version, name: p.name, client: d.client, ...a }); mine = { ...mine, [idOf(p)]: a }; try { localStorage.setItem(key, JSON.stringify(mine)); } catch { } } });
+    else page = mount(host, { client: d.client, first: storeTab || sessionStorage.getItem('open-' + LINK) || new URLSearchParams(location.search).get('p'), designer: d.designer, maker: d.maker, products: list, answer: p => mine[idOf(p)] || (p.status === 'approved' ? { is: 'approved', at: p.approvedOn || p.date } : null), send: async (p, a) => { if (!navigator.onLine) throw new Error('offline'); await store.set(`answers/${LINK}_${idOf(p)}`, { link: LINK, product: p.id, version: p.version, name: p.name, client: d.client, ...a }); mine = { ...mine, [idOf(p)]: a }; try { localStorage.setItem(key, JSON.stringify(mine)); } catch { } } });
     shown = d.made;
   }
   closedPage(closed, false); if (loader.on()) await loader.done(); cover.className = 'gone';

@@ -9,3 +9,5 @@
 | v31 | Real phone: feel of hold and swipe, saving on an iPhone, WhatsApp | not possible here | he tests |
 | v32 | Finger on the product turns, beside it swipes, small pictures, Keyline, zip on the phone, store page, client link, Edit | phone 360 x 690 and computer 1440 x 860, one can, one box, link without sign-in | ok |
 | v32 | Booth, bottles, separate images, PDF, real phone | not checked | he tries |
+
+**v32b, 25 Dec 2026, simulated phone 360 px and computer:** panel closes, Back, refresh on Version history and Client page, store 6 = client page 6 pictures, pill width, chosen mark on pictures and backgrounds, automatic update (5 seconds away: no, 70 seconds away: yes). Not tested: a real phone, the installed app and its icon, the smoothness of the movement.

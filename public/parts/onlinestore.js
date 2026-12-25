@@ -1,3 +1,4 @@
+// VERSION v32b
 // onlinestore.js: how the product looks in an online store. It is the client page itself: same photos, same product, same buttons.
 // Only the right side changes, so this page has no style of its own. The price, stars and text are dummy.
 import { isOn } from '../parts.js';
@@ -22,7 +23,7 @@ export function makeStore($, on) {
     const facts = [['Brand', p.company], ['Type', p.kind], ['Size', p.size]].filter(q => q[1]).flatMap(([a, b]) => [el('dt', { textContent: a }), el('dd', { textContent: b })]);
     shop.replaceChildren(
       el('div', {}, el('h1', { textContent: fullName(p) }), el('div', { className: 'rate', innerHTML: STARS + '<span>Rating</span>' })),
-      el('div', { className: 'price', innerHTML: '<b>₹ Price</b>' }), el('dl', {}, ...facts),
+      el('div', { className: 'price', innerHTML: '<b>Estimated price</b>' }), el('dl', {}, ...facts),
       el('div', {}, el('h2', { textContent: 'About this item' }), el('ul', {}, ...LOREM.map(w => el('li', { textContent: w })))));
   }
   return { fresh() { fill(); page.classList.add('instore'); const top = $('shopTop') || el('div', { id: 'shopTop' }); top.replaceChildren(...[...shop.firstElementChild.children].map(c => c.cloneNode(true))); $('mid').prepend(top); document.title = fullName(on.product()) + ' · Online store'; } };

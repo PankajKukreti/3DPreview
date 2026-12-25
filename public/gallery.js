@@ -1,3 +1,4 @@
+// VERSION v32b
 // gallery.js: the middle of both screens. Left column: only photos of the product. Top right, small: Flat view, Keyline, Compare size.
 // Your tool and the client page use this same piece, so they cannot differ. Nothing here changes unless you click it.
 import { SIDE_NAMES, facing, fullName } from './sides.js';
@@ -5,6 +6,7 @@ import { picture } from './pictures.js';
 import { makeCompare, trim } from './parts/compare.js';
 import { isOn } from './parts.js';
 import { ICON } from './icons.js';
+import { breathe, glideIn } from './theme/glide.js';
 import { makeRail } from './phone/rail.js';
 export const LIFE_IDS = ['main', 'next', 'use'], NAME = { ...SIDE_NAMES, '3d': 'Front', compare: 'Compare size', keyline: 'Keyline', flat: 'Flat view', main: 'Main picture', next: 'Where used', use: 'In use' };
 export const viewOf = id => id === '3d' ? 'front' : id;
@@ -23,10 +25,11 @@ export function makeGallery($, on) {
   function more() { if (phone() && hasCompare() && !$('thumbs').querySelector('[data-id=compare]')) { const b = el('button', { title: NAME.compare, innerHTML: ICON.size, onclick: () => show('compare') }); b.setAttribute('aria-label', NAME.compare); b.dataset.id = 'compare'; $('thumbs').append(b); } glide(); }
   // the yellow behind the chosen view glides to the next one, and its icon grows in while the old one goes
   const bar = $('mode'), pill = el('i', { className: 'pill' }); bar.prepend(pill);
+  let lastView = null; for (const id of ['thumbs', 'bgs']) if ($(id)) glideIn($(id), { part: id === 'bgs' ? 'i' : '' });
   const views = () => [...bar.querySelectorAll('button')];
   function glide() {
-    const on2 = views().find(b => !b.hidden && b.getAttribute('aria-pressed') === 'true'); pill.style.opacity = on2 ? 1 : 0; const small = phone();
-    if (small) { const L = views().filter(b => b.dataset.m !== 'compare'), w = b => b.lastElementChild.offsetWidth + 28; if (!L[0].offsetWidth) return; bar.style.width = L.reduce((n, b) => n + w(b), 0) + 23 + 8 + 'px'; if (on2) { let x = 4; for (const b of L) { if (b === on2) break; x += w(b); } Object.assign(pill.style, { left: x + 'px', width: w(on2) + 23 + 'px' }); } }
+    const on2 = views().find(b => !b.hidden && b.getAttribute('aria-pressed') === 'true'); pill.style.opacity = on2 ? 1 : 0; const small = phone(); if (on2 && lastView && lastView !== on2) breathe(bar); lastView = on2 || lastView;
+    if (small) { const L = views().filter(b => b.dataset.m !== 'compare'), w = b => b.lastElementChild.offsetWidth + 36; if (!L[0].offsetWidth) return; bar.style.width = L.reduce((n, b) => n + w(b), 0) + 23 + 8 + 'px'; if (on2) { let x = 4; for (const b of L) { if (b === on2) break; x += w(b); } Object.assign(pill.style, { left: x + 'px', width: w(on2) + 23 + 'px' }); } }
     else { bar.style.width = ''; if (on2) Object.assign(pill.style, { left: on2.offsetLeft + 'px', width: on2.offsetWidth + 'px' }); }
   }
   addEventListener('resize', () => requestAnimationFrame(glide));
@@ -70,7 +73,7 @@ export function makeGallery($, on) {
   addEventListener('keydown', e => { if (e.key === 'Escape' && $('gallery').classList.contains('large')) { e.stopPropagation(); large(false); } }, true);
 
   compare = makeCompare($, { ...on, phone, closed: () => show('angle'), opened: lit });
-  const hasCompare = () => !on.level && !!on.size() && isOn('compare');
+  const hasCompare = () => !!on.size() && isOn('compare');
   if (on.rail) rail = makeRail($, { product: on.product, ids: on.ids, live: on.live, hasCompare, picture: on.picture, compare: () => compare.fresh(), level: on.level, hit: (x, y) => on.viewer().hit(x, y), finger: yes => on.viewer()?.finger(yes), tap: (id, pic) => on.tap(id, pic, free),
     seen: id => { const was = showing; showing = id; lit(); if (id === 'angle' && was !== id) nod(); }, changed: () => { compare.close(true); showing = 'angle'; mode === 'design' || on.setMode(mode = 'design'); thumbs(); if (!phone()) still('angle', ++turn); } });
   // what you see now, in words, for the file name

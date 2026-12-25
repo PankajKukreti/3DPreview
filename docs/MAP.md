@@ -36,25 +36,25 @@ Phone and computer differ only in **where** things stand. Everything below is th
 ### Client page (what the client opens)
 | Part | File | Line |
 |---|---|---|
-| Look: places, sizes, spaces | `public/phone/look.js` | 2 |
+| Look: places, sizes, spaces | `public/phone/look.js` | 3 |
 | Order of the parts | `public/client/page.js` | 32 |
-| Swipe, and turning on the product | `public/phone/rail.js` | 7 |
+| Swipe, and turning on the product | `public/phone/rail.js` | 8 |
 | Large photo | `public/phone/big.js` | 7 |
 | Panel with the download choice | `public/phone/sheet.js` | 4 |
-| Menu, share icon | `public/phone/shell.js` | 8 |
+| Menu, share icon | `public/phone/shell.js` | 9 |
 | Product size on the screen | `public/viewer.js` | 149 |
-| White page or link does not open | `public/client/link.js` | 24 |
+| White page or link does not open | `public/client/link.js` | 28 |
 
 ### Online store page
 | Part | File | Line |
 |---|---|---|
 | Look | `public/client/page.js` | 27 |
-| Text, stars, price | `public/parts/onlinestore.js` | 13 |
+| Text, stars, price | `public/parts/onlinestore.js` | 14 |
 
 ### Edit, and your own Client page
 | Part | File | Line |
 |---|---|---|
-| Look: places, sizes, spaces | `public/phone/look.js` | 2 |
+| Look: places, sizes, spaces | `public/phone/look.js` | 3 |
 | Product list | `public/products.js` | 74 |
 | Bottom line and right part | `public/index.html` | 184 |
 
@@ -66,13 +66,13 @@ Phone and computer differ only in **where** things stand. Everything below is th
 | Look: places | `public/computer/look.js` | 2 |
 | Narrow product strip | `public/client/page.js` | 17 |
 | Order of the parts | `public/client/page.js` | 32 |
-| White page or link does not open | `public/client/link.js` | 24 |
+| White page or link does not open | `public/client/link.js` | 28 |
 
 ### Online store page
 | Part | File | Line |
 |---|---|---|
 | Look | `public/index.html` | 63 |
-| Text, stars, price | `public/parts/onlinestore.js` | 13 |
+| Text, stars, price | `public/parts/onlinestore.js` | 14 |
 
 ### Edit
 | Part | File | Line |
@@ -85,13 +85,13 @@ Phone and computer differ only in **where** things stand. Everything below is th
 | More settings | `public/parts/settings.js` | 15 |
 | Invite a friend | `public/parts/invite.js` | 7 |
 | Install app | `public/parts/install.js` | 3 |
-| Version history text | `public/history.js` | 2 |
+| Version history text | `public/history.js` | 3 |
 
 ### Your own Client page
 | Part | File | Line |
 |---|---|---|
 | Round product pictures | `public/products.js` | 69 |
-| Change between Edit and Client page | `public/studio.js` | 241 |
+| Change between Edit and Client page | `public/studio.js` | 245 |
 
 ## 3. SAME ON BOTH (one change, both change)
 
@@ -105,14 +105,14 @@ Phone and computer differ only in **where** things stand. Everything below is th
 | Approve, Ask for a change | `public/parts/answer.js` | 8 |
 | Answer tab on Edit | `public/parts/waiting.js` | 8 |
 | Share link | `public/parts/share.js` | 21 |
-| 3D view, Flat view, Keyline | `public/gallery.js` | 14 |
+| 3D view, Flat view, Keyline | `public/gallery.js` | 16 |
 | Turning, camera, light | `public/viewer.js` | 156 |
 | Loading screen | `public/loader.js` | 6 |
 
 ### Look and words
 | Part | File | Line |
 |---|---|---|
-| Theme: colours, buttons | `public/theme/theme.js` | 2 |
+| Theme: colours, buttons | `public/theme/theme.js` | 3 |
 | Older shared look | `public/index.html` | 11 |
 | Saving message | `public/parts/chip.js` | 4 |
 | Send feedback | `public/parts/feedback.js` | 7 |
@@ -152,10 +152,10 @@ Phone and computer differ only in **where** things stand. Everything below is th
   BOTTLE_PANELS: 7, OUTLINE: 9, FOLDS: 10, smooth: 13, curve: 14, distance: 17, slim: 25, proud: 26, flat: 27, solid: 29, front: 30, bodyGeometry: 32, quad: 47, heading: 59, path: 60, DROP: 65, drop: 66, makeBottle: 68, lathe: 74, cols: 84, strips: 90, shape: 104, outline: 111
 - **`public/can.js`** (103 lines): can.js: the metal can. One label wraps round soft corners; rims, lid, handle and cap are metal.  
   CAN_PANELS: 7, CORNERS: 8, heading: 11, TURN: 12, path: 14, spot: 20, sweep: 22, plate: 28, handleShape: 33, makeCan: 38, capMat: 41, cols: 63, strips: 69, shape: 79, outline: 87
-- **`public/client/client.js`** (76 lines): client.js: the page a client opens by link. It is put together from the same pieces as your tool.  
-  wait: 24, open_: 26, mount: 29, root: 30, asStore: 32, chip: 34, link: 35, image: 36, gallery: 38, backdrop: 39, about: 40, mail: 41, shop: 42, hooks: 43, inked: 46, check: 47, bring: 48, items: 53, open: 58, closedPage: 71
-- **`public/client/link.js`** (45 lines): link.js: opens the client page from a shared link, and keeps it up to date by itself.  
-  loader: 11, LINK: 16, store: 17, idOf: 18, read: 19, build: 20, pics: 21, show: 24
+- **`public/client/client.js`** (77 lines): VERSION v32b  
+  wait: 25, open_: 27, mount: 30, root: 31, asStore: 33, chip: 35, link: 36, image: 37, gallery: 39, backdrop: 40, about: 41, mail: 42, shop: 43, hooks: 44, inked: 47, check: 48, bring: 49, items: 54, open: 59, closedPage: 72
+- **`public/client/link.js`** (49 lines): VERSION v32b  
+  loader: 15, LINK: 20, store: 21, idOf: 22, read: 23, build: 24, pics: 25, show: 28
 - **`public/client/page.js`** (36 lines): page.js: the client page. Everything both screens share comes from the main tool: its style (the "look" part of index.html),  
   look: 9
 - **`public/client/real3d.js`** (26 lines): real3d.js: the second 3D, for the client page, for checking a new design, and for making the client's pictures.  
@@ -165,10 +165,10 @@ Phone and computer differ only in **where** things stand. Everything below is th
 - **`public/computer/look.js`** (13 lines): computer/look.js: only the places on a computer. The theme is in theme/theme.js
 - **`public/downloads.js`** (18 lines): downloads.js: pictures and the client PDF. File names and types are chosen here, not by the person.  
   saveFile: 6, clean: 10, fileName: 11, breathe: 13, clear: 15, sizeText: 17
-- **`public/gallery.js`** (91 lines): gallery.js: the middle of both screens. Left column: only photos of the product. Top right, small: Flat view, Keyline, Compare size.  
-  LIFE_IDS: 9, viewOf: 10, makeGallery: 14, stage: 15, beside: 16, inSight: 17, thumbs: 18, more: 23, views: 26, glide: 27, words: 40, firstTip: 42, near: 45, still: 47, show: 48, slide: 55, setMode: 61, large: 69, hasCompare: 73, seen: 77
-- **`public/history.js`** (42 lines): history.js: version names. Add one entry at the top for every update. NEXT holds what is planned.  
-  VERSIONS: 2, NEXT: 40
+- **`public/gallery.js`** (94 lines): VERSION v32b  
+  LIFE_IDS: 11, viewOf: 12, makeGallery: 16, stage: 17, beside: 18, inSight: 19, thumbs: 20, more: 25, views: 29, glide: 30, words: 43, firstTip: 45, near: 48, still: 50, show: 51, slide: 58, setMode: 64, large: 72, hasCompare: 76, seen: 80
+- **`public/history.js`** (44 lines): VERSION v32b  
+  VERSIONS: 3, NEXT: 42
 - **`public/icons.js`** (4 lines): icons.js: the small line icons, the same on every screen.  
   ICON: 3
 - **`public/index.html`** (248 lines): styles and page
@@ -206,8 +206,8 @@ Phone and computer differ only in **where** things stand. Everything below is th
   start: 3
 - **`public/parts/invite.js`** (24 lines): invite.js: Invite a friend. One link for one person, with full access. Only you see this part.  
   MAIL: 6, start: 7, shut: 11, draw: 12, open: 21
-- **`public/parts/onlinestore.js`** (30 lines): onlinestore.js: how the product looks in an online store. It is the client page itself: same photos, same product, same buttons.  
-  LOREM: 7, STARS: 9, makeStore: 13, fill: 20
+- **`public/parts/onlinestore.js`** (31 lines): VERSION v32b  
+  LOREM: 8, STARS: 10, makeStore: 14, fill: 21
 - **`public/parts/settings.js`** (68 lines): settings.js: More settings on Edit. Product, light and shadow, picture and PDF. Backup is in studio.js.  
   press: 12, startSettings: 15, number: 17, dial: 34, fillShadow: 35, oldLooks: 38, fillLook: 39, fillMaterial: 48, balls: 49, fill: 55
 - **`public/parts/share.js`** (106 lines): share.js: one link for each client, kept up to date by itself. Sharing starts with the product you have open.  
@@ -220,13 +220,13 @@ Phone and computer differ only in **where** things stand. Everything below is th
   open: 2, layer: 4, back: 5
 - **`public/phone/big.js`** (30 lines): big.js: a tap on the photo shows it large on a dark screen. Two fingers zoom, two taps too. Close: the cross, a swipe up or down, or Back.  
   zoomOut: 5, makeBig: 7, near: 11, shut: 12
-- **`public/phone/look.js`** (51 lines): phone/look.js: only the places on a phone. Top to bottom, little space. The theme is in theme/theme.js
-- **`public/phone/rail.js`** (91 lines): rail.js: the pictures on a phone, in one row. One of them is the real 3D.  
-  makeRail: 7, active: 10, place: 13, load: 26, quick: 34, near: 38, down: 67
+- **`public/phone/look.js`** (53 lines): VERSION v32b
+- **`public/phone/rail.js`** (81 lines): VERSION v32b  
+  makeRail: 8, active: 11, place: 14, load: 27, quick: 35, near: 39, grip: 49, give: 50, down: 57
 - **`public/phone/sheet.js`** (14 lines): sheet.js: a small panel that comes up from the bottom of the phone with a few choices. A tap outside or Back closes it.  
   makeSheet: 4, shut: 6
-- **`public/phone/shell.js`** (31 lines): shell.js: what stands around the photo on a phone: the menu behind the three lines, and the share icon.  
-  makeShell: 8, shut: 14
+- **`public/phone/shell.js`** (52 lines): VERSION v32b  
+  makeShell: 9, shut: 15, stay: 37
 - **`public/picker.js`** (46 lines): picker.js: the colour picker (square, rainbow strip, code). Opens for every colour box in the tool.  
   toRgb: 5, toHex: 6, fromHex: 7, read: 8, show: 13, open: 22, close: 28, drag: 30, startPicker: 34
 - **`public/pictures.js`** (15 lines): pictures.js: the one place that makes product pictures. Always square, the whole product inside, no background.  
@@ -245,11 +245,15 @@ Phone and computer differ only in **where** things stand. Everything below is th
   SIDE_NAMES: 4, fullName: 5, facing: 7, bareSide: 13, places: 15, sidesOf: 22
 - **`public/store.js`** (30 lines): store.js: keeps products and pictures in your own space online.  
   browserStore: 3, open: 4, liveStore: 20, send: 22, openStore: 29
-- **`public/studio.js`** (357 lines): studio.js: joins the screen to the box. One product is open at a time and every change saves itself.  
-  press: 43, pause: 45, FIRST: 47, READY_MADE: 48, madeFrom: 49, MAKER: 50, share: 51, sheets: 53, lock: 63, savedText: 67, changed: 68, paused: 69, write: 70, picture: 83, past: 86, keep: 87, change: 88, undoT: 95, offerUndo: 96, undo: 98, getSheet: 103, sides: 109, show: 110, card: 119, makeCard: 120, clientIds: 121, imagesT: 122, remember: 126, lastSeen: 127, loading: 129, loaded: 133, inTime: 134, openIt: 136, CLEAN: 138, fillTry: 139, GREY: 140, openProduct: 141, whole: 148, remove: 149, copyOf: 150
+- **`public/studio.js`** (361 lines): VERSION v32b  
+  press: 46, pause: 48, FIRST: 50, READY_MADE: 51, madeFrom: 52, MAKER: 53, share: 54, sheets: 56, lock: 66, savedText: 70, changed: 71, paused: 72, write: 73, picture: 87, past: 90, keep: 91, change: 92, undoT: 99, offerUndo: 100, undo: 102, getSheet: 107, sides: 113, show: 114, card: 123, makeCard: 124, clientIds: 125, imagesT: 126, remember: 130, lastSeen: 131, loading: 133, loaded: 137, inTime: 138, openIt: 140, CLEAN: 142, fillTry: 143, GREY: 144, openProduct: 145, whole: 152, remove: 153, copyOf: 154
 - **`public/studiolight.js`** (24 lines): studiolight.js: the room of light around the pack (what shines and reflects on it), and the small light control in More settings.  
   studioRoom: 5, lobe: 7, lights: 8, lightDial: 15, show: 18, turn: 19
-- **`public/theme/theme.js`** (27 lines): theme.js: one theme for phone and computer. Colours, buttons, views, messages, loading. Change it here and both change.
+- **`public/theme/fresh.js`** (13 lines): VERSION v32b  
+  read: 3, keepFresh: 5
+- **`public/theme/glide.js`** (25 lines): VERSION v32b  
+  EASE: 3, breathe: 6, glideIn: 14, chosen: 15
+- **`public/theme/theme.js`** (28 lines): VERSION v32b
 - **`public/viewer.js`** (360 lines): viewer.js: lights the product, folds or unrolls it, and draws it. The shapes are in panels.js (box) and can.js.  
   pose: 14, POSES: 16, ease: 21, MODES: 25, DEFAULT_LOOK: 32, createViewer: 37, lamps: 50, grain: 59, uWhite: 61, MAKE: 86, solid: 87, shape: 88, setBoard: 94, fold: 99, foldBox: 105, applyMix: 131, getFolds: 139, setFolds: 140, foldsFor: 141, fitDistance: 142, withLabels: 147, fillPhone: 149, moveCamera: 156, aimLights: 168, applyLook: 178, wallLine: 188, paint: 195, draw: 196, picture: 201, sharp: 202, resize: 203, frame: 212, pressed: 241, VIEWS: 246, viewOf: 247, LEFT: 248, quiet: 250, hold: 251, setMix: 252, size: 253
 - **`public/words.js`** (8 lines): words.js: the words and dates every screen shares. Read each one aloud: would a normal person say it?  

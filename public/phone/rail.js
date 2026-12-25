@@ -1,3 +1,4 @@
+// VERSION v32b
 // rail.js: the pictures on a phone, in one row. One of them is the real 3D.
 // A finger on the product turns it. A finger on the strip beside it, or on any photo, swipes to the next picture. The phone does the swipe itself.
 import { trim } from '../parts/compare.js';

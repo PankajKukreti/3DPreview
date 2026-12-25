@@ -1,7 +1,45 @@
 # THE RULE BOOK · Real 3D Preview
 **One file. Nothing else to read.** Read all of it before every build. A new decision replaces the old rule here, at once.
 
-**Mistake counter: 192216 · Rating: 0 of 10**
+**Mistake counter: 222226 · Rating: 0 of 10**
+
+## 0. LOCKED: hardcoded rules. They never change
+
+**Only he opens a lock, by writing “unlock” and the number.** If a new wish goes against a lock: tell him first, change nothing. If the guard finds a locked thing changed, no file goes out.
+
+| No. | Locked |
+|---|---|
+| 1 | The finger turns the 3D as in Keyline of version 31, in 3D view, Flat view and Keyline, on phone and computer |
+| 2 | 3D is the hero on the home page. No second screen |
+| 3 | Client page and online store show the same number of pictures |
+| 4 | Texts he approved stay word for word: 3D view, Flat view, Keyline, Compare size, Background, Download detailed PDF, Send feedback, How it will look in an online store, Client link, Copy link, Open link |
+| 5 | Order on the phone: name, 3D, views, small pictures, Background, About, downloads |
+| 6 | Yellow means chosen. The rest is white and light grey. No black boxes, no green |
+| 7 | No sign of one country, no Add to cart, no Buy now, no Amazon name or logo |
+| 8 | Client links open without sign-in. The locked files stay behind the sign-in |
+| 9 | Nothing starts before “code”. One time is told, and it is the maximum |
+| 10 | What was finalised is not changed and not checked again. Only what he asked for changes |
+| 11 | Every update has a letter: small v32a, v32b, v32c. Big: a new number. It stands in the panel and on the first line of every changed file |
+| 12 | Updates load by themselves when the app comes back: every update writes its letter into `public/theme/version.txt`. No question, no button. Nothing unsaved is lost |
+
+**Before “ready”, five questions about the part that changed:** many or few (1, 6, 10)? long or missing? another product? another device, a slow phone? is everything from the last version still there?
+
+## Pointers to myself: read these first, every time
+
+1. **What was finalised is locked:** number of pictures, photos, texts, positions, sizes, colours. Adding something never takes something away
+2. **Compare with the last version before every delivery.** Every line that changed must belong to a request of his. If it does not, put it back
+3. **Do not check again what was finalised.** Check only what changed
+4. **What he called perfect is reused exactly.** No new way for something that works
+5. **The phone is its own device.** A finger is not a mouse, and a phone is slower than my machine. The browser must know what the finger does, not my code
+6. **The main thing works first:** the 3D turns. Before that, no colour, no message, no zip
+7. **Same product, same pictures.** Client page and online store show the same number
+8. **Nothing starts before “code”.** No idea of mine is built without his word
+9. **Trim first, then tell one time.** That time is the maximum
+10. **Find the reason behind his words,** then look for the whole family of the mistake
+11. **Short answers.** Say what is not checked. Say it if the cause is not proven
+12. **Look up online what people are used to** before telling a number or a habit
+13. **One small change: one file. Several files: one zip.** Never many files
+14. **Every mistake goes into this one file,** at once
 
 ## Index
 1. Smart build: five questions before anything
@@ -107,6 +145,7 @@ A mistake is never alone. Before writing, and again before sending, go through t
 
 **Colour, movement, messages (from v32)**
 - Yellow #F5DC8C means chosen, a thin line in #E3C25A where a surface is too much. Everything else is white and light grey. No black, no boxes
+- **If there is space, use it.** Every option gets room. What is chosen glides to its new place, on every screen, and its frame breathes a little with it
 - Movement: 0.25 seconds, slows down at the end. Panels 0.3 in, 0.25 out. Nothing jumps
 - A message says which product, what is happening, and when it is done. One message that changes its words
 - Rating: 10 at the start of a version, one mistake is one point less
@@ -696,3 +735,36 @@ Everything stays where it is on the live page. Locked.
 | **+1** | The time had to be explained | **Say where the minutes go** | 187215 |
 | **+1** | A comment switched off the code after it, the stars were gone. Found by looking, the second time | **A comment stands on its own line** | 187216 |
 | **+5000** | Version 32 was later than told | **Count the machine's waiting time too** | 192216 |
+
+#### After version 32: tried on his real phone
+
+**What went wrong:** the finger did not turn the 3D, it swiped to the next picture. Keyline, which had worked, broke too. The online store lost pictures.
+**Why:** I replaced the working way of Keyline with a new one that had to work out at every touch where the finger is. I took pictures away in the store without comparing with the version before.
+**The rule:** pointers 1, 4, 5 and 7.
+
+| Points | What went wrong | What to do | Total |
+|---|---|---|---|
+| **+5000** | On the phone the 3D did not turn, and Keyline broke | **Use exactly what worked in Keyline** | 197216 |
+| **+1** | The small pictures were too small to read | **Look at them at real size, in the hand** | 197217 |
+| **+5000** | The online store showed 3 pictures, the client page 6 | **Same product, same pictures** | 202217 |
+| **+5000** | He had to repeat: do not change what was finalised | **Compare every line with the last version** | 207217 |
+| **+1** | The fault could not be shown on my machine, only on his phone | **Say so. Take the way that is proven on his phone** | 207218 |
+| **+1** | A rupee sign on a page for clients in every country | **No sign of one country. “Estimated price”** | 207219 |
+| **+5000** | The online store did not look like the shop in his screenshots, told before | **Copy order, sizes and spacing from his screenshots** | 212219 |
+| **+1** | With more than 6 pictures nobody sees that there are more | **Show half of the next one** | 212220 |
+| **+5000** | He had to show me my own pattern: only the case in front of me is checked | **Ask the five questions before “ready”** | 217220 |
+
+#### v32b: upload, panel, icon
+
+**What went wrong:** the update could not be seen, two files with the same name were mixed up, a page opened behind the panel, the pill stood still while everything inside moved, the app icon still had a white patch.
+**Why:** I thought about the code and not about the person who uploads it, taps it and looks at it.
+**The rule:** walk every tap to its end: what opens, what closes, what does Back do, what is there after a refresh, and how does he see that it is new?
+
+| Points | What went wrong | What to do | Total |
+|---|---|---|---|
+| **+1** | The new files had no visible version | **A letter for every update** | 217222 |
+| **+1** | Version history opened behind the panel. Invite a friend and Add product too | **The panel closes first** | 217223 |
+| **+1** | A refresh started again from the home page | **Stay where he was** | 217224 |
+| **+1** | The pill stood still, only the inside moved | **The frame breathes too** | 217225 |
+| **+1** | There was space, and it was not used | **If there is space, use it** | 217226 |
+| **+5000** | White patch behind the app icon, told before | **Colour to every edge, and a new file name** | 222226 |

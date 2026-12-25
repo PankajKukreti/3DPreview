@@ -1,3 +1,4 @@
+// VERSION v32b
 // client.js: the page a client opens by link. It is put together from the same pieces as your tool.
 import { look, CSS, BODY, ICON, STORE_PHONE } from './page.js';
 import { THEME } from '../theme/theme.js';
@@ -29,8 +30,8 @@ const open_ = url => window.open(url, '_blank');
 export function mount(host, give) {
   const root = host.shadowRoot || host.attachShadow({ mode: 'open' }); root.innerHTML = `<style>${look()}</style><style>${CSS}${THEME}${COMPUTER}${storeTab ? STORE_PHONE + RAIL : PHONE + RAIL}${hidden()}</style>${BODY}`; const $ = id => root.getElementById(id);
   let now = null, live = false, viewer = null, able = null, again = 0, checkT;
-  const asStore = () => !!storeTab;                                  // like a real store: front, the 3D, the back, and the real-life pictures
-  const ids = () => asStore() ? ['3d', 'angle', ...(now.sides || []).filter(id => id === 'back' && (live || !now.pics || now.pics.back)), ...LIFE_IDS.filter(id => now.life[id])] : ['angle', '3d', ...LIFE_IDS.filter(id => now.life[id]), ...(now.sides || []).filter(id => live || !now.pics || now.pics[id])];
+  const asStore = () => !!storeTab;                                  // the store shows the same pictures as the client page, only the straight front comes first
+  const ids = () => asStore() ? ['3d', 'angle', ...LIFE_IDS.filter(id => now.life[id]), ...(now.sides || []).filter(id => live || !now.pics || now.pics[id])] : ['angle', '3d', ...LIFE_IDS.filter(id => now.life[id]), ...(now.sides || []).filter(id => live || !now.pics || now.pics[id])];
   const chip = makeChip($('say')), say = t => { $('tip').classList.remove('on'); chip(t); };
   const link = () => location.origin + location.pathname + (now.id === give.products[0].id ? '' : '?p=' + now.id), all = () => [...ids(), ...(gallery.hasCompare() ? ['compare'] : [])], big = makeBig($('page'));
   const image = async id => id === 'compare' ? png(backdrop.behind(await gallery.compareFile(backdrop.isDark()))) : now.life[id] ? asPng(now.life[id]) : png(backdrop.behind(now.pics?.[id] ? await asCanvas(now.pics[id]) : cut(viewer, 2000, viewOf(id))));
@@ -56,7 +57,7 @@ export function mount(host, give) {
     const mates = give.products.filter(q => keyOf(q) === keyOf(now)); $('sizes').hidden = mates.length < 2; $('sizes').replaceChildren(...mates.map(q => { const b = el('button', { textContent: q.variant, onclick: () => q === now || open(q) }); b.setAttribute('aria-pressed', q === now); return b; }));
   }
   async function open(p) {
-    answer.leave(); const first = !now; now = p; live = false; if (!first) { $('page').classList.add('swap'); await wait(200); if (now !== p) return; }
+    answer.leave(); const first = !now; now = p; live = false; try { sessionStorage.setItem('open-' + window.CLIENT_LINK, p.id); } catch { } if (!first) { $('page').classList.add('swap'); await wait(200); if (now !== p) return; }
     items(); shell?.fresh(); mail.fill(); $('title').textContent = $('title').title = p.name; $('subtitle').textContent = [give.client, 'Version ' + p.version].filter(Boolean).join(' · '); gallery.reset(); gallery.soon(p.thumbs.angle || p.pics?.angle); backdrop.reset(); if (!gallery.phone()) gallery.still(); get.count(); about.fill(); answer.fill(); shop.fresh(); if (asStore()) gallery.show('3d'); if (!first) host.scrollTo({ top: 0, behavior: 'smooth' }); $('page').classList.remove('swap'); bring(p);
   }
   $('wide').onclick = () => { const on = $('page').classList.toggle('wide'); $('wide').setAttribute('aria-expanded', on); $('wide').title = on ? 'Show only pictures' : 'Show full names'; $('wide').setAttribute('aria-label', $('wide').title); };

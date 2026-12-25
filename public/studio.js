@@ -1,4 +1,7 @@
+// VERSION v32b
 // studio.js: joins the screen to the box. One product is open at a time and every change saves itself.
+import { glideIn } from './theme/glide.js';
+import { keepFresh } from './theme/fresh.js';
 import { note, say, quiet, crash, Friendly } from './report.js';
 import { createViewer, DEFAULT_LOOK } from './viewer.js';
 import { makeBackground } from './parts/background.js';
@@ -78,6 +81,7 @@ async function write() {
   if (!dirty.size) $('saved').textContent = savedText();
 }
 addEventListener('visibilitychange', () => { if (document.hidden && dirty.size) flush(); });
+glideIn($('screens'), { frame: true }); keepFresh(() => !paused && !dirty.size && !saving && !busy && !share?.working() && !document.querySelector('#product.on') && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName));
 addEventListener('beforeunload', e => { if (!paused && (dirty.size || saving || busy || share?.working())) { flush(); e.preventDefault(); e.returnValue = ''; } });   // closing too early asks first
 
 function picture(p) { p.stale = false; p.thumb = viewer.draw(300, 300, { view: 'angle', kind: 'none', person: false, background: { colour: '#ffffff' } }).toDataURL('image/jpeg', .85); p.thumbV = 3; list.thumb(p); lastSeen(p); if (p === now) sideImages(true); }

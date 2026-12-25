@@ -23,4 +23,15 @@ go('/client/link.js')
 ex=json.load(open(N+'/public/_routes.json'))['exclude']
 for g in G:
     if g in ex or any(e.endswith('/*') and g.startswith(e[:-1]) for e in ex): bad.append('locked file is open for everybody: '+g)
+# LOCKED rules
+def lock(no,ok,what):
+    if not ok: bad.append(f'LOCK {no} is broken: {what}')
+src=lambda f:rd(N+'/public/'+f)
+rail,look,theme,store,cl=src('phone/rail.js'),src('phone/look.js'),src('theme/theme.js'),src('parts/onlinestore.js'),src('client/client.js')
+lock(1,"'touch-action', on.level ? 'pan-y' : 'none', 'important'" in rail and 'on.finger(true)' in rail and 'preventDefault' not in rail.replace("contextmenu', e => e.preventDefault()",''),'turning with the finger')
+for t in ('3D view','Flat view','Keyline','Compare size','Background','Download detailed PDF','Send feedback','How it will look in an online store','Client link','Copy link','Open link'): lock(4,t in new,'text '+t)
+o=lambda q:int(re.search(re.escape(q)+r'[^}]*?order:(\d)',look).group(1))
+lock(5,o('#gallery,#gallery.large')<o('#thumbs{')<o('#bgPart{')<o('#info,#clientSide{')<o('#storeLine{'),'order on the phone')
+lock(6,'--pick:#f5dc8c' in theme and '--pickline:#e3c25a' in theme,'yellow')
+lock(7,not re.search(r'[₹€£]|Add to cart|Buy now|amazon',store,re.I),'sign of a country or a buying word') if '--store' in sys.argv else None
 print('GUARD OK' if not bad else 'GUARD STOPS\n- '+'\n- '.join(bad))
