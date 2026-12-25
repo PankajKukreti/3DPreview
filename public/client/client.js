@@ -10,6 +10,7 @@ import { makeDownloads } from '../parts/downloads.js';
 import { makeAbout } from '../parts/about.js';
 import { makeAnswer } from '../parts/answer.js';
 import { bareSide } from '../sides.js';
+import { intoView } from '../words.js';
 export { picture };
 const wait = ms => new Promise(r => setTimeout(r, ms)), el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }, keyOf = p => p.group || p.id;
 
@@ -39,7 +40,7 @@ export function mount(host, give) {
 
   function items() {
     const m = new Map(); for (const p of give.products) m.set(keyOf(p), [...(m.get(keyOf(p)) || []), p]); $('page').classList.toggle('alone', m.size < 2);
-    $('items').replaceChildren(...[...m.values()].map(list => { const on = list.includes(now), p = on ? now : list[0], b = el('button', { className: 'item', title: p.name, onclick: () => list.includes(now) || open(p) }, el('img', { src: p.thumbs.angle || p.thumbs['3d'] || '', alt: '' }), el('span', {}, el('b', { textContent: p.name }), el('small', { textContent: list.length > 1 ? list.length + ' variants' : p.kind }))); if (on) b.setAttribute('aria-current', 'true'); return el('li', { className: on ? 'on' : '' }, b); }));
+    $('items').replaceChildren(...[...m.values()].map(list => { const on = list.includes(now), p = on ? now : list[0], b = el('button', { className: 'item', title: p.name, onclick: () => list.includes(now) || open(p) }, el('img', { src: p.thumbs.angle || p.thumbs['3d'] || '', alt: '' }), el('span', {}, el('b', { textContent: p.name }), el('small', { textContent: list.length > 1 ? list.length + ' variants' : p.kind }))); if (on) b.setAttribute('aria-current', 'true'); return el('li', { className: on ? 'on' : '' }, b); })); intoView($('items').querySelector('[aria-current]'));
     const mates = give.products.filter(q => keyOf(q) === keyOf(now)); $('sizes').hidden = mates.length < 2; $('sizes').replaceChildren(...mates.map(q => { const b = el('button', { textContent: q.variant, onclick: () => q === now || open(q) }); b.setAttribute('aria-pressed', q === now); return b; }));
   }
   async function open(p) {

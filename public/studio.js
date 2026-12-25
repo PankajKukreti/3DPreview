@@ -125,7 +125,7 @@ function loading(p) {                                             // it ends onl
 const loaded = () => { loader.done(); document.querySelector('.r').classList.remove('wait'); };
 const inTime = job => Promise.race([job, new Promise((_, no) => setTimeout(() => no(new Error('Opening took longer than 60 seconds. Check your internet.')), 60000))]);
 let ready = null;                                                 // the product that is fully on the screen
-const openIt = p => run('Opening ' + p.name + '…', () => openProduct(p), true);
+const openIt = p => { document.documentElement.scrollTop = 0; return run('Opening ' + p.name + '…', () => openProduct(p), true); };          // on a phone the list is below the picture: go up, so the opened product is seen
 // effects you try on Edit stay on Edit. The client sees the clean look, or the one you chose with Use for client
 const CLEAN = { light: 100, lightAngle: -30, shadow: 100, shadowKind: 'none', material: 'standard', person: false }, effects = l => Object.fromEntries(Object.keys(CLEAN).map(k => [k, l[k] ?? CLEAN[k]])), clientLook = p => ({ ...CLEAN, ...p.clientLook }), lookOf = p => ({ ...p.look, ...clientLook(p) }), same = (a, b) => Object.keys(CLEAN).every(k => a[k] === b[k]), trying = p => !same(effects(p.look), clientLook(p));
 function fillTry() { const a = !same(effects(now.look), CLEAN), b = trying(now); $('tryLook').classList.toggle('hide', !a && !b); $('lookReset').hidden = !a; $('lookUse').hidden = !b; $('lookUse').textContent = a ? 'Use for client' : 'Reset for client too'; }
@@ -152,7 +152,7 @@ const list = startProducts({
 
 function rename(p, name, company) { const set = () => { for (const q of whole(p)) { q.name = name; q.company = company; if (q !== now) changed(q, false); } }; whole(p).includes(now) ? change(set, false, 'Name changed') : set(); list.reveal(p); list.draw(); fillTitle(); if (now) { card && (card.name = now.name); share.box(); } }
 // ---------- top left: the open product, click to rename ----------
-function fillTitle() { heard(); if (!now || $('titleBox').querySelector('input')) return; $('title').textContent = $('title').title = now.name; $('title').title += '. Click to rename'; $('subtitle').textContent = [now.company, 'Version ' + now.version].filter(Boolean).join(' · '); }
+function fillTitle() { heard(); if (!now || $('titleBox').querySelector('input')) return; $('title').textContent = $('title').title = now.name; $('title').title += '. Click to rename'; $('subtitle').replaceChildren(...(now.company ? [Object.assign(document.createElement('span'), { textContent: now.company + ' · ' })] : []), 'Version ' + now.version); }
 $('title').onclick = () => {
   if (!now || busy || seeing) return; const i = el('input', { value: now.name, maxLength: 60 }); let over = false; i.setAttribute('aria-label', 'Product name');
   const end = ok => { if (over) return; over = true; const v = i.value.trim(); i.remove(); $('title').classList.remove('hide'); $('subtitle').classList.remove('hide'); if (ok && v && v !== now.name) rename(now, v, now.company); fillTitle(); };

@@ -1,6 +1,6 @@
 # READ EACH AND EVERY LINE. DO NOT SKIP ANYTHING. THEN START.
 
-This is for any AI, or any person, who builds a tool for a client. One web tool, which shows packaging in 3D, took 28 versions and **8484 mistake points**. “He” is the owner of the tool, who gave the points. “I” is the AI that built it. Every point has a reason, and every reason is written here. **If you skip a line, you will repeat that mistake.**
+This is for any AI, or any person, who builds a tool for a client. One web tool, which shows packaging in 3D, took 29 versions and **16970 mistake points**. “He” is the owner of the tool, who gave the points. “I” is the AI that built it. Every point has a reason, and every reason is written here. **If you skip a line, you will repeat that mistake.**
 
 Why this order comes first: the same feedback had to be given two, three and four times, because it was read quickly and not fully.
 
@@ -82,19 +82,19 @@ Why this order comes first: the same feedback had to be given two, three and fou
 
 **Do this: Look at the finished screen as the client before you send it.**
 
-## Where the 8484 points come from
+## Where the 16970 points come from
 
 | Reason | Points |
 |---|---|
-| Doubled twice, because mistakes were repeated | **5170** |
+| Doubled three times, because mistakes were repeated | **13655** |
 | Better way not told on day one | **1000** |
 | Time wasted: five times 100, and 800 for going too deep too early | **1300** |
 | Client link broken, but reported as checked | **500** |
 | Five faults in a row on the last evening, 50 for each | **250** |
 | Finished work damaged | **50** |
-| All other points, large and small | **214** |
+| All other points, large and small | **215** |
 
-**Four reasons make 7970 of the 8484 points:** repeating, not telling the better way, wasting his time, and saying “checked” when it was not.
+**Four reasons make 16455 of the 16970 points:** repeating, not telling the better way, wasting his time, and saying “checked” when it was not.
 
 ## The 9 rules
 
@@ -297,3 +297,5 @@ Why this order comes first: the same feedback had to be given two, three and fou
 | **+1** | A change had a tab that stays, but an approval did not. He had to ask | **Build both answers together, yes and no** | 7683 |
 | **+800** | Wasted his time by going too deep into approvals, tabs and emails, before one real client had used the page | **Early stage: build the smallest thing, let a real client use it, then decide. Say “stop, this is enough” before he has to say it** | 8483 |
 | **+1** | After midnight an approval showed the date of the day before. Found by looking at the picture | **Show every date in the time of the person who looks** | 8484 |
+| **+1** | Kept going deep after he had said to stop | **When he says stop, stop. Give a short answer and wait** | 8485 |
+| **+8485** | Doubled. On a phone, Edit and Client page were broken: words over each other, products in a tall column, small pictures taking a quarter of the width. Only the client link had been checked on a phone | **Open every screen on a phone, 390 and 360 wide, signed in and not signed in, before every zip. One phone layout for all screens** | 16970 |

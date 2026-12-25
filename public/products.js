@@ -2,6 +2,7 @@
 import { shapeOf } from './shapes.js';
 import { sizeText } from './downloads.js';
 import { ICON } from './icons.js';
+import { intoView } from './words.js';
 import { fullName } from './sides.js';
 
 const $ = id => document.getElementById(id);
@@ -66,7 +67,7 @@ export function startProducts(ask) {
   const wideRow = () => { const b = el('button', { className: 'wideGo', innerHTML: ICON.more }), say = () => { const on = document.body.classList.contains('wide'); b.setAttribute('aria-expanded', on); b.title = on ? 'Show only pictures' : 'Show full names'; b.setAttribute('aria-label', b.title); }; b.onclick = () => { document.body.classList.toggle('wide'); say(); }; say(); return el('li', { className: 'wideRow' }, b); };
   function circles() {
     const now = ask.now(); $('list').replaceChildren(wideRow(), ...folders().flatMap((f, n) => [...(n ? [el('li', { className: 'between' })] : []), ...inside(f).map(p => {
-      const says = told([p]), b = el('button', { className: 'round' + says, title: [fullName(p), f, WORDS[says]].filter(Boolean).join(' · '), onclick: () => p !== ask.now() && ask.open(p) }, el('img', { src: p.thumb || PLAIN, alt: '', draggable: false }), el('span', {}, fullName(p), el('small', { textContent: f }))); b.dataset.id = p.id; b.setAttribute('aria-label', b.title); if (p === now) b.setAttribute('aria-current', 'true'); return el('li', {}, b); })]));
+      const says = told([p]), b = el('button', { className: 'round' + says, title: [fullName(p), f, WORDS[says]].filter(Boolean).join(' · '), onclick: () => p !== ask.now() && ask.open(p) }, el('img', { src: p.thumb || PLAIN, alt: '', draggable: false }), el('span', {}, fullName(p), el('small', { textContent: f }))); b.dataset.id = p.id; b.setAttribute('aria-label', b.title); if (p === now) b.setAttribute('aria-current', 'true'); return el('li', {}, b); })])); intoView($('list').querySelector('[aria-current]'));
   }
   function draw() {
     if (dragging || !ask.now()) return; if (only()) return circles(); const all = folders(), gone = ask.products().filter(p => p.deleted); opened ??= folderOf(ask.now());
