@@ -15,3 +15,7 @@
 **v32c, 25 Dec 2026, simulated phone 360 px:** left panel on Edit and Client page, colours stand still (measured), Pixel view with OK and Back, own colour keeps the +, wobble of 3D view, Compare size, store with 6 small pictures, first screen ends with Background. Not tested: a real phone, a computer, the other products, client link, wide boxes with the new space.
 
 **v33, 25 Dec 2026, simulated computer:** the book comes in from its own file, opens in Edit and Client page, and the four other products still open with the same pictures. On the test page before: phone view, flat view, keyline, compare size and PDF of the book. Not tested: a real phone, the client link of the book, the online store of the book, Add product with a second book, a wide box.
+
+**v33a, 25 Dec 2026, simulated computer and phone:** Upload ZIP closes the window and opens the book, four icons at 1000 and 1240 px, 3D view light grey on a photo, a tapped small picture passes no others, store page: 3D view button grey, yellow, the finger turns, grey again. NOT confirmed: the swipe on the store page, because the simulated swipe moved no picture, not even a plain photo. Not tested: a real phone, the logo at the start.
+
+**v33b, 25 Dec 2026:** store page opened once on a simulated phone. Not tested: the swipe on a real phone.

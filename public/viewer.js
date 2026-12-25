@@ -1,4 +1,4 @@
-// VERSION v33
+// VERSION v33b
 // viewer.js: lights the product, folds or unrolls it, and draws it. The shapes are in panels.js (box) and can.js.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -165,7 +165,7 @@ export function createViewer(host, { look = {}, maxTexture = innerWidth < 800 ? 
     to.phi = Math.min(Q - .015, Math.max(.02, to.phi)); to.radius = innerWidth <= 900 && mode !== 'flat' && !(isRound() && solid().reach?.()) ? fillPhone(b, to.phi) : d;
     while (to.theta - from.theta > Math.PI) to.theta -= 2 * Math.PI;
     while (to.theta - from.theta < -Math.PI) to.theta += 2 * Math.PI;
-    camTween = { from, to, t0: performance.now() + delay, ms: instant ? 0 : folds !== undefined ? 1800 : 800, c0: controls.target.clone(), c1: target };
+    camTween = { from, to, t0: performance.now() + delay, ms: instant || level ? 0 : folds !== undefined ? 1800 : 800, c0: controls.target.clone(), c1: target };
   }
   function aimLights() {                                          // the light turns with the view, like a product on a turntable
     const a = S.lightAngle * Math.PI / 180 + Math.atan2(camera.position.x - controls.target.x, camera.position.z - controls.target.z);

@@ -1,4 +1,4 @@
-// VERSION v33
+// VERSION v33a
 // studio.js: joins the screen to the box. One product is open at a time and every change saves itself.
 import { glideIn } from './theme/glide.js';
 import { keepFresh } from './theme/fresh.js';
@@ -174,13 +174,14 @@ $('title').onclick = () => {
 // ---------- right: design ----------
 async function takeDesign(file, want, size) { const { sheet: s, tip, shape, px, words, checks, size: booth } = await readDesign(file, want, size); const art = await store.upload(await toBlob(s)); sheets[art] = s; return { art, tip, shape, px: px || 0, words, booth, checks, sheet: s }; }
 const artOf = p => p.art || '';
+let zipIn = false;          // the file came from Add product: the window closes and the product opens
 const win = startProductWindow({
   say, read: takeDesign, sheet: (art, shape) => getSheet({ art, shape }), upload: b => store.upload(b), fileUrl: id => fileUrl(id), lifeOf: p => lifeOf(p), size: sizeText,
   folders: () => list.folders(), folder: () => list.folder() || now?.company || '', look: shape => ({ ...copy((products.find(q => (q.shape || 'box') === shape) || FIRST).look), ...CLEAN, background: copy(GREY) }),
   kept: key => state.drafts?.[key], keep: (key, d) => { const drafts = { ...state.drafts }; if (d) drafts[key] = d; else delete drafts[key]; state = { ...state, drafts }; clearTimeout(win.t); win.t = setTimeout(() => remember({}).catch(() => { }), 700); },
   addLife: (p, id, file) => { const job = () => setLife(p, { [id]: file }, artOf(p)); p === now ? (change(job, false, 'Picture added'), makeCard(p).then(() => gallery.thumbs())) : (job(), changed(p, false)); }, place: d => { if (d.kind === 'update') { now.place = d.place; changed(now, false); } }, rename: (p, name, company) => rename(p, name, company), closed: () => { list.draw(); share.touched(); }, sheetOf: p => getSheet(p), picture: (p, blob) => saveFile(fileName(p, 'Product picture') + '.png', blob),
   details: (p, more) => { const set = () => Object.assign(p, more); if (p !== now) { set(); return changed(p, false); } change(set, false, 'Details changed'); viewer.setWidth(p.width); nameParts(viewer, p.shape || 'box', shapeOf(p), p); card.whatChanged = p.whatChanged; fill(); gallery.lit(); },
-  keyline: async p => { try { await makeKeyline(p); } catch (e) { say(e instanceof Friendly ? e.message : 'The keyline could not download. Please try again.'); } }, finish: (d, from) => finish(d, from),
+  keyline: async p => { try { await makeKeyline(p); } catch (e) { say(e instanceof Friendly ? e.message : 'The keyline could not download. Please try again.'); } }, finish: (d, from) => finish(d, from), zip: () => { zipIn = true; $('restoreFile').click(); },
 });
 $('add').onclick = () => win.open('new'); $('update').onclick = () => win.open('update', now); $('heard').querySelector('.done').onclick = e => { if (e.currentTarget.classList.contains('no')) $('update').click(); };          // the next step after a change is the corrected design
 const setLife = (p, more, art) => { p.life = { ...(p.life || madeFrom(p)?.life || {}), ...more }; p.lifeFor = { ...p.lifeFor, ...Object.fromEntries(Object.keys(more).map(k => [k, art])) }; };
@@ -323,10 +324,10 @@ $('here').onclick = () => location.reload();
 
 // ---------- backup ----------
 $('backup').onclick = () => download('backup', async show => { const { file, lost } = await makeBackup(products.filter(p => !p.deleted), state, id => store.fileUrl(id), show); await saveFile(`Real 3D Preview backup ${new Date().toLocaleDateString('en-CA')}.zip`, file); await remember({ backupAt: Date.now() }); remindBackup(); if (lost) say(`${lost} old picture${lost > 1 ? 's' : ''} could not be read and ${lost > 1 ? 'are' : 'is'} not in the backup.`); });
-$('restore').onclick = () => $('restoreFile').click();
-$('restoreFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) run('Reading the backup…', async () => { if (!now) loader.start({ title: 'Bringing your products back', key: 'restore', usual: 25, again: () => location.reload() });
+$('restore').onclick = () => { zipIn = false; $('restoreFile').click(); };
+$('restoreFile').onchange = e => { const f = e.target.files[0], go = zipIn; zipIn = false; e.target.value = ''; if (f && go) win.close(); if (f) run(go ? 'Reading the product…' : 'Reading the backup…', async () => { if (!now) loader.start({ title: 'Bringing your products back', key: 'restore', usual: 25, again: () => location.reload() });
   const b = await readBackup(f); let n = 0, i = 0; for (const q of b.products) { if (!now) loader.step(i++ / b.products.length); const have = products.find(p => p.id === q.id); if (have && !have.deleted) continue; const p = await putBack(q, b.blob, x => store.upload(x)); p.deleted = false; if (have) Object.assign(have, p); else products.push(p); changed(have || p, false); n++; }
-  if (!now && n) { await flush(); location.reload(); return new Promise(() => { }); } list.draw(); return n ? `${n} product${n > 1 ? 's' : ''} brought back. The others were not touched.` : 'Nothing is missing. All the products in this backup are already here.';
+  if (!now && n) { await flush(); location.reload(); return new Promise(() => { }); } list.draw(); if (go) { const p = products.find(q => !q.deleted && b.products.some(x => x.id === q.id)); if (p && p !== now) await openProduct(p); } return n ? go ? `${n} product${n > 1 ? 's' : ''} added` : `${n} product${n > 1 ? 's' : ''} brought back. The others were not touched.` : go ? 'This product is already here.' : 'Nothing is missing. All the products in this backup are already here.';
 }); };
 function remindBackup() { const from = state.backupAt || state.backupFrom; if (!from) { remember({ backupFrom: Date.now() }).catch(() => { }); } const days = from ? Math.floor((Date.now() - from) / 864e5) : 0; $('remind').classList.toggle('hide', days < 7); $('remindText').textContent = state.backupAt ? `Last backup: ${days} days ago` : 'No backup yet'; }
 $('remindGo').onclick = () => { $('moreSet').open = $('backupSet').open = true; $('backupSet').scrollIntoView({ behavior: 'smooth' }); $('backup').click(); };

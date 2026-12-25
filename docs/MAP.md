@@ -81,7 +81,7 @@ Phone and computer differ only in **where** things stand. Everything below is th
 | Right column | `public/index.html` | 143 |
 | Product list on the left | `public/products.js` | 56 |
 | Folders, drag and drop | `public/products.js` | 81 |
-| Add product, Upload new version | `public/product.js` | 17 |
+| Add product, Upload new version | `public/product.js` | 18 |
 | More settings | `public/parts/settings.js` | 15 |
 | Invite a friend | `public/parts/invite.js` | 7 |
 | Install app | `public/parts/install.js` | 3 |
@@ -91,7 +91,7 @@ Phone and computer differ only in **where** things stand. Everything below is th
 | Part | File | Line |
 |---|---|---|
 | Round product pictures | `public/products.js` | 69 |
-| Change between Edit and Client page | `public/studio.js` | 245 |
+| Change between Edit and Client page | `public/studio.js` | 246 |
 
 ## 3. SAME ON BOTH (one change, both change)
 
@@ -154,11 +154,11 @@ Phone and computer differ only in **where** things stand. Everything below is th
   BOTTLE_PANELS: 7, OUTLINE: 9, FOLDS: 10, smooth: 13, curve: 14, distance: 17, slim: 25, proud: 26, flat: 27, solid: 29, front: 30, bodyGeometry: 32, quad: 47, heading: 59, path: 60, DROP: 65, drop: 66, makeBottle: 68, lathe: 74, cols: 84, strips: 90, shape: 104, outline: 111
 - **`public/can.js`** (103 lines): can.js: the metal can. One label wraps round soft corners; rims, lid, handle and cap are metal.  
   CAN_PANELS: 7, CORNERS: 8, heading: 11, TURN: 12, path: 14, spot: 20, sweep: 22, plate: 28, handleShape: 33, makeCan: 38, capMat: 41, cols: 63, strips: 69, shape: 79, outline: 87
-- **`public/client/client.js`** (77 lines): VERSION v33  
+- **`public/client/client.js`** (77 lines): VERSION v33b  
   wait: 25, open_: 27, mount: 30, root: 31, asStore: 33, chip: 35, link: 36, image: 37, gallery: 39, backdrop: 40, about: 41, mail: 42, shop: 43, hooks: 44, inked: 47, check: 48, bring: 49, items: 54, open: 59, closedPage: 72
 - **`public/client/link.js`** (50 lines): VERSION v33  
   loader: 16, LINK: 21, store: 22, idOf: 23, read: 24, build: 25, pics: 26, show: 29
-- **`public/client/page.js`** (37 lines): VERSION v32c  
+- **`public/client/page.js`** (37 lines): VERSION v33b  
   look: 10
 - **`public/client/real3d.js`** (26 lines): real3d.js: the second 3D, for the client page, for checking a new design, and for making the client's pictures.  
   canShow: 3, LOOK: 6, viewer: 7, show: 9, hide: 10, start: 11, wide: 18
@@ -167,10 +167,10 @@ Phone and computer differ only in **where** things stand. Everything below is th
 - **`public/computer/look.js`** (13 lines): computer/look.js: only the places on a computer. The theme is in theme/theme.js
 - **`public/downloads.js`** (19 lines): VERSION v33  
   saveFile: 7, clean: 11, fileName: 12, breathe: 14, clear: 16, sizeText: 18
-- **`public/gallery.js`** (103 lines): VERSION v33  
+- **`public/gallery.js`** (103 lines): VERSION v33b  
   LIFE_IDS: 12, inOrder: 14, viewOf: 15, makeGallery: 19, stage: 20, beside: 21, inSight: 22, thumbs: 23, more: 31, views: 35, glide: 36, hello: 43, wayBack: 44, words: 52, firstTip: 54, near: 57, still: 59, show: 60, slide: 67, setMode: 73, large: 81, hasCompare: 85, seen: 89
-- **`public/history.js`** (46 lines): VERSION v33  
-  VERSIONS: 3, NEXT: 44
+- **`public/history.js`** (48 lines): VERSION v33b  
+  VERSIONS: 3, NEXT: 46
 - **`public/icons.js`** (4 lines): icons.js: the small line icons, the same on every screen.  
   ICON: 3
 - **`public/index.html`** (248 lines): styles and page
@@ -178,8 +178,8 @@ Phone and computer differ only in **where** things stand. Everything below is th
   NAMES: 13, keylineSvg: 17, flat: 18, text: 19, names: 20, booth: 64
 - **`public/life.js`** (25 lines): VERSION v33  
   LIFE: 4, SHOOT: 5, LIKE: 7, prompt: 9, real: 11, scene: 13, square: 20
-- **`public/live/door.js`** (24 lines): door.js: the door of the tool on the internet. You come in with your Google account, a friend with a link you made. Nothing of the tool is loaded befo  
-  started: 3, enter: 4, invited: 7, open: 11, forget: 20
+- **`public/live/door.js`** (26 lines): VERSION v33a  
+  started: 4, enter: 6, invited: 9, open: 13, forget: 22
 - **`public/loader.js`** (31 lines): loader.js: the one loading picture for every screen. The product, one big line, a bar with the time on its right, and one small line to read.  
   FACTS: 2, times: 4, makeLoader: 6, note: 10, stop: 11, tick: 12
 - **`public/materials.js`** (25 lines): materials.js: what the pack is made of. Standard is the clean look every product starts with.  
@@ -224,9 +224,9 @@ Phone and computer differ only in **where** things stand. Everything below is th
   open: 2, layer: 4, back: 5
 - **`public/phone/big.js`** (30 lines): big.js: a tap on the photo shows it large on a dark screen. Two fingers zoom, two taps too. Close: the cross, a swipe up or down, or Back.  
   zoomOut: 5, makeBig: 7, near: 11, shut: 12
-- **`public/phone/look.js`** (52 lines): VERSION v32c
-- **`public/phone/rail.js`** (81 lines): VERSION v32b  
-  makeRail: 8, active: 11, place: 14, load: 27, quick: 35, near: 39, grip: 49, give: 50, down: 57
+- **`public/phone/look.js`** (52 lines): VERSION v33b
+- **`public/phone/rail.js`** (84 lines): VERSION v33b  
+  makeRail: 8, active: 11, place: 14, load: 27, quick: 35, near: 39, grip: 52, give: 53, down: 60
 - **`public/phone/sheet.js`** (14 lines): sheet.js: a small panel that comes up from the bottom of the phone with a few choices. A tap outside or Back closes it.  
   makeSheet: 4, shut: 6
 - **`public/phone/shell.js`** (52 lines): VERSION v32b  
@@ -235,8 +235,8 @@ Phone and computer differ only in **where** things stand. Everything below is th
   toRgb: 5, toHex: 6, fromHex: 7, read: 8, show: 13, open: 22, close: 28, drag: 30, startPicker: 34
 - **`public/pictures.js`** (15 lines): pictures.js: the one place that makes product pictures. Always square, the whole product inside, no background.  
   picture: 5, asCanvas: 12, asPng: 13
-- **`public/product.js`** (144 lines): product.js: the one window for adding a product, updating its design and adding a size.  
-  nice: 14, smallOf: 15, startProductWindow: 17, STEPS: 19, update: 20, done: 21, leftOver: 22, keep: 23, draw: 26, next: 34, head: 37, keylineButton: 38, asProduct: 39, widthField: 41, forReal: 42, PANES: 43, moved: 102, take: 106, open: 128, close: 136, edited: 137
+- **`public/product.js`** (145 lines): VERSION v33a  
+  nice: 15, smallOf: 16, startProductWindow: 18, STEPS: 20, update: 21, done: 22, leftOver: 23, keep: 24, draw: 27, next: 35, head: 38, keylineButton: 39, asProduct: 40, widthField: 42, forReal: 43, PANES: 44, moved: 103, take: 107, open: 129, close: 137, edited: 138
 - **`public/products.js`** (99 lines): products.js: the left side. One folder per client; products and folders can be dragged into any order.  
   groupOf: 12, folderOf: 13, startProducts: 16, live: 18, folders: 19, inside: 20, closeMenu: 23, menu: 24, dots: 29, field: 31, only: 38, dragged: 41, landing: 42, place: 47, mates: 52, told: 54, wideRow: 68, circles: 69, lines: 74, draw: 81
 - **`public/report.js`** (31 lines): report.js: messages, progress and the crash report. Nothing is sent anywhere by itself.  
@@ -249,7 +249,7 @@ Phone and computer differ only in **where** things stand. Everything below is th
   SIDE_NAMES: 5, sideName: 6, fullName: 7, facing: 9, bareSide: 15, places: 17, sidesOf: 24
 - **`public/store.js`** (30 lines): store.js: keeps products and pictures in your own space online.  
   browserStore: 3, open: 4, liveStore: 20, send: 22, openStore: 29
-- **`public/studio.js`** (361 lines): VERSION v33  
+- **`public/studio.js`** (362 lines): VERSION v33a  
   press: 46, pause: 48, FIRST: 50, READY_MADE: 51, madeFrom: 52, MAKER: 53, share: 54, sheets: 56, lock: 66, savedText: 70, changed: 71, paused: 72, write: 73, picture: 87, past: 90, keep: 91, change: 92, undoT: 99, offerUndo: 100, undo: 102, getSheet: 107, sides: 113, show: 114, card: 123, makeCard: 124, clientIds: 125, imagesT: 126, remember: 130, lastSeen: 131, loading: 133, loaded: 137, inTime: 138, openIt: 140, CLEAN: 142, fillTry: 143, GREY: 144, openProduct: 145, whole: 152, remove: 153, copyOf: 154
 - **`public/studiolight.js`** (24 lines): studiolight.js: the room of light around the pack (what shines and reflects on it), and the small light control in More settings.  
   studioRoom: 5, lobe: 7, lights: 8, lightDial: 15, show: 18, turn: 19
@@ -257,8 +257,8 @@ Phone and computer differ only in **where** things stand. Everything below is th
   read: 3, keepFresh: 5
 - **`public/theme/glide.js`** (28 lines): VERSION v32c  
   EASE: 3, breathe: 6, wobble: 14, glideIn: 17, chosen: 18
-- **`public/theme/theme.js`** (28 lines): VERSION v32c
-- **`public/viewer.js`** (362 lines): VERSION v33  
+- **`public/theme/theme.js`** (28 lines): VERSION v33a
+- **`public/viewer.js`** (362 lines): VERSION v33b  
   pose: 16, POSES: 18, ease: 23, MODES: 27, DEFAULT_LOOK: 34, createViewer: 39, lamps: 52, grain: 61, uWhite: 63, MAKE: 88, solid: 89, shape: 90, setBoard: 96, fold: 101, foldBox: 107, applyMix: 133, getFolds: 141, setFolds: 142, foldsFor: 143, fitDistance: 144, withLabels: 149, fillPhone: 151, moveCamera: 158, aimLights: 170, applyLook: 180, wallLine: 190, paint: 197, draw: 198, picture: 203, sharp: 204, resize: 205, frame: 214, pressed: 243, VIEWS: 248, viewOf: 249, LEFT: 250, quiet: 252, hold: 253, setMix: 254, size: 255
 - **`public/words.js`** (9 lines): VERSION v33  
   longDate: 3, safeName: 4, thing: 5, intoView: 8

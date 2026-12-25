@@ -1,4 +1,4 @@
-// VERSION v33
+// VERSION v33b
 // gallery.js: the middle of both screens. Left column: only photos of the product. Top right, small: Flat view, Keyline, Compare size.
 // Your tool and the client page use this same piece, so they cannot differ. Nothing here changes unless you click it.
 import { ALL_LIFE } from './life.js';
@@ -7,7 +7,7 @@ import { picture } from './pictures.js';
 import { makeCompare, trim } from './parts/compare.js';
 import { isOn } from './parts.js';
 import { ICON } from './icons.js';
-import { breathe, glideIn, wobble } from './theme/glide.js';
+import { breathe, wobble } from './theme/glide.js';
 import { makeRail } from './phone/rail.js';
 export const LIFE_IDS = ALL_LIFE, NAME = { ...SIDE_NAMES, '3d': 'Front', compare: 'Compare size', keyline: 'Keyline', flat: 'Flat view', main: 'Main picture', next: 'Where used', use: 'In use', stand: 'Front and spine', tilt: 'Tilted', above: 'From above', pair: 'Front and back' };
 // a book shows its plain sides first and the photos last
@@ -31,11 +31,11 @@ export function makeGallery($, on) {
   function more() { if (phone() && hasCompare() && !$('thumbs').querySelector('[data-id=compare]')) { const b = el('button', { title: NAME.compare, innerHTML: ICON.size, onclick: () => show('compare') }); b.setAttribute('aria-label', NAME.compare); b.dataset.id = 'compare'; $('thumbs').append(b); } glide(); }
   // the yellow behind the chosen view glides to the next one, and its icon grows in while the old one goes
   const bar = $('mode'), pill = el('i', { className: 'pill' }); bar.prepend(pill);
-  let mine = null, greeted = null, back3d = 0, lastView = null; for (const id of ['thumbs', 'bgs']) if ($(id)) glideIn($(id), { part: id === 'bgs' ? 'i' : '' });
+  let mine = null, greeted = null, back3d = 0, lastView = null;
   const views = () => [...bar.querySelectorAll('button')];
   function glide() {
     const on2 = views().find(b => !b.hidden && b.getAttribute('aria-pressed') === 'true'); pill.style.opacity = on2 ? 1 : 0; const small = phone(); if (on2 && lastView && lastView !== on2) breathe(bar); lastView = on2 || lastView;
-    if (small) { const L = views().filter(b => b.dataset.m !== 'compare'), w = b => b.lastElementChild.offsetWidth + 36; if (!L[0].offsetWidth) return; bar.style.width = L.reduce((n, b) => n + w(b), 0) + 23 + 8 + 'px'; if (on2) { let x = 4; for (const b of L) { if (b === on2) break; x += w(b); } Object.assign(pill.style, { left: x + 'px', width: w(on2) + 23 + 'px' }); } }
+    if (small) { const L = views().filter(b => b.dataset.m !== 'compare' && b.offsetWidth), w = b => b.lastElementChild.offsetWidth + 36; if (!L.length) return; bar.style.width = L.reduce((n, b) => n + w(b), 0) + 23 + 8 + 'px'; if (on2) { let x = 4; for (const b of L) { if (b === on2) break; x += w(b); } Object.assign(pill.style, { left: x + 'px', width: w(on2) + 23 + 'px' }); } }
     else { bar.style.width = ''; if (on2) Object.assign(pill.style, { left: on2.offsetLeft + 'px', width: on2.offsetWidth + 'px' }); }
   }
   addEventListener('resize', () => requestAnimationFrame(glide));
@@ -45,13 +45,13 @@ export function makeGallery($, on) {
   function lit() {
     const now = life(showing) ? showing : mode !== 'design' ? '' : free ? 'angle' : showing;                    // 3D view on the right and the photo on the left always agree
     for (const b of $('thumbs').children) b.setAttribute('aria-pressed', !beside() && b.dataset.id === now);
-    $('mode').hidden = !on.live(); for (const b of views()) { if (b.dataset.m === 'compare') { b.hidden = !on.size() || !isOn('compare'); b.setAttribute('aria-pressed', beside()); } else b.setAttribute('aria-pressed', !beside() && !life(showing) && b.dataset.m === mode); } stage.classList.toggle('flat', mode === 'flat' && !life(showing)); stage.classList.toggle('is3d', in3d(showing)); if (phone()) { for (const b of views()) b.setAttribute('aria-pressed', showing === 'angle' && b.dataset.m === mode); for (const b of $('thumbs').children) { const on2 = b.dataset.id === showing; b.setAttribute('aria-pressed', on2); if (on2 && $('thumbs').scrollWidth > $('thumbs').clientWidth) $('thumbs').scrollTo({ left: b.offsetLeft - $('thumbs').clientWidth / 2 + 24, behavior: 'smooth' }); } } glide(); wayBack();
+    $('mode').hidden = !on.live(); for (const b of views()) { if (b.dataset.m === 'compare') { b.hidden = !on.size() || !isOn('compare'); b.setAttribute('aria-pressed', beside()); } else b.setAttribute('aria-pressed', !beside() && !life(showing) && b.dataset.m === mode); } stage.classList.toggle('flat', mode === 'flat' && !life(showing)); stage.classList.toggle('is3d', in3d(showing)); if (phone()) { for (const b of views()) b.setAttribute('aria-pressed', showing === 'angle' && b.dataset.m === mode); for (const b of $('thumbs').children) { const on2 = b.dataset.id === showing; b.setAttribute('aria-pressed', on2); if (on2 && $('thumbs').scrollWidth > $('thumbs').clientWidth) $('thumbs').scrollTo({ left: b.offsetLeft - $('thumbs').clientWidth / 2 + 24, behavior: 'smooth' }); } } for (const b of views()) b.classList.toggle('back', b.dataset.m === 'design' && !views().some(q => !q.hidden && q.getAttribute('aria-pressed') === 'true')); glide(); wayBack();          // back = a photo is open, and this button brings the 3D again
     const name = beside() || mode !== 'design' && !life(showing) ? '' : NAME[now]; if (name) $('sideName').textContent = name; $('sideName').classList.toggle('on', !!name);              // the name of the side you see, top left
   }
   // help for moving the product: only the first time, never again
   const words = () => mode === 'flat' ? 'Drag to move, scroll to zoom' : matchMedia('(pointer:coarse)').matches ? 'Drag to turn, pinch to zoom' : 'Drag to turn, scroll to zoom';
   const tip = (t, stay = 4500) => { clearTimeout(tipT); if (t) $('tip').textContent = t; $('tip').classList.toggle('on', !!t); if (t) tipT = setTimeout(() => $('tip').classList.remove('on'), stay); };
-  function firstTip() { if (phone()) { try { if (localStorage.getItem('packstudio-turned')) return; } catch { } return on.say('Turn it with your finger'); } try { if (localStorage.getItem('packstudio-hint')) return; localStorage.setItem('packstudio-hint', '1'); } catch { } tip(words(), 7000); }
+  function firstTip() { if (on.level) return; if (phone()) { try { if (localStorage.getItem('packstudio-turned')) return; } catch { } return on.say('Turn it with your finger'); } try { if (localStorage.getItem('packstudio-hint')) return; localStorage.setItem('packstudio-hint', '1'); } catch { } tip(words(), 7000); }
 
   // ---------- pictures: one at a time, over the 3D ----------
   const near = { z: 1, x: 0, y: 0 }, place = () => { const m = k => Math.max(0, (Math.min(stage.clientWidth, stage.clientHeight) * near.z - stage[k]) / 2); near.x = Math.max(-m('clientWidth'), Math.min(m('clientWidth'), near.x)); near.y = Math.max(-m('clientHeight'), Math.min(m('clientHeight'), near.y)); $('pictures').style.transform = near.z > 1 ? `translate(${near.x}px,${near.y}px) scale(${near.z})` : ''; }, whole = () => { Object.assign(near, { z: 1, x: 0, y: 0 }); place(); };
@@ -69,7 +69,7 @@ export function makeGallery($, on) {
     if (was !== 'design' && on.live()) { mode = 'design'; on.setMode(mode, was === 'flat' ? on.viewer().direction('angle') : undefined); if (was !== 'flat') on.viewer().setView('angle'); } else if (id === 'angle' && on.live()) on.viewer().setView('angle');
     lit(); if (back) nod(); on.shown?.();
   }
-  const nod = () => { if (on.live() && showing === 'angle' && mode === 'design') on.viewer().nod(); };
+  const nod = () => { if (!on.level && on.live() && showing === 'angle' && mode === 'design') on.viewer().nod(); };
   function setMode(m) { if (phone()) { rail.go('angle', true); showing = 'angle'; if (m !== mode) { mode = m; on.setMode(m); } return lit(); } compare.close(true); if (life(showing)) { showing = 'angle'; turn++; } if (m === mode) return lit(); const bare = on.live() && m !== 'flat' && mode !== 'flat' && on.bare(facing(on.viewer().camera())); mode = m; on.setMode(m);
     if (bare) { showing = 'angle'; free = false; on.viewer().setView('angle'); } lit();                        // a click always shows a change: from a side with no printing it turns to the corner
   }
@@ -82,7 +82,7 @@ export function makeGallery($, on) {
   addEventListener('keydown', e => { if (e.key === 'Escape' && $('gallery').classList.contains('large')) { e.stopPropagation(); large(false); } }, true);
 
   compare = makeCompare($, { ...on, phone, closed: () => show('angle'), opened: lit });
-  const hasCompare = () => !!on.size() && isOn('compare');
+  const hasCompare = () => !on.level && !!on.size() && isOn('compare');
   if (on.rail) rail = makeRail($, { product: on.product, ids: on.ids, live: on.live, hasCompare, picture: on.picture, compare: () => compare.fresh(), level: on.level, hit: (x, y) => on.viewer().hit(x, y), finger: yes => on.viewer()?.finger(yes), tap: (id, pic) => on.tap(id, pic, free),
     seen: id => { const was = showing; showing = id; lit(); if (id === 'angle' && was !== id) nod(); }, changed: () => { compare.close(true); showing = 'angle'; mode === 'design' || on.setMode(mode = 'design'); thumbs(); if (!phone()) still('angle', ++turn); } });
   // what you see now, in words, for the file name

@@ -1,3 +1,4 @@
+// VERSION v33a
 // product.js: the one window for adding a product, updating its design and adding a size.
 // Left: a checklist that ticks itself and says what is left. Right: only the step you are on.
 import { Friendly } from './report.js';
@@ -26,7 +27,7 @@ export function startProductWindow(ask) {
   function draw() {
     const rest = leftOver(), n = LIFE.filter(q => d.life[q.id]).length, bad = d.d?.checks?.some(c => !c[0]) || (wrong && !d.d);
     const bare = false, small = { shape: bare ? 'Box · Size missing' : SHAPES[d.shape]?.name || 'Choose one', name: d.kind === 'size' ? d.variant || 'Type the variant' : [d.name, d.company].filter(Boolean).join(' · ') || 'Type both', design: working || (wrong && !d.d ? 'This file did not fit' : d.d ? bad ? 'Works, but look at the red points' : d.d.file : update() ? 'Now Version ' + base.version : 'SVG or PDF is best'), check: d.seen ? 'Checked' : update() && !d.d ? 'Nothing new to check' : 'After the design', life: n ? `${n} of 3 added` : 'Can be added later' };
-    left.replaceChildren(...STEPS.map(([id, name]) => { const ok = done[id]() && !(id === 'shape' && bare), red = id === 'design' && bad; return el('li', {}, Object.assign(el('button', { className: 'stepRow' + (id === step ? ' on' : '') + (ok ? ' ok' : '') + (red ? ' bad' : ''), onclick: () => go(id) }, el('i', { innerHTML: red ? '!' : ok ? ICON.tick : '' }), el('span', {}, el('b', { textContent: id === 'name' && d.kind === 'size' ? 'Variant name' : name }), el('small', { textContent: small[id] }))))); }));
+    left.replaceChildren(...STEPS.map(([id, name]) => { const ok = done[id]() && !(id === 'shape' && bare), red = id === 'design' && bad; return el('li', {}, Object.assign(el('button', { className: 'stepRow' + (id === step ? ' on' : '') + (ok ? ' ok' : '') + (red ? ' bad' : ''), onclick: () => go(id) }, el('i', { innerHTML: red ? '!' : ok ? ICON.tick : '' }), el('span', {}, el('b', { textContent: id === 'name' && d.kind === 'size' ? 'Variant name' : name }), el('small', { textContent: small[id] }))))); }), ...(d.kind === 'new' ? [el('li', { className: 'zipIn' }, el('button', { className: 'stepRow', onclick: () => ask.zip() }, el('i', { innerHTML: ICON.zip }), el('span', {}, el('b', { textContent: 'Upload ZIP' }), el('small', { textContent: 'A finished product, ready to use' }))))] : []));
     $('stepLeft').textContent = working || (rest.length ? `${rest.length} thing${rest.length > 1 ? 's' : ''} left` : update() ? d.d ? 'Ready to update' : bare ? 'Size missing' : 'Everything is up to date' : bare ? 'Ready. Size can be added later' : 'Everything needed is ready');
     const last = $('stepEnd'); last.textContent = update() ? d.d ? `Update to Version ${base.version + 1}` : 'Done' : d.kind === 'size' ? 'Add variant' : 'Add product'; last.disabled = !!rest.length || !!working; last.className = rest.length || (update() && !d.d) ? '' : 'dark'; $('stepAgain').hidden = !(d.kind === 'new' && (d.d || d.name || d.shape));
   }
@@ -139,5 +140,5 @@ export function startProductWindow(ask) {
   $('stepAgain').onclick = () => { if (!d || working) return; before = JSON.parse(JSON.stringify(d)); if (step === 'check') real.hide(); ask.keep('new', null); d = null; open('new'); $('againBar').inert = false; $('againBar').classList.add('on'); clearTimeout(againT); againT = setTimeout(againOff, 4000); };
   $('againUndo').onclick = () => { againOff(); if (!before) return; ask.keep('new', before); d = null; open('new'); before = null; }; box.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') close(); }; box.onclick = e => { if (e.target === box) close(); };
   $('stepEnd').onclick = () => { if (!d || quick() || leftOver().length || working) return; const mine = d, from = base; if (update() && !d.d) return close(); if (update()) edited(); turn++; real.hide(); step = ''; d = null; box.classList.remove('on'); box.inert = true; ask.keep(mine.key, null); ask.finish(mine, from); ask.closed(); };
-  return { open, isOpen: () => !!d };
+  return { open, close, isOpen: () => !!d };
 }

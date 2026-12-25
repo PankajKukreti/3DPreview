@@ -1,4 +1,4 @@
-// VERSION v33
+// VERSION v33b
 // client.js: the page a client opens by link. It is put together from the same pieces as your tool.
 import { look, CSS, BODY, ICON, STORE_PHONE } from './page.js';
 import { THEME } from '../theme/theme.js';

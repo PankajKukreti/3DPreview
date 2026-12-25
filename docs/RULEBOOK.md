@@ -1,7 +1,7 @@
 # THE RULE BOOK · Real 3D Preview
 **One file. Nothing else to read.** Read all of it before every build. A new decision replaces the old rule here, at once.
 
-**Mistake counter: 282252 · Rating: 0 of 10**
+**Mistake counter: 308275 · Rating: 0 of 10**
 
 ## 0. LOCKED: hardcoded rules. They never change
 
@@ -28,6 +28,7 @@
 | 18 | A new product is only a new product: same screens, same buttons, same words. Nothing else goes into that build |
 | 19 | Desktop and laptop: all four icons. Mobile: only the chosen one |
 | 20 | No address is given before it was opened. Say what opens there today |
+| 1a | The online store page shows only still pictures, one by one. No 3D view, Flat view, Keyline or Compare size there. The client page keeps all of them, that is the difference |
 | 21 | He tests look and feel. One check here: it opens, and the other products are the same |
 | 16 | Hints are movement, never text: one small wobble, once. No flicker |
 
@@ -832,5 +833,18 @@ Everything stays where it is on the live page. Locked.
 | **+10000** | Wanted to change icons that were finalised | **Look at the finished screens first** | 277250 |
 | **+2** | RGB line floats, too many things in one build | **One thing at a time** | 277252 |
 | **+5000** | Smart build list not used | **Open it before every build** | 282252 |
+| **+5000** | The finish time was moved | **One time, the maximum** | 287252 |
+| **+1** | A finished product had no easy way in | **Upload ZIP in Add product** | 287253 |
+| **+5000** | A client could not open the link | **Check from outside before sending** | 292253 |
+| **+1** | Guessed the reason first | **Ask for the message on the screen first** | 292254 |
+| **+1** | 3D view looked switched off when a photo is open | **Light grey with its icon = tap to go back** | 292255 |
+| **+11** | The outline jumped from box to box | **The outline appears in place, only the picture inside grows a little** | 292266 |
+| **+5000** | Store page: the swipe turned the 3D | **Store page: one swipe is always the next picture** | 297266 |
+| **+3** | Planned a second 3D sign and a new icon | **Use the button we already have. Nothing double** | 297269 |
+| **+2** | The row of pictures has an end | **Endless loop, all phone screens: next small update, v33b** | 297271 |
+| **+5001** | v33a came later than promised, because one check was repeated four times | **One check. If the check itself does not work: send, and say plainly what he should try** | 302272 |
+| **+1000** | Tested again what was already finished, used his credits | **What is finished is not tested again** | 303272 |
+| **+5000** | Not obeying | **Zip ready = send and stop** | 308272 |
+| **+3** | The store page was made complicated | **The store page is a normal shop: only pictures, one by one** | 308275 |
 
 **Plus points: 20.** The spine text ran from bottom to top. Seen before the print, told once, with the reason.

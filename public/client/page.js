@@ -1,4 +1,4 @@
-// VERSION v32c
+// VERSION v33b
 // page.js: the client page. Everything both screens share comes from the main tool: its style (the "look" part of index.html),
 // the middle, the downloads and the client's panel. Only what the client page has extra is written here.
 import { ABOUT } from '../parts/about.js';
