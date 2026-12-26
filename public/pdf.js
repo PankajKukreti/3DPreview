@@ -1,4 +1,4 @@
-// VERSION v34f
+// VERSION v34g
 // pdf.js: the client PDF. A4 landscape: 1 the product, 2 the design on its keyline, 3 the keyline only.
 import { marksOf, wordsFor, drawLogo } from './marks.js';
 import { PANELS, FLAT, BOX, LABELS, labelSpot, keyLines, rectOf } from './panels.js';
@@ -31,9 +31,9 @@ export async function savePdf(viewer, product, sheet, maker, progress) {
     text(done ? name ? 'Approved by ' + name : 'Approved' : 'Sent for approval', 17, 14.8, 11, { bold: true, align: 'left' });
     if (done) text(longDate(product.approvedOn || Date.now()), 17, 19.6, 9, { align: 'left', colour: SOFT });
     text(longDate(Date.now()), 285, 14.8, 10, { align: 'right', colour: SOFT });
-    const title = `${fullName(product)} · Version ${product.version}`; pdf.setFont('helvetica', 'bold'); pdf.setFontSize(20); text(title, 148.5, 16, Math.min(20, 20 * 150 / Math.max(150, pdf.getTextWidth(title))), { bold: true });
+    const title = fullName(product); pdf.setFont('helvetica', 'bold'); pdf.setFontSize(20); text(title, 148.5, 16, Math.min(20, 20 * 150 / Math.max(150, pdf.getTextWidth(title))), { bold: true });
     text([product.company, section, sizeText(product) && `${shape.noun} size ${sizeText(product)} (W × D × H)`].filter(Boolean).join('  ·  '), 148.5, 25, 11, { colour: SOFT });
-    if (page === 1 && product.whatChanged) text('Changed in this version: ' + product.whatChanged, 148.5, 31, 9.5);
+    if (page === 1 && product.before && product.whatChanged) text('Changed: ' + product.whatChanged, 148.5, 31, 9.5);
     text('Please note: sizes are approximate. Please check a printed sample before production.', 12, 192.5, 9, { align: 'left' });
     stroke('#c9cfcb', .15); pdf.line(12, 197, 285, 197);
     text([maker.name && 'Designed by ' + maker.name, maker.site].filter(Boolean).join('  ·  '), 12, 202, 8.5, { align: 'left', colour: SOFT });

@@ -1,3 +1,4 @@
+// VERSION v34g
 // parts.js: the switchboard. Every feature is one file in the parts folder and one line here.
 // To take something away, write false. Its button and its work are both gone, and nothing else changes.
 export const PARTS = {
@@ -9,7 +10,7 @@ export const PARTS = {
   compare:      { on: true, file: 'parts/compare.js',     shows: ['[data-m=compare]'] },
   store:        { on: true, file: 'parts/onlinestore.js', shows: ['#storeLine'] },
   colourNote:   { on: true, file: 'index.html',           shows: ['#printNote'] },
-  sideName:     { on: true, file: 'gallery.js',           shows: ['#sideName'] },
+  sideName:     { on: false, file: 'gallery.js',           shows: ['#sideName'] },
   waiting:      { on: false, file: 'parts/waiting.js',     shows: ['#changeTab'] },
   share:        { on: true, file: 'parts/share.js',       shows: ['#share'] },
   moreSettings: { on: true, file: 'parts/settings.js',    shows: ['#moreSet'] },

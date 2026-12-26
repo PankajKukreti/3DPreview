@@ -1,4 +1,4 @@
-// VERSION v34d
+// VERSION v34g
 // product.js: the one window for adding a product, updating its design and adding a size.
 // Left: a checklist that ticks itself and says what is left. Right: only the step you are on.
 import { Friendly } from './report.js';
@@ -28,10 +28,10 @@ export function startProductWindow(ask) {
   // ---------- left: the checklist ----------
   function draw() {
     const rest = leftOver(), n = LIFE.filter(q => d.life[q.id]).length, bad = !working && ( d.d?.checks?.some(c => !c[0]) || (wrong && !d.d));
-    const bare = false, small = { shape: bare ? 'Box · Size missing' : SHAPES[d.shape]?.name || 'Choose one', name: d.kind === 'size' ? d.variant || 'Type the variant' : [d.name, d.company].filter(Boolean).join(' · ') || 'Type both', both: `Version ${base?.version || 1} → Version ${(base?.version || 1) + 1}`, design: working || (place && !d.d ? 'Move it, zoom it, then Next' : '') || (wrong && !d.d ? 'This file did not fit' : d.d ? bad ? 'Works, but look at the red points' : d.d.file : update() ? 'Now Version ' + base.version : 'SVG, PDF or JPEG'), check: d.seen ? 'Checked' : update() && !d.d && !place ? 'Nothing new to check' : 'After the design', life: n ? `${n} of 3 added` : 'Can be added later' };
+    const bare = false, small = { shape: bare ? 'Box · Size missing' : SHAPES[d.shape]?.name || 'Choose one', name: d.kind === 'size' ? d.variant || 'Type the variant' : [d.name, d.company].filter(Boolean).join(' · ') || 'Type both', both: d.show ? 'Your client sees it' : 'Only you see it', design: working || (place && !d.d ? 'Move it, zoom it, then Next' : '') || (wrong && !d.d ? 'This file did not fit' : d.d ? bad ? 'Works, but look at the red points' : d.d.file : update() ? 'The design you have now' : 'SVG, PDF or JPEG'), check: d.seen ? 'Checked' : update() && !d.d && !place ? 'Nothing new to check' : 'After the design', life: n ? `${n} of 3 added` : 'Can be added later' };
     left.replaceChildren(...steps().map(([id, name]) => { const ok = done[id]() && !(id === 'shape' && bare), red = id === 'design' && bad; return el('li', {}, Object.assign(el('button', { className: 'stepRow' + (id === step ? ' on' : '') + (ok ? ' ok' : '') + (red ? ' bad' : ''), onclick: () => go(id) }, el('i', { innerHTML: red ? '!' : ok ? ICON.tick : '' }), el('span', {}, el('b', { textContent: id === 'name' && d.kind === 'size' ? 'Variant name' : name }), el('small', { textContent: small[id] }))))); }), ...(d.kind === 'new' ? [el('li', { className: 'zipIn' }, el('button', { className: 'stepRow', onclick: () => ask.zip() }, el('i', { innerHTML: ICON.zip }), el('span', {}, el('b', { textContent: 'Upload ZIP' }), el('small', { textContent: 'A finished product, ready to use' }))))] : []));
     $('stepLeft').textContent = working || (rest.length ? `${rest.length} thing${rest.length > 1 ? 's' : ''} left` : update() ? d.d ? 'Ready to update' : bare ? 'Size missing' : 'Everything is up to date' : bare ? 'Ready. Size can be added later' : 'Everything needed is ready');
-    const last = $('stepEnd'); last.textContent = update() ? d.d || place ? `Update to Version ${base.version + 1}` : 'Done' : d.kind === 'size' ? 'Add variant' : 'Add product'; last.disabled = !!rest.length || !!working; last.className = rest.length || (update() && !d.d) ? '' : 'dark'; $('stepEnd').hidden = step === 'both'; $('stepAgain').hidden = !(d.kind === 'new' && (d.d || d.name || d.shape));
+    const last = $('stepEnd'); last.textContent = update() ? d.d || place ? 'Update design' : 'Done' : d.kind === 'size' ? 'Add variant' : 'Add product'; last.disabled = !!rest.length || !!working; last.className = rest.length || (update() && !d.d) ? '' : 'dark'; $('stepEnd').hidden = step === 'both'; $('stepAgain').hidden = !(d.kind === 'new' && (d.d || d.name || d.shape));
   }
   // one next-step button at the bottom right. It is grey, and says why, until the step is done
   function next(text, to, ok = true, why = '') { const all = !leftOver().length, b = el('button', { className: 'dark', textContent: text, disabled: !ok || !!working, onclick: () => { if (!quick()) go(to); } }); if (all && to !== 'check') b.className = ''; foot.replaceChildren(el('span', { className: 'note', textContent: ok ? '' : why }), b); }
@@ -73,7 +73,7 @@ export function startProductWindow(ask) {
       const checks = el('ul', { className: 'checks' }, ...(wrong && !art ? [[false, '', wrong.message]] : art?.checks || []).map(([ok, name, fix]) => el('li', { className: ok ? 'ok' : 'bad' }, el('i', { innerHTML: ok ? ICON.tick : '!' }), el('span', { textContent: ok ? name : fix || name }))));
       const swap = wrong?.shape && !update() && !art ? el('button', { className: 'plain', textContent: 'Change the shape to ' + SHAPES[wrong.shape].name, onclick: () => { d.shape = wrong.shape; const f = wrong.file; wrong = null; take([f]); } }) : '';
       const said = update() && !art ? changedField() : '';
-      right.replaceChildren(...head('Flat design'), zone, checks, swap, said, ...(!art ? [keylineButton()] : []), ...(old.length && !art ? [el('h3', { textContent: 'Earlier designs' }), el('div', { className: 'olds' }, ...old.map(h => el('button', { title: 'Bring back', onclick: () => { d.d = { ...copy(h), checks: [[true, 'Version ' + h.version + ', brought back']] }; d.seen = false; keep(); go('check'); } }, el('img', { src: h.small, alt: '' }), el('span', { textContent: 'Version ' + h.version }), el('small', { textContent: 'Bring back' }))))] : []));
+      right.replaceChildren(...head('Flat design'), zone, checks, swap, said, ...(!art ? [keylineButton()] : []), ...(old.length && !art ? [el('h3', { textContent: 'Earlier designs' }), el('div', { className: 'olds' }, ...old.map(h => el('button', { title: 'Bring back', onclick: () => { d.d = { ...copy(h), checks: [[true, 'Earlier design, brought back']] }; d.seen = false; keep(); go('check'); } }, el('img', { src: h.small, alt: '' }), el('span', { textContent: 'Earlier design' }), el('small', { textContent: 'Bring back' }))))] : []));
       next('Next', update() && !art ? 'life' : 'check', done.design(), 'Add the design first.');
     },
     async check() {
@@ -95,17 +95,19 @@ export function startProductWindow(ask) {
     },
     // the last step of an update: the design you have now, and the new one. Only here, because only now there are two
     async both() {
-      const mine = ++turn, m = room(); d.both = true; draw(); right.replaceChildren(...head('Before and after'), m.host, changedField()); m.wait(asProduct(), photo()); shut = m.leave;
-      foot.replaceChildren(el('button', { className: 'dark', textContent: `Update to Version ${base.version + 1}`, onclick: () => $('stepEnd').click() }));
+      const mine = ++turn, m = room(); d.both = true; draw(); right.replaceChildren(...head('Before and after'), m.host, showField()); m.wait(asProduct(), photo()); shut = m.leave;
+      foot.replaceChildren(el('button', { className: 'dark', textContent: 'Update design', onclick: () => $('stepEnd').click() }));
       try {
         const now = forReal(), was = { ...now, adjust: base.adjust, px: base.px, look: base.look, booth: base.booth || null, sheet: () => ask.sheetOf(base) };
         const [page, pics] = await Promise.all([import('./parts/oldnew.js'), real.use(async () => { await real.put(was); const v = await real.start(), a = cut(v, 1400, 'angle'); await real.put(now); return [a, cut(v, 1400, 'angle')]; })]);
-        if (mine !== turn || step !== 'both') return; shut = () => { page.leave(); m.leave(); }; m.ready(); page.openCompare({ home: m.area(), name: fullName(base), oldImage: pics[0], newImage: pics[1], oldLabel: 'Version ' + base.version, newLabel: 'Version ' + (base.version + 1) });
+        if (mine !== turn || step !== 'both') return; shut = () => { page.leave(); m.leave(); }; m.ready(); page.openCompare({ home: m.area(), name: fullName(base), oldImage: pics[0], newImage: pics[1] });
       } catch (e) { console.warn(e); if (mine === turn) { m.ready(); right.append(el('p', { textContent: 'The two designs could not open here. You can still update.' })); } }
     },
   };
   const after = () => update() && d.d ? 'both' : 'life';
-  const changedField = () => { const l = el('label', { textContent: 'What changed? Your client sees this (optional)' }, el('input', { value: d.changed || '', maxLength: 140, placeholder: 'For example: bigger name, new green', oninput: e => { d.changed = e.target.value; keep(); } })); l.style.marginTop = '16px'; return l; };
+  // his own correction is told to nobody. Only with this switch the client gets Before and after
+  const showField = () => { const more = changedField(), sw = el('input', { type: 'checkbox', className: 'sw', checked: !!d.show, onchange: e => { d.show = e.target.checked; more.hidden = !d.show; keep(); draw(); } }), l = el('label', { textContent: 'Show this change to the client' }, sw); more.hidden = !d.show; l.style.cssText = 'display:flex;align-items:center;gap:12px;margin-top:16px'; return el('div', {}, l, more); };
+  const changedField = () => { const l = el('label', { textContent: 'What changed? (optional)' }, el('input', { value: d.changed || '', maxLength: 140, placeholder: 'For example: bigger name, new green', oninput: e => { d.changed = e.target.value; keep(); } })); l.style.marginTop = '16px'; return l; };
   const room = () => middle(ask.say), photo = () => (update() && base.thumb) || `shape-${d.shape}.jpg`; let waiting = false;          // waiting: the loading already stands there, from the click on Next
   let shut = null;                                                 // closes what stands inside the panel
   // the picture under the keyline, inside the panel. Next puts it on the product

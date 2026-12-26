@@ -1,4 +1,4 @@
-// VERSION v34f
+// VERSION v34g
 // studio.js: joins the screen to the box. One product is open at a time and every change saves itself.
 import { glideIn } from './theme/glide.js';
 import { keepFresh } from './theme/fresh.js';
@@ -93,7 +93,7 @@ function picture(p) { p.stale = false; p.thumb = viewer.draw(300, 300, { view: '
 
 // ---------- undo ----------
 let past = [], held = null;
-const keep = () => copy({ name: now.name, company: now.company, version: now.version, width: now.width, file: now.file, art: now.art, look: now.look, clientLook: now.clientLook || null, adjust: now.adjust, status: now.status || 'sent', whatChanged: now.whatChanged || '', px: now.px || 0, booth: now.booth || null, approvedBy: now.approvedBy || '', approvedOn: now.approvedOn || '', variant: now.variant || '', life: now.life || null, lifeFor: now.lifeFor || {}, history: now.history || [], soft: now.soft || '', words: now.words || [] });
+const keep = () => copy({ name: now.name, company: now.company, version: now.version, width: now.width, file: now.file, art: now.art, look: now.look, clientLook: now.clientLook || null, adjust: now.adjust, status: now.status || 'sent', whatChanged: now.whatChanged || '', px: now.px || 0, booth: now.booth || null, approvedBy: now.approvedBy || '', approvedOn: now.approvedOn || '', variant: now.variant || '', life: now.life || null, lifeFor: now.lifeFor || {}, history: now.history || [], before: now.before || null, base: now.base || null, soft: now.soft || '', words: now.words || [] });
 function change(job, picture = true, name = 'Changed') {                            // every edit passes through here
   const before = held || keep(); clearTimeout(change.t); held = before; job();
   change.t = setTimeout(() => { held = null; }, 600);             // typing or dragging a colour counts as one step
@@ -120,6 +120,8 @@ let coverT; function covers(p) { clearTimeout(coverT); coverT = setTimeout(async
     const w = sheet.naturalWidth || sheet.width, h = sheet.naturalHeight || sheet.height; if (!onPhone() && w * h > 14e6 && p.lite?.of !== p.art && p === now) { const art = p.art, k = Math.sqrt(12e6 / (w * h)), c = canvas(w * k, h * k), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(sheet, 0, 0, c.width, c.height); p.lite = { of: art, id: await store.upload(await toBlob(c, 'image/webp', .9)) }; did = true; }
     if (did) changed(p, false);
   } catch (e) { console.warn('No picture for the next time', e?.message); } }, 2500); }
+// what the client may see of an update. Off: only the new design. On: Before and after, compared with the last design he was shown, not with the corrections in between
+const shownTo = (p, old, n, show) => { const from = p.base || p.history?.findLast(h => h.art) || old; return show ? { before: from, base: { art: n.art, adjust: copy(n.adjust || { dx: 0, dy: 0, scale: 100 }), booth: n.booth || p.booth || null } } : { before: null, base: from }; };
 async function getSheet(p) {
   const first = '', key = onPhone() && p.lite?.of === p.art ? p.lite.id : p.art; if (!key) throw new Friendly('The design of ' + p.name + ' is missing. Please add it again with Upload new version.');
   if (!sheets[key]) { for (const k in sheets) if (Object.keys(sheets).length > 2) delete sheets[k]; sheets[key] = await loadImage(key ? await store.fileUrl(key) : first); }
@@ -184,7 +186,7 @@ const list = startProducts({
 
 function rename(p, name, company) { const set = () => { for (const q of whole(p)) { q.name = name; q.company = company; if (q !== now) changed(q, false); } }; whole(p).includes(now) ? change(set, false, 'Name changed') : set(); list.reveal(p); list.draw(); fillTitle(); if (now) { card && (card.name = now.name); share.box(); } }
 // ---------- top left: the open product, click to rename ----------
-function fillTitle() { heard(); if (!now || $('titleBox').querySelector('input')) return; $('title').textContent = $('title').title = now.name; $('title').title += '. Click to rename'; $('subtitle').replaceChildren(...(now.company ? [Object.assign(document.createElement('span'), { textContent: now.company + ' · ' })] : []), 'Version ' + now.version); }
+function fillTitle() { heard(); if (!now || $('titleBox').querySelector('input')) return; $('title').textContent = $('title').title = now.name; $('title').title += '. Click to rename'; $('subtitle').replaceChildren(...(now.company ? [Object.assign(document.createElement('span'), { textContent: now.company })] : [])); }
 $('title').onclick = () => {
   if (!now || busy || seeing) return; const i = el('input', { value: now.name, maxLength: 60 }); let over = false; i.setAttribute('aria-label', 'Product name');
   const end = ok => { if (over) return; over = true; const v = i.value.trim(); i.remove(); $('title').classList.remove('hide'); $('subtitle').classList.remove('hide'); if (ok && v && v !== now.name) rename(now, v, now.company); fillTitle(); };
@@ -209,7 +211,7 @@ function finish(d, from) {
   if (d.kind === 'update') return run('Updating the design…', async () => {
     loading({ ...now, title: 'Updating ' + fullName(now) }); try {
       const old = { art: artOf(now), px: now.px || 0, words: now.words || [], booth: now.booth || null, file: now.file, adjust: copy(now.adjust), version: now.version, small: smallOf(await getSheet(now)) }, { small, checks, ...n } = d.d;
-      change(() => { Object.assign(now, { art: n.art, px: n.px, words: n.words || [], booth: n.booth || now.booth, soft: n.soft || '', file: n.file, adjust: n.adjust || { dx: 0, dy: 0, scale: 100 }, history: [old, ...(now.history || [])].slice(0, 5), version: now.version + 1, status: 'sent', approvedBy: '', approvedOn: '', whatChanged: (d.changed || '').trim(), width: d.width || 0, place: d.place }); if (Object.keys(d.life).length) setLife(now, d.life, n.art); }, true, `This is now Version ${now.version + 1}`);
+      change(() => { Object.assign(now, { art: n.art, px: n.px, words: n.words || [], booth: n.booth || now.booth, soft: n.soft || '', file: n.file, adjust: n.adjust || { dx: 0, dy: 0, scale: 100 }, history: [old, ...(now.history || [])].slice(0, 5), ...shownTo(now, old, n, d.show), version: now.version + 1, status: 'sent', approvedBy: '', approvedOn: '', whatChanged: d.show ? (d.changed || '').trim() : '', width: d.width || 0, place: d.place }); if (Object.keys(d.life).length) setLife(now, d.life, n.art); }, true, 'Design updated');
       await show(); picture(now);
     } finally { loaded(); }
   }, true);
@@ -225,7 +227,7 @@ function finish(d, from) {
 }
 async function makeKeyline(p) {
   let photo; if (p.id === now?.id) photo = viewer.draw(700, 700, { view: 'angle', person: false, background: { colour: '#e9ebe9' } }).toDataURL('image/jpeg', .85); else { const i = await loadImage(`shape-${p.shape}.jpg`), c = canvas(700, 700); c.getContext('2d').drawImage(i, 0, 0, 700, 700); photo = c.toDataURL('image/jpeg', .85); }
-  const size = sizeText(p); await saveFile(fileName(p, 'Keyline') + '.svg', new Blob([keylineSvg(p, photo, [p.company, size && `${shapeOf(p).noun} size ${size}`, 'Version ' + p.version])], { type: 'image/svg+xml' }));
+  const size = sizeText(p); await saveFile(fileName(p, 'Keyline') + '.svg', new Blob([keylineSvg(p, photo, [p.company, size && `${shapeOf(p).noun} size ${size}`])], { type: 'image/svg+xml' }));
 }
 
 // ---------- right: background ----------
@@ -239,10 +241,10 @@ async function download(id, job) {
   show(name); busy = false; lock();
 }
 // ---------- old and new design, one over the other ----------
-const older = p => p?.history?.find(h => h.art && h.version < p.version);
+const older = p => p?.before?.art ? p.before : null;                  // only a change he decided to show
 async function oldNew(b) {
   const p = now, h = older(p), t = b.textContent; if (!h || busy) return; b.disabled = true; b.textContent = 'Loading both designs…';
-  try { const [{ openCompare, leave }, pics] = await Promise.all([import('./parts/oldnew.js'), real.use(async () => { const q = { ...p, look: lookOf(p) }; await real.put({ ...q, adjust: h.adjust || p.adjust, booth: h.booth || p.booth, sheet: () => getSheet({ art: h.art, name: p.name }) }); const v = await real.start(), a = cut(v, 1400, 'angle'); await real.put({ ...q, sheet: () => getSheet({ ...p, lite: null }) }); return [a, cut(v, 1400, 'angle')]; })]); b.textContent = t; b.disabled = false; $('thumbs').addEventListener('pointerdown', leave, { once: true, capture: true }); await openCompare({ home: $('gstage'), back: true, name: fullName(p), oldImage: pics[0], newImage: pics[1], oldLabel: 'Version ' + h.version, newLabel: 'Version ' + p.version }); }
+  try { const [{ openCompare, leave }, pics] = await Promise.all([import('./parts/oldnew.js'), real.use(async () => { const q = { ...p, look: lookOf(p) }; await real.put({ ...q, adjust: h.adjust || p.adjust, booth: h.booth || p.booth, sheet: () => getSheet({ art: h.art, name: p.name }) }); const v = await real.start(), a = cut(v, 1400, 'angle'); await real.put({ ...q, sheet: () => getSheet({ ...p, lite: null }) }); return [a, cut(v, 1400, 'angle')]; })]); b.textContent = t; b.disabled = false; for (const q of ['thumbs', 'mode']) $(q).addEventListener('pointerdown', leave, { once: true, capture: true }); await openCompare({ home: $('gstage'), bar: true, name: fullName(p), oldImage: pics[0], newImage: pics[1] }); }
   catch (e) { console.warn(e); say('The two designs could not open. Please try again.'); } b.textContent = t; b.disabled = false;
 }
 // ---------- the middle, the downloads and the client's side: the same pieces as on the client's page ----------

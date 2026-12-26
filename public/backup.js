@@ -1,9 +1,9 @@
-// VERSION v34e
+// VERSION v34g
 // backup.js: every product, design and picture in one file, and the way back from that file.
 import { zip } from './client/zip.js';
 import { blobOf } from './artwork.js';
 import { Friendly } from './report.js';
-const FILES = p => [p.art, p.look?.background?.asset, ...Object.values(p.life || {}), ...(p.history || []).map(h => h.art)].filter(f => f && f[0] !== '@');
+const FILES = p => [p.art, p.look?.background?.asset, ...Object.values(p.life || {}), ...[...(p.history || []), p.before, p.base].map(h => h?.art)].filter(f => f && f[0] !== '@');
 export async function makeBackup(products, state, fileUrl, tell) {
   const ids = [...new Set(products.flatMap(FILES))], out = [], bytes = async b => new Uint8Array(await b.arrayBuffer()), lost = [];
   for (const [i, id] of ids.entries()) { tell(`Saving file ${i + 1} of ${ids.length}…`); try { out.push(['files/' + id, await bytes(await blobOf(await fileUrl(id)))]); } catch { lost.push(id); } }
@@ -19,6 +19,6 @@ export async function readBackup(file) {                           // our own fi
 }
 export async function putBack(p, blob, upload) {                   // the pictures are saved again and get new addresses
   const now = {}, move = async id => { if (!id || id[0] === '@') return id; if (now[id]) return now[id]; const b = blob(id); return now[id] = b ? await upload(b) : ''; };
-  const q = structuredClone(p); q.art = await move(p.art); if (q.look?.background?.asset) q.look.background = { colour: '#e6e6e6' }; for (const k in q.life || {}) { q.life[k] = await move(q.life[k]); if (!q.life[k]) delete q.life[k]; } for (const h of q.history || []) h.art = await move(h.art);
+  const q = structuredClone(p); q.art = await move(p.art); if (q.look?.background?.asset) q.look.background = { colour: '#e6e6e6' }; for (const k in q.life || {}) { q.life[k] = await move(q.life[k]); if (!q.life[k]) delete q.life[k]; } for (const h of [...(q.history || []), q.before, q.base]) if (h) h.art = await move(h.art);
   for (const k in q.lifeFor || {}) q.lifeFor[k] = now[q.lifeFor[k]] || q.lifeFor[k]; if (p.art && !q.art) throw new Friendly(p.name + ' has no design in this backup.'); return q;
 }
