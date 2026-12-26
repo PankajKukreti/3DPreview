@@ -1,13 +1,9 @@
-// VERSION v33e
+// VERSION v34f
 // viewer.js: lights the product, folds or unrolls it, and draws it. The shapes are in panels.js (box) and can.js.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { PANELS, CAP, RISE, Q, K, P, BOARD, panelGeometry, paperGrain, makeCap, lineGeometry, makeLabels } from './panels.js';
-import { makeCan } from './can.js';
-import { makeBook } from './book.js';
-import { makeDrum } from './drum.js';
-import { makeBottle } from './bottle.js';
-import { makeBooth, setBooth } from './booth.js';
+import { KINDS, kind } from './kinds.js';
 import { studioRoom } from './studiolight.js';
 import { applyMaterial, feelShader } from './materials.js';
 import { paintBackground } from './backgrounds.js';
@@ -87,7 +83,7 @@ export function createViewer(host, { look = {}, maxTexture = innerWidth < 800 ? 
   const cap = makeCap(capMat); cap.matrixAutoUpdate = false; root.add(cap);
 
   let labels = makeLabels(0); root.add(labels);
-  const MAKE = { can: makeCan, bottle: makeBottle, booth: makeBooth, book: makeBook, drum: makeDrum }, solids = {};    // made the first time they are needed
+  const MAKE = Object.fromEntries(Object.entries(KINDS).map(([k, f]) => [k, f.make])), solids = {};    // made the first time they are needed
   const solid = () => solids[shape] ??= (o => { scene.add(o.root); return o; })(MAKE[shape]({ artShader, redMat, grain, scene }));
   let shape = 'box', roll = 0; const isRound = () => shape !== 'box';   // roll: 0 the label is on the product, 1 it lies flat
 
@@ -293,8 +289,9 @@ export function createViewer(host, { look = {}, maxTexture = innerWidth < 800 ? 
     finger(on) { finger = on; hold(); },
     level(on) { level = on; },                                      // the store page: only left and right
     setShape(next, size) {
-      const key = next === 'booth' ? JSON.stringify(size || {}) : ''; if (key && key !== this.boothKey) { if (solids.booth) { scene.remove(solids.booth.root); solids.booth.root.traverse(o => o.geometry?.dispose()); delete solids.booth; } setBooth(size); this.boothKey = key; }
-      shape = next; root.visible = !isRound(); for (const k in solids) solids[k].root.visible = false; if (isRound()) solid().root.visible = true; tween = camTween = mixTween = null; roll = 0; },
+      const key = next === 'booth' ? JSON.stringify(size || {}) : ''; if (key && key !== this.boothKey) { if (solids.booth) { scene.remove(solids.booth.root); solids.booth.root.traverse(o => o.geometry?.dispose()); delete solids.booth; } kind('booth').setBooth(size); this.boothKey = key; }
+      const was = shape; shape = next; if (isRound()) try { solid(); } catch (e) { shape = was; throw e; }                       // a kind that cannot be built leaves the one before it standing
+      root.visible = !isRound(); for (const k in solids) solids[k].root.visible = false; if (isRound()) solid().root.visible = true; tween = camTween = mixTween = null; roll = 0; },
     setWidth(mm) { root.remove(labels); labels.userData.free(); labels = makeLabels(mm); root.add(labels); applyMix(); fold(); },
     camera: () => ({ f: 20, p: camera.position.toArray().map(n => +n.toFixed(3)), t: controls.target.toArray().map(n => +n.toFixed(3)) }),
     // show a saved product at once: its look, its fold and the angle it was left at

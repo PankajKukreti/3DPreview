@@ -1,4 +1,4 @@
-// VERSION v32c
+// VERSION v34a
 // glide.js: one movement for everything you can choose. The mark glides from the old choice to the new one, and its frame breathes a little with it.
 const EASE = 'cubic-bezier(.25,.8,.3,1)', calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -22,6 +22,6 @@ export function glideIn(row, { part = '', frame = false } = {}) {
     const r = row.getBoundingClientRect(), at = b => { const q = mark(b).getBoundingClientRect(); return { left: q.left - r.left - row.clientLeft + row.scrollLeft + 'px', top: q.top - r.top - row.clientTop + row.scrollTop + 'px', width: q.width + 'px', height: q.height + 'px' }; };
     ghost?.remove(); const g = ghost = document.createElement('i'); g.className = 'ghost'; g.style.borderRadius = getComputedStyle(mark(now)).borderRadius; row.append(g); row.classList.add('gliding');
     const end = () => { g.remove(); if (ghost === g) { ghost = null; row.classList.remove('gliding'); } };
-    g.animate([at(was), at(now)], { duration: 250, easing: EASE, fill: 'forwards' }).finished.then(end, end); if (frame) breathe(row);
+    g.animate([at(was), at(now)], { duration: 250, easing: EASE, fill: 'forwards' }).finished.then(end, end); if (frame) { breathe(row); wobble(now.querySelector('svg'), 180); }
   }).observe(row, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-pressed'] });
 }
