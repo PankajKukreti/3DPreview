@@ -1,4 +1,4 @@
-// VERSION v34f
+// VERSION v34h
 // gallery.js: the middle of both screens. Left column: only photos of the product. Top right, small: Flat view, Keyline, Compare size.
 // Your tool and the client page use this same piece, so they cannot differ. Nothing here changes unless you click it.
 import { ALL_LIFE } from './life.js';
@@ -85,7 +85,7 @@ export function makeGallery($, on) {
 
   compare = makeCompare($, { ...on, phone, closed: () => show('angle'), opened: lit });
   const hasCompare = () => !on.level && !!on.size() && isOn('compare');
-  if (on.rail) rail = makeRail($, { product: on.product, ids: on.ids, live: on.live, hasCompare, picture: on.picture, compare: () => compare.fresh(), level: on.level, hit: (x, y) => on.viewer().hit(x, y), finger: yes => on.viewer()?.finger(yes), tap: (id, pic) => on.tap(id, pic, free),
+  if (on.rail) rail = makeRail($, { flat: () => mode !== 'design', product: on.product, ids: on.ids, live: on.live, hasCompare, picture: on.picture, compare: () => compare.fresh(), level: on.level, hit: (x, y) => on.viewer().hit(x, y), finger: yes => on.viewer()?.finger(yes), tap: (id, pic) => on.tap(id, pic, free),
     seen: id => { const was = showing; showing = id; lit(); if (id === 'angle' && was !== id) nod(); }, changed: () => { compare.close(true); showing = 'angle'; mode === 'design' || on.setMode(mode = 'design'); thumbs(); if (!phone()) still('angle', ++turn); } });
   // where the product stands on this screen, kept on this device for the next time
   const fits = () => { try { return JSON.parse(localStorage.getItem('packstudio-fit')) || {}; } catch { return {}; } };
@@ -93,6 +93,8 @@ export function makeGallery($, on) {
     const p = on.product(), c = $('stage').querySelector('canvas:not(.bg)'); if (!p?.id || !c?.width || !on.live() || mode !== 'design' || free) return; const W = 200, H = Math.round(200 * c.height / c.width), t = document.createElement('canvas'); t.width = W; t.height = H; const x = t.getContext('2d', { willReadFrequently: true }); x.drawImage(c, 0, 0, W, H);
     const d = x.getImageData(0, 0, W, H).data; let l = W, r = 0, u = H, b = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 40) { const n = (i - 3) / 4, X = n % W, Y = n / W | 0; l = Math.min(l, X); r = Math.max(r, X + 1); u = Math.min(u, Y); b = Math.max(b, Y + 1); } if (b <= u) return;
     const q = $('stage').getBoundingClientRect(), g = stage.getBoundingClientRect(), k = q.height / g.height, all = fits(); all[p.id + (phone() ? 'p' : 'c')] = { h: +((b - u) / H * k).toFixed(4), x: +(((l + r) / 2 / W * q.width + q.left - g.left) / g.width).toFixed(4), y: +(((u + b) / 2 / H * q.height + q.top - g.top) / g.height).toFixed(4) };
+    // one size for the product: the 3D sets it, the pictures beside it stay within 10 percent
+    if (phone()) stage.style.setProperty('--tall', Math.round(all[p.id + 'p'].h * g.height * .95) + 'px');
     try { localStorage.setItem('packstudio-fit', JSON.stringify(all)); } catch { }
   }
   // what you see now, in words, for the file name

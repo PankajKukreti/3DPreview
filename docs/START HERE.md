@@ -21,7 +21,7 @@
 | Opening, loading, sign-in, updates | `MAP.md` | `live/door.js`, `loader.js` | One start |
 | One button or one part | `CHECKS.md` | its file in the folder parts | That button, on the screens where it stands |
 | A colour, an icon, a word | `STYLE.md` | `theme/theme.js`, `icons.js` | One screen on the phone, one on the computer |
-| Something only on the phone | `RULEBOOK.md`, part 4 | `phone/look.js` | The phone |
+| Something only on the phone | `PHONE IS AN APP.md`, `RULEBOOK.md`, part 4 | `phone/look.js` | The phone |
 | Something only on the computer | `RULEBOOK.md`, part 5 | `computer/look.js` | The computer |
 | Something on both | `STYLE.md` | `theme/theme.js` | Both, once |
 | The server | `LAYERS.md` | `functions/[[path]].js` | Sign-in and one link |

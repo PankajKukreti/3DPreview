@@ -1,4 +1,4 @@
-// VERSION v34f
+// VERSION v34h
 // viewer.js: lights the product, folds or unrolls it, and draws it. The shapes are in panels.js (box) and can.js.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -248,7 +248,7 @@ export function createViewer(host, { look = {}, maxTexture = innerWidth < 800 ? 
   const LEFT = { turn: THREE.MOUSE.ROTATE, move: THREE.MOUSE.PAN }; let hand = false;
   let finger = false, level = false; const ray = new THREE.Raycaster();
   const quiet = () => innerWidth <= 900 && matchMedia('(pointer:coarse)').matches && !finger;          // on a phone a finger beside the product swipes and scrolls. On the product it turns, see phone/rail.js
-  const hold = () => { controls.touches.TWO = quiet() ? -1 : THREE.TOUCH.DOLLY_PAN; controls.mouseButtons.LEFT = mode === 'flat' ? LEFT.move : LEFT.turn; controls.touches.ONE = quiet() ? -1 : mode === 'flat' ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE; controls.enableRotate = mode !== 'flat'; controls.enablePan = mode === 'flat'; };
+  const hold = () => { controls.touches.TWO = quiet() || innerWidth <= 900 && mode === 'design' ? -1 : THREE.TOUCH.DOLLY_PAN; controls.mouseButtons.LEFT = mode === 'flat' ? LEFT.move : LEFT.turn; controls.touches.ONE = quiet() ? -1 : mode === 'flat' ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE; controls.enableRotate = mode !== 'flat'; controls.enablePan = mode === 'flat'; };
   const setMix = (key, to, wait = 0) => { mixTween ??= {}; mixTween[key] = { from: mix[key], to, t0: performance.now() + wait, ms: 480 }; };
   const size = () => new THREE.Vector2(host.clientWidth, host.clientHeight);
 

@@ -1,8 +1,9 @@
-// VERSION v34g
+// VERSION v34h
 // product.js: the one window for adding a product, updating its design and adding a size.
 // Left: a checklist that ticks itself and says what is left. Right: only the step you are on.
 import { Friendly } from './report.js';
 import { SHAPES } from './shapes.js';
+import { follow } from './phone/back.js';
 import { LIFE, prompt, square } from './life.js';
 import { loadImage, canvas } from './artwork.js';
 import { ICON } from './icons.js';
@@ -173,5 +174,6 @@ export function startProductWindow(ask) {
   $('stepAgain').onclick = () => { if (!d || working) return; before = JSON.parse(JSON.stringify(d)); if (step === 'check') real.hide(); ask.keep('new', null); d = null; open('new'); $('againBar').inert = false; $('againBar').classList.add('on'); clearTimeout(againT); againT = setTimeout(againOff, 4000); };
   $('againUndo').onclick = () => { againOff(); if (!before) return; ask.keep('new', before); d = null; open('new'); before = null; }; box.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') close(); }; box.onclick = e => { if (e.target === box) close(); };
   $('stepEnd').onclick = () => { if (!d || quick() || leftOver().length || working) return; const mine = d, from = base; if (update() && !d.d) return close(); busyOn = null; shut?.(); shut = null; place = null; if (update()) edited(); turn++; real.hide(); step = ''; d = null; box.classList.remove('on'); box.inert = true; ask.keep(mine.key, null); ask.finish(mine, from); ask.closed(); };
+  follow(box, close);
   return { open, close, isOpen: () => !!d };
 }

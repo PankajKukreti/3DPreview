@@ -1,4 +1,4 @@
-// VERSION v34f
+// VERSION v34h
 // rail.js: the pictures on a phone, in one row. One of them is the real 3D.
 // A finger on the product turns it. A finger on the strip beside it, or on any photo, swipes to the next picture. The phone does the swipe itself.
 import { trim } from '../pictures.js';
@@ -52,7 +52,7 @@ export function makeRail($, on) {
     at = i; near(); on.seen(ids[at]);
   }, { passive: true });
 
-  rail.addEventListener('touchstart', () => { aim = -1; held = true; }, { passive: true }); for (const t of ['touchend', 'touchcancel']) rail.addEventListener(t, e => { held = !!e.touches.length; rest(); }, { passive: true });
+  rail.addEventListener('touchstart', e => { aim = -1; held = true; if (e.touches.length === 2 && !on.flat?.()) on.tap(ids[at], slides.get(ids[at])?.querySelector('.pic')); }, { passive: true }); for (const t of ['touchend', 'touchcancel']) rail.addEventListener(t, e => { held = !!e.touches.length; rest(); }, { passive: true });
 
   // The browser itself knows what the finger does, nothing is worked out while you touch.
   // On the product: it only turns. On the online store page nothing turns: the 3D is only a picture there.
@@ -61,7 +61,7 @@ export function makeRail($, on) {
   const give = () => { if (active && on.live()) on.finger(true); };
   for (const edge of ['left', 'right']) {
     const strip = el('div', { className: 'strip' });
-    strip.style.cssText = `position:absolute;top:0;bottom:0;${edge}:0;width:13%;z-index:3;touch-action:manipulation`;
+    strip.style.cssText = `position:absolute;top:0;bottom:0;${edge}:0;width:13%;z-index:3;touch-action:pan-x pan-y`;
     first.append(strip);
   }
   rail.addEventListener('contextmenu', e => e.preventDefault());

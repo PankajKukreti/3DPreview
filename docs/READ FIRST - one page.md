@@ -1,6 +1,6 @@
 # READ FIRST. One page, before every build and before every test page
 
-All points in the mistake list say one of these thirteen things. If one answer is no, correct it before he sees it.
+All points in the mistake list say one of these fourteen things. If one answer is no, correct it before he sees it.
 
 | | Question | Seen how often |
 |---|---|---|
@@ -17,6 +17,7 @@ All points in the mistake list say one of these thirteen things. If one answer i
 | 11 | **Only what he asked, and all of it?** Compare with his full list | often |
 | 12 | **Time:** shortest true time, with the minutes for each part. Never moved | often |
 | 13 | **Did he decide that the client sees this?** No version numbers, no counts, no earlier designs. If he did not decide it, it stays on Edit | new, 26 December 2026 |
+| 14 | **On a phone: does it behave like an app?** Open `PHONE IS AN APP.md` and answer its 24 questions | very often, 26 December 2026 |
 
 ## Before any screen: take the piece that exists. Never draw a new one
 

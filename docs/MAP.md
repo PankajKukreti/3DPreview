@@ -50,12 +50,12 @@
 
 | File | What it is for | Used in | Where to look (name and line) |
 |---|---|---|---|
-| `phone/back.js` | the Back button of the phone closes what is open: the menu or the large photo. | link and tool | open 2, layer 4, back 5 |
-| `phone/big.js` | a tap on the photo shows it large on a dark screen. Two fingers zoom, two taps too. Close: the cross, a swipe up or down, or Back. | link and tool | meta 5, zoomOut 6, makeBig 8, box 9, turn 10, near 12, shut 13, put 26, next 28 |
-| `phone/look.js` | only the places on a phone. Top to bottom, little space. The theme is in theme/theme.js | link and tool | PHONE 3, RAIL 43 |
+| `phone/back.js` | the Back button of the phone closes what is open: the menu or the large photo. | link and tool | open 3, layer 5, follow 7, back 8 |
+| `phone/big.js` | a tap on the photo shows it large on a dark screen. Two fingers zoom, two taps too. Close: the cross, a swipe up or down, or Back. | link and tool | first2 6, makeBig 8, box 9, turn 10, open 13, paint 14, plain 15, pair 16, begin 17, shut 18, put 37, next 39 |
+| `phone/look.js` | only the places on a phone. Top to bottom, little space. The theme is in theme/theme.js | link and tool | PHONE 3, RAIL 44 |
 | `phone/rail.js` | the pictures on a phone, in one row. One of them is the real 3D. | link and tool | el 5, makeRail 8, stage 9, rail 10, active 11, wide 16, jump 17, middle 18, rest 19, place 22, put 31, load 35, quick 43, near 47 |
 | `phone/sheet.js` | a small panel that comes up from the bottom of the phone with a few choices. A tap outside or Back closes it. | link and tool | el 3, makeSheet 4, box 5, shut 6 |
-| `phone/shell.js` | what stands around the photo on a phone: the menu behind the three lines, and the share icon. | link and tool | el 6, makeShell 9, bar 10, menu 11, shut 15, busy 24, foot 34, stay 37 |
+| `phone/shell.js` | what stands around the photo on a phone: the menu behind the three lines, and the share icon. | link and tool | el 6, makeShell 9, bar 10, menu 11, shut 15, noHover 25, busy 27, foot 37, both 38, stay 41 |
 
 ## 5. Computer only
 
@@ -81,11 +81,11 @@
 | `parts/answer.js` | Approve design or Ask for a change. Every button here really works, on your screen and on the client's. | link and tool | el 4, ANSWER 5, makeAnswer 8, pending 9, settled 10, card 11, answer 12, approve 26 |
 | `parts/background.js` | six backgrounds, the most used first. What is selected is what you see and what you download. | link and tool | el 7, PLAIN 8, light 9, icon 10, makeBackground 13, kind 14, css 15, add 16, pixel 20, pick 21, learn 22, draw 23, apply 27, tone 34 |
 | `parts/chip.js` | the one message, bottom centre: what it is about, and what is happening. It never jumps: the same message changes its words. | link and tool | el 2, makeChip 4, timer 5 |
-| `parts/compare.js` | the product beside something everybody knows, both at their true size. A hand for small packs, a person for big ones. | link and tool | HAND 7, hand 9, person 10, makeCompare 14, shown 15, sizeOf 16, draw 17, open 26, make 30, fresh 32, file 34, close 35, picture 38 |
+| `parts/compare.js` | the product beside something everybody knows, both at their true size. A hand for small packs, a person for big ones. | link and tool | HAND 7, hand 9, person 10, makeCompare 14, shown 15, sizeOf 16, draw 17, open 27, make 31, fresh 33, file 35, close 36, picture 39 |
 | `parts/downloads.js` | Download images, Download detailed PDF, and only the picture you see. Every step says which product and what is happening. | link and tool | wait 9, phone 10, makeDownloads 13, busy 14, lock 15, job 16, appleSave 28, images 32, all 44, pdf 48, one 56 |
 | `parts/feedback.js` | Send feedback opens the email of the phone or computer, with the product and its link already written. | link and tool | FEEDBACK 3, MAIL 4, makeFeedback 7 |
 | `parts/install.js` | Install app. Chrome and Edge can put the tool on the desktop with its own icon. The line shows only when that is possible. | when needed | start 3, line 5 |
-| `parts/invite.js` | Invite a friend. One link for one person, with full access. Only you see this part. | when needed | el 2, ask 3, LOOK 5, MAIL 6, start 7, name 9, box 10, shut 11, draw 12, open 21 |
+| `parts/invite.js` | Invite a friend. One link for one person, with full access. Only you see this part. | when needed | el 3, ask 4, LOOK 7, MAIL 8, start 9, name 11, box 12, shut 13, draw 14, open 23 |
 | `parts/middle.js` | the middle of the tool (small pictures, grey area, view bar, loading) for use inside a window. It is a copy of the page's own parts, driven by gallery.js. Nothing is drawn new here. | tool | HERE 9, one 11, middle 12, make 14, host 15, thumbs 16, css 20, now 22, gallery 23 |
 | `parts/oldnew.js` | the old and the new design in one picture, with a line to pull across. It gets two pictures and nothing else. | when needed | host 3, clamp 24, run 76, leave 82, mine 83 |
 | `parts/onkeyline.js` | opens the page where a picture is placed under the keyline of the open product, and gives back a file that fits. | when needed | pathOf 12, box 13, edges 16, all 17, pictureOf 22, most 23, url 28, placeOnKeyline 34, own 35, real 36, lines 37, cut 38, inside 40, at 41 |
@@ -105,12 +105,12 @@
 | `backup.js` | every product, design and picture in one file, and the way back from that file. | tool | FILES 6, makeBackup 7, ids 8, readBackup 14, info 17, putBack 20, now 21 |
 | `downloads.js` | pictures and the client PDF. File names and types are chosen here, not by the person. | link and tool | saveFile 7, clean 11, fileName 12, breathe 14, clear 16, sizeText 18 |
 | `gallery.js` | the middle of both screens. Left column: only photos of the product. Top right, small: Flat view, Keyline, Compare size. | link and tool | LIFE_IDS 14, inOrder 16, viewOf 17, el 18, makeGallery 21, stage 22, beside 23, inSight 24, thumbs 25, more 33, bar 35, mine 36, views 37, glide 38 |
-| `history.js` | version names. Add one entry at the top for every update. NEXT holds what is planned. | tool | VERSIONS 3, NEXT 55, VERSION 56 |
+| `history.js` | version names. Add one entry at the top for every update. NEXT holds what is planned. | tool | VERSIONS 3, NEXT 56, VERSION 57 |
 | `life.js` | three real-life pictures for a product. The tool writes the prompt, ChatGPT makes the picture, you add it in the product window. | link and tool | LIFE 4, SHOOT 5, LIKE 7, prompt 9, real 11, booth 12, scene 13, square 20, url 21 |
 | `materials.js` | what the pack is made of. Standard is the clean look every product starts with. | tool | MATERIALS 3, STANDARD 4, FEEL 5, applyMaterial 11, feelShader 16 |
 | `pdf.js` | the client PDF. A4 landscape: 1 the product, 2 the design on its keyline, 3 the keyline only. | tool | INK 12, longDate 13, savePdf 15, pdf 18, shape 19, text 20, stroke 27, frame 28, paper 42, cell 43, sides 53, folds 63, label 70, sheets 95 |
 | `picker.js` | the colour picker (square, rainbow strip, code). Opens for every colour box in the tool. | tool | input 3, toRgb 5, toHex 6, fromHex 7, read 8, hi 9, show 13, rgb 14, open 22, close 28, drag 30, startPicker 34 |
-| `product.js` | the one window for adding a product, updating its design and adding a size. | tool | el 13, nice 15, smallOf 16, startProductWindow 18, STEPS 20, place 21, steps 22, update 23, done 24, leftOver 25, keep 26, draw 29, next 37, head 40 |
+| `product.js` | the one window for adding a product, updating its design and adding a size. | tool | el 14, nice 16, smallOf 17, startProductWindow 19, STEPS 21, place 22, steps 23, update 24, done 25, leftOver 26, keep 27, draw 30, next 38, head 41 |
 | `products.js` | the left side. One folder per client; products and folders can be dragged into any order. | tool | el 10, OTHER 11, groupOf 12, folderOf 13, startProducts 16, soft 17, live 18, folders 19, inside 20, closeMenu 23, menu 24, dots 29, field 31, only 38 |
 | `shadow.js` | the shadow and the reflection on the table. | tool | SHADOWS 6, KIND 7, golden 10, samples 11, tableShadow 19, list 20, geo 21, slant 22, area 24, mat 25, mesh 30, strength 31, plane 32, angle 43 |
 | `studiolight.js` | the room of light around the pack (what shines and reflects on it), and the small light control in More settings. | tool | studioRoom 5, lobe 7, lights 8, lightDial 15, svg 17, show 18, turn 19, at 20 |

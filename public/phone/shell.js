@@ -1,4 +1,4 @@
-// VERSION v32b
+// VERSION v34h
 // shell.js: what stands around the photo on a phone: the menu behind the three lines, and the share icon.
 import { ICON } from '../icons.js';
 import { LOGO } from '../loader.js';
@@ -13,7 +13,7 @@ export function makeShell($, on) {
   bar.prepend(menu); bar.append(send); on.home.append(shade);
   left.prepend(el('div', { id: 'menuLogo', innerHTML: `<img src="${LOGO}" width="30" height="30" alt=""><b>Real 3D Preview</b>` }));
   const shut = () => on.home.classList.remove('menu'), isOpen = () => on.home.classList.contains('menu');
-  menu.onclick = () => { if (isOpen()) return; on.home.classList.add('menu'); layer(shut); };
+  menu.onclick = () => { if (isOpen()) return; on.home.classList.add('menu'); layer(shut); left.querySelector('[aria-current=true]')?.scrollIntoView({ block: 'nearest' }); };
   shade.onclick = () => { if (isOpen()) back(); };
   // everything in the panel that opens a page: the panel goes first, then the page comes
   left.addEventListener('click', e => {
@@ -21,6 +21,9 @@ export function makeShell($, on) {
     e.stopPropagation(); e.preventDefault(); addEventListener('popstate', () => setTimeout(() => b.click(), 40), { once: true }); back();
   }, true);
   if ($('news')) stay();
+  // a finger has no hover: what lights up under a mouse would stay lit after a tap
+  const noHover = L => { for (let i = L.cssRules.length - 1; i >= 0; i--) { const r = L.cssRules[i]; if (r.selectorText?.includes(':hover')) { const rest = r.selectorText.includes('(') ? [] : r.selectorText.split(',').filter(q => !q.includes(':hover')); if (rest.length) r.selectorText = rest.join(','); else L.deleteRule(i); } else if (r.cssRules?.length && !r.selectorText) noHover(r); } };
+  if (matchMedia('(hover:none)').matches) setTimeout(() => { for (const s of $('titleBox').getRootNode().styleSheets) try { noHover(s); } catch { } }, 0);
   let busy = false;
   send.onclick = async () => {
     if (busy) return; const url = on.link(); if (!url) return; busy = true;
@@ -32,6 +35,7 @@ export function makeShell($, on) {
   };
   // the lines at the bottom of the menu: on a phone in the menu, on a computer in the right column
   const foot = $('foot'), small = matchMedia('(max-width:900px)');
+  const both = $('screens'); if (both) { const top = both.parentElement, next = both.nextSibling, move = () => small.matches ? on.home.append(both) : top.insertBefore(both, next); move(); small.addEventListener('change', move); }
   if (foot) { const right = foot.parentElement, move = () => (small.matches ? left : right).append(foot); move(); small.addEventListener('change', move); }
   // after a refresh you are where you were. The phone's Back button closes Version history
   function stay() {

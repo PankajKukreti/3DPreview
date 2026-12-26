@@ -1,4 +1,4 @@
-// VERSION v34g
+// VERSION v34h
 // studio.js: joins the screen to the box. One product is open at a time and every change saves itself.
 import { glideIn } from './theme/glide.js';
 import { keepFresh } from './theme/fresh.js';
@@ -159,7 +159,7 @@ const toolReady = () => dispatchEvent(new Event('tool-ready'));                 
 const loaded = () => { loader.done().then(toolReady); gallery.here(); document.querySelector('.r').classList.remove('wait'); };
 const inTime = job => Promise.race([job, new Promise((_, no) => setTimeout(() => no(new Error('Opening took longer than 60 seconds. Check your internet.')), 60000))]);
 let ready = null;                                                 // the product that is fully on the screen
-const openIt = p => { shell.close(); if (p === now) return; document.documentElement.scrollTop = 0; return run('Opening ' + p.name + '…', () => openProduct(p), true); };          // on a phone the list is below the picture: go up, so the opened product is seen
+const openIt = p => { shell.close(); if (p === now) return; document.documentElement.scrollTo({ top: 0, behavior: 'smooth' }); return run('Opening ' + p.name + '…', () => openProduct(p), true); };          // on a phone the list is below the picture: go up, so the opened product is seen
 // effects you try on Edit stay on Edit. The client sees the clean look, or the one you chose with Use for client
 const CLEAN = { light: 100, lightAngle: -30, shadow: 100, shadowKind: 'none', material: 'standard', person: false }, effects = l => Object.fromEntries(Object.keys(CLEAN).map(k => [k, l[k] ?? CLEAN[k]])), clientLook = p => ({ ...CLEAN, ...p.clientLook }), lookOf = p => ({ ...p.look, ...clientLook(p) }), same = (a, b) => Object.keys(CLEAN).every(k => a[k] === b[k]), trying = p => !same(effects(p.look), clientLook(p));
 function fillTry() { const a = !same(effects(now.look), CLEAN), b = trying(now); $('tryLook').classList.toggle('hide', !a && !b); $('lookReset').hidden = !a; $('lookUse').hidden = !b; $('lookUse').textContent = a ? 'Use for client' : 'Reset for client too'; }
@@ -265,6 +265,8 @@ let want = false, moving = false; const pressed = () => { $('edit').setAttribute
 async function screen(client) {
   if (!now || !card) return; want = client; pressed(); if (moving) return; moving = true; const soft = on => document.body.classList.toggle('turning', on);
   try { while (want !== seeing) { soft(true); await pause(170); swap(want); await pause(60); soft(false); await pause(200); } } finally { soft(false); moving = false; }
+  // you see at once where you are, and on Edit what to tap
+  if (innerWidth <= 900) document.documentElement.scrollTo({ top: 0, behavior: 'smooth' }); if (!client) $('update').animate([{}, { background: '#f5dc8c' }, {}, { background: '#f5dc8c' }, {}], { duration: 1800, delay: 250, easing: 'ease-in-out' });
 }
 function swap(client) {
   undoOff(); seeing = client; document.body.classList.toggle('seeing', seeing); backdrop.reset(); shop.fresh(); $('title').title = seeing ? now.name : now.name + '. Click to rename'; $('toolSide').hidden = seeing; $('clientSide').hidden = $('answerSide').hidden = $('toEdit').hidden = !seeing;
@@ -381,5 +383,6 @@ function empty() {
   toolReady(); loader.off(); document.querySelector('.r').classList.remove('wait'); document.body.classList.add('nothing'); $('title').textContent = 'Welcome'; const b = el('button', { className: 'btn dark', textContent: 'Bring back from a backup', onclick: () => $('restoreFile').click() }), c = el('button', { className: 'btn', textContent: 'Add product', onclick: () => $('add').click() });
   $('mid').append(el('div', { id: 'empty' }, el('h2', { textContent: 'No products yet' }), b, c)); const t = setInterval(() => { if (now && now === ready) { clearInterval(t); document.body.classList.remove('nothing'); $('empty').remove(); share.start(); } }, 300);
 }
-$('signOut').onclick = async () => { if (dirty.size) await flush(); if (!await window.signOut()) say('No internet, so you are still signed in. Please try again.'); };
+let sureOut = 0; $('signOut').onclick = async () => {
+  const word = $('signOut').lastElementChild; if (innerWidth <= 900 && !sureOut) { word.textContent = 'Tap again to sign out'; sureOut = setTimeout(() => { sureOut = 0; word.textContent = 'Sign out'; }, 4000); return; } if (dirty.size) await flush(); if (!await window.signOut()) say('No internet, so you are still signed in. Please try again.'); };
 loading(); run('Loading your products…', start, true);

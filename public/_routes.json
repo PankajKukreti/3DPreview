@@ -6,6 +6,9 @@
  "exclude": [
   "/",
   "/app.webmanifest",
+  "/alone.js",
+  "/new-product.txt",
+  "/kinds.js",
   "/artwork.js",
   "/backgrounds.js",
   "/booth.js",
@@ -18,6 +21,8 @@
   "/gallery.js",
   "/icon-192-v2.png",
   "/icon-192-v3.png",
+  "/icon-192-v4.png",
+  "/icon-512-v4.png",
   "/icon-512-v3.png",
   "/icon-512-v2.png",
   "/icon-phone-192.png",
@@ -66,7 +71,9 @@
   "/parts/downloads.js",
   "/parts/feedback.js",
   "/parts/install.js",
+  "/parts/oldnew.js",
   "/parts/onlinestore.js",
+  "/parts/row.js",
   "/parts/waiting.js"
  ]
 }

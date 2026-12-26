@@ -1,4 +1,4 @@
-// VERSION v34g
+// VERSION v34h
 // about.js: what the product is, its sizes, the date and who designed it.
 import { ICON } from '../icons.js';
 import { fullName } from '../sides.js';
@@ -16,7 +16,7 @@ export function makeAbout($, give) {
   $('older').onclick = e => give.oldNew(e.currentTarget);
   return {
     fill() {
-      const p = give.product(); if (!p) return; $('olderPart').hidden = !give.older?.(); $('aboutName').textContent = 'About this ' + thing(give.shape(p)); $('copySize').hidden = !give.size(p); $('fresh').hidden = !p.whatChanged; $('fresh').lastElementChild.textContent = p.whatChanged || ''; const size = give.size(p) ? sizes(p) : [], full = size.shift();
+      const p = give.product(); if (!p) return; $('olderPart').hidden = !give.older?.(); $('aboutName').textContent = 'About this ' + thing(give.shape(p)); $('copySize').hidden = !give.size(p); $('fresh').hidden = !p.whatChanged || !give.older?.(); $('fresh').lastElementChild.textContent = p.whatChanged || ''; const size = give.size(p) ? sizes(p) : [], full = size.shift();
       $('about').replaceChildren(...[[full, ['Type', give.kind(p)]], size, [['Updated', longDate(give.date(p))], ['Design by', give.designer()]]].map(g => g.filter(q => q?.[1])).filter(g => g.length).flatMap((g, n) => g.flatMap(([a, b], i) => { const c = (n && !i ? 'cut' : '') + (a === 'Full size' ? ' full' : ''); return [el('dt', { textContent: a, className: c }), el('dd', { textContent: b, className: c })]; })));
     },
   };
