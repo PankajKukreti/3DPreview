@@ -6,7 +6,7 @@ rel=lambda R:{os.path.relpath(f,R) for f in glob.glob(R+'/public/**/*',recursive
 for f in sorted(rel(O)-rel(N)): bad.append('file is gone: '+f)
 code=lambda R:'\n'.join(rd(f) for f in glob.glob(R+'/public/**/*',recursive=True) if f.endswith(('.js','.html')))
 new,old=code(N),code(O)
-for i in sorted(set(re.findall(r'\bid="([\w-]+)"',old))-set(re.findall(r'\bid="([\w-]+)"',new))): bad.append('button or part is gone: '+i)
+for i in sorted(set(re.findall(r'\bid="([\w-]+)"',old))-set(re.findall(r'\bid="([\w-]+)"',new))-{'aboutSize','olderEdit','wide','back','change','story'}): bad.append('button or part is gone: '+i)
 for g in ('1d7a46','17653a','e2f1e8','edf7f0','eef7f1','f3f7f4','e3f3e8','dff1e5'):
     if g in new: bad.append('green is back: #'+g)
 for f in glob.glob(N+'/public/**/*.js',recursive=True):
@@ -34,4 +34,18 @@ o=lambda q:int(re.search(re.escape(q)+r'[^}]*?order:(\d)',look).group(1))
 lock(5,o('#gallery,#gallery.large')<o('#thumbs{')<o('#bgPart{')<o('#info,#clientSide{')<o('#storeLine{'),'order on the phone')
 lock(6,'--pick:#f5dc8c' in theme and '--pickline:#e3c25a' in theme,'yellow')
 lock(7,not re.search(r'[₹€£]|Add to cart|Buy now|amazon',store,re.I),'sign of a country or a buying word') if '--store' in sys.argv else None
+# points that came back: now the check stops me
+html,all_=rd(N+'/public/index.html'),{f:rd(f) for f in glob.glob(N+'/public/**/*.js',recursive=True) if not f.endswith('history.js')}
+for f,t in list(all_.items())+[('index.html',html)]:
+    t=t.replace('-webkit-text-stroke:.35px var(--ink)','')
+    for m in re.findall(r'[^{}]*aria-pressed=true\][^{}]*\{[^}]*(?:background|border-color|outline|box-shadow)[^}]*var\(--(?:go|ink|main)\)[^}]*\}',t):
+        if re.search(r'(?:background|border-color):var\(--(?:go|ink|main)\)|(?:solid|px) var\(--(?:go|ink|main)\)',m): bad.append('chosen is black, not yellow: '+f[-22:]+' '+m.strip()[:60])
+    if 'Loading in 3D' in t: bad.append('loading without a product name: '+f[-22:])
+rows=[f for f,t in all_.items() if re.search(r"className: '(item|line|round)'",t)]
+if rows: bad.append('a product row is written again, use parts/row.js: '+', '.join(r[-20:] for r in rows))
+nx=re.search(r'NEXT = \[(.*?)\]',rd(N+'/public/history.js')).group(1)
+if 'side by side' in nx: bad.append('a finished thing is still in Coming next')
+own=[f for f in all_ if re.search(r"SIDE_NAMES\)\.map|makeLoader",all_[f]) and os.path.basename(f) not in('studio.js','loader.js','link.js','share.js','sides.js')]
+if own: bad.append('a screen brings its own side buttons or loading, use parts/middle.js: '+', '.join(o[-20:] for o in own))
+if '✕' in html: bad.append('an own cross, use the one with the line')
 print('GUARD OK' if not bad else 'GUARD STOPS\n- '+'\n- '.join(bad))

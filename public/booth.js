@@ -1,3 +1,4 @@
+// VERSION v34f
 // booth.js: the promotion booth (counter, two poles, header) with a person beside it and height lines.
 // Sizes are in inches from the reference drawing, turned into 3D units with U.
 import * as THREE from 'three';
@@ -98,3 +99,10 @@ export function makeBooth({ artShader, redMat, scene }) {
   shape(0);
   return { root, mats, outer: mats.front, skins: [mats.header, mats.left, mats.right, white], bounds, shape, outline: () => rolled < .5 ? [...block] : Array.from(faces[2].g.attributes.position.array.slice(0, 9)), mix, face, extras, reach: () => withPerson && rolled < .5 ? (half + 26) * U : 0, wide: (W / 2 + D + 4) * U, head: .25 };
 }
+// what the tool needs to know about this product: its keyline page, the design area and its size
+// the booth's flat sheet: header above, then left side, front and right side in a row. 72 points = 1 inch, 3 inch margin
+export const SHAPE = {
+  name: 'Promotion booth', noun: 'Booth', group: 'booth', unit: 'in', page: { w: 4896, h: 3744 }, area: { x: 216, y: 216, w: 4464, h: 3312 }, scale: 1.6, units: 2.48, flat: p => boothPanels(p.booth),
+  panels: SLOTS.map(([id, , x, y, w, h]) => { const a = 216 + x * 72, b = 216 + y * 72; return { id, pts: [[a, b], [a + w * 72, b], [a + w * 72, b + h * 72], [a, b + h * 72]], art: 1 }; }), size: (_, p) => { const s = { ...BOOTH, ...p?.booth }; return { w: s.w, d: s.d, h: s.h, top: s.d }; },
+};
+export const make = makeBooth;

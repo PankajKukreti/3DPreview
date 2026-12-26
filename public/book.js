@@ -1,4 +1,4 @@
-// VERSION v33
+// VERSION v34f
 // book.js: a closed paperback. One cover goes round it: back, spine, front. The other three sides are plain paper edges. There are no inside pages.
 // Sizes are in millimetres and turned into 3D units with U.
 import * as THREE from 'three';
@@ -51,3 +51,10 @@ export function makeBook({ artShader, redMat }) {
   function mix(m) { const o = Math.max(0, 1 - (Number.isNaN(rolled) ? 0 : rolled) * 9); paperBlock.visible = o > .01; pages.opacity = o; pages.transparent = o < .999; pages.depthWrite = o > .95; pages.map = m.white > .5 ? null : map; if (pages.userData.plain !== m.white > .5) { pages.userData.plain = m.white > .5; pages.needsUpdate = true; } pages.color.copy(INK).lerp(PLAIN, m.white); cover.receiveShadow = m.white <= .001; red.visible = m.lines > .01; names.visible = m.labels > .01; names.children.forEach(n => { n.material.opacity = m.labels; }); }
   shape(0); return { root, outer, skins: [], bounds, shape, outline, mix, wide: 1.6, head: .3 };
 }
+// what the tool needs to know about this product: its keyline page, the design area and its size
+// the book's cover, laid flat: back, spine, front. 72 points = 1 inch
+export const SHAPE = {
+  name: 'Paperback book', noun: 'Book', unit: 'in', page: { w: 834.264, h: 560.88 }, area: { x: 0, y: 0, w: 834.264, h: 560.88 }, scale: 4.1667,
+  panels: [{ id: 'wrap', pts: [[0, 0], [834.264, 0], [834.264, 560.88], [0, 560.88]], art: 1 }], label: { ...BOOK_LABEL, panels: BOOK_PANELS }, size: () => ({ ...BOOK, top: BOOK.d }),
+};
+export const make = makeBook;

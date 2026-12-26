@@ -1,3 +1,4 @@
+// VERSION v34f
 // bottle.js: the handle bottle (1 kg). The body is shaped from photos, the label from its keyline.
 // Millimetres, turned into 3D units with U. x: left edge to handle, y: up, z: front.
 import * as THREE from 'three';
@@ -119,3 +120,9 @@ export function makeBottle({ artShader, redMat, scene }) {
   shape(0);
   return { root, outer, skins: [skin], bounds, shape, outline, mix, wide: 1.5, head: .28 };
 }
+// what the tool needs to know about this product: its keyline page, the design area and its size
+export const SHAPE = {
+  name: 'Handle bottle', noun: 'Bottle', page: { w: 817.66, h: 453.54 }, area: { x: 67.1, y: 47.56, w: 711.5, h: 368.5 }, scale: 11.4,
+  panels: [{ id: 'wrap', pts: [[67.1, 47.56], [778.6, 47.56], [778.6, 416.06], [67.1, 416.06]], art: 1 }], label: { w: 251, h: 130, panels: BOTTLE_PANELS }, size: () => ({ w: 138, d: 74, h: 218, top: 74 }),
+};
+export const make = makeBottle;

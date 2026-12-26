@@ -1,4 +1,4 @@
-// VERSION v33e
+// VERSION v34f
 // drum.js: the 18 litre paint drum. One design goes round a steel body with a raised ring; flower lid, base and handle are metal.
 // Sizes are in millimetres and turned into 3D units with U. Real 18 litre drum: 297 mm at the top, 275 mm at the base, 370 mm high.
 import * as THREE from 'three';
@@ -105,5 +105,11 @@ export function makeDrum({ artShader, redMat, scene }) {
     const o = Math.max(0, 1 - (Number.isNaN(rolled) ? 0 : rolled) * 7); metal.visible = o > .01; for (const x of metals) { x.opacity = o; x.transparent = o < .999; x.depthWrite = o > .95; x.envMapIntensity = .92 * look.light / 100; }
     for (const q of halves) q.o.receiveShadow = m.white <= .001; bow.visible = look.cap; lidMat.color.set(look.capColour).lerp(PLAIN, m.white).multiplyScalar(1.16);  red.visible = m.lines > .01; names.visible = m.labels > .01; names.children.forEach(q => { q.material.opacity = m.labels; });
   }
-  shape(0); return { root, outer, two: halves.map(q => q.m), skins: [halves[1].m], bounds, shape, marks, outline, mix, wide: 4.8, head: .6 };
+  shape(0); return { root, outer, two: halves.map(q => q.m), skins: [halves[1].m], bounds, shape, marks, outline, mix, face() { }, extras: () => bow.visible && !(rolled > .5) ? pts.flatMap(p => [p.x, p.y + root.position.y, p.z]) : [], wide: 4.8, head: .6 };
 }
+// what the tool needs to know about this product: its keyline page, the design area and its size
+export const SHAPE = {
+  name: 'Paint drum 18 L', noun: 'Drum', page: { w: 2809.63, h: 1203.82 }, area: { x: DRUM_KEY.x, y: DRUM_KEY.y, w: DRUM_KEY.w, h: DRUM_KEY.h }, scale: 4,
+  panels: [{ id: 'wrap', pts: (({ x, y, w, h }) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]])(DRUM_KEY), art: 1 }], label: { ...DRUM_LABEL, panels: DRUM_PANELS }, size: () => ({ ...DRUM, top: DRUM.d }),
+};
+export const make = makeDrum;

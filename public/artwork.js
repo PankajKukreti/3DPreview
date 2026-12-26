@@ -1,7 +1,9 @@
+// VERSION v34f
 // artwork.js: reads a design file and cuts it into panels along the keyline.
 import { rectOf } from './panels.js';
 import { SHAPES, shapeFor, fits } from './shapes.js';
-import { BOOTH, SLOTS, boothPanels } from './booth.js';
+import { kind } from './kinds.js';
+const { BOOTH, SLOTS, boothPanels } = kind('booth');
 let boothSize = null;                                                // the size of the open booth, while its new design is read
 import { Friendly } from './report.js';
 import { namesPicture } from './names.js';
@@ -22,7 +24,7 @@ function pick(w, h, want) {
     if (Math.abs(w / h / ((a + 6) / (b + 6)) - 1) < .01) return { key: 'booth', ...SHAPES.booth, page: { w: (a + 6) * 72, h: (b + 6) * 72 }, area: { x: 216, y: 216, w: a * 72, h: b * 72 }, scale: 1.6 };
   }
   const key = want && fits(want, w, h) ? want : shapeFor(w, h);
-  if (!key || (want && key !== want && !shapeFor(w, h))) throw new Friendly(want ? `This file does not have the size of the ${SHAPES[want].name.toLowerCase()} keyline page. Export the full page of the keyline, not only the product or one side.` : 'This file does not match any keyline here. Export the full page of the keyline.');
+  if (!key || (want && key !== want && !shapeFor(w, h))) throw Object.assign(new Friendly(want ? `This file does not have the size of the ${SHAPES[want].name.toLowerCase()} keyline page. Export the full page of the keyline, not only the product or one side.` : 'This file does not match any keyline here. Export the full page of the keyline.'), { size: true });
   if (want && key !== want) throw Object.assign(new Friendly(`This design fits the ${SHAPES[key].name.toLowerCase()}, not the ${SHAPES[want].name.toLowerCase()}.`), { shape: key });
   return { key, ...SHAPES[key] };
 }

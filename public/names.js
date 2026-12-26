@@ -1,9 +1,10 @@
-// VERSION v33e
+// VERSION v34f
 // names.js: the names of the panels, printed on the product in Keyline only. One list for every screen and file.
 import { SHAPES } from './shapes.js';
 import { rectOf, BOX } from './panels.js';
 import { marksOf, drawMarks } from './marks.js';
-import { boothPanels } from './booth.js';
+import { kind } from './kinds.js';
+const { boothPanels } = kind('booth');
 const BOX_NAMES = { front: 'Front panel', back: 'Back panel', left: 'Left side panel', right: 'Right side panel', top: 'Top panel' };
 const tidy = n => Math.round(n * 10) / 10;
 export function namesOn(shape, id, { width = 0, booth } = {}) {   // the texts for one printed part: name, size, and where they stand (0 to 1)

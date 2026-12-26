@@ -1,4 +1,4 @@
-// VERSION v33e
+// VERSION v34f
 // settings.js: More settings on Edit. Product, light and shadow, picture and PDF. Backup is in studio.js.
 import { wrap, nameParts } from '../artwork.js';
 import { sizeText } from '../downloads.js';
@@ -7,7 +7,8 @@ import { folderOf } from '../products.js';
 import { lightDial } from '../studiolight.js';
 import { SHADOWS } from '../shadow.js';
 import { MATERIALS } from '../materials.js';
-import { BOOTH as BOOTH_SIZE } from '../booth.js';
+import { kind } from '../kinds.js';
+const BOOTH_SIZE = kind('booth').BOOTH;
 const $ = id => document.getElementById(id), copy = o => structuredClone(o);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const press = (box, on) => { for (const b of $(box).querySelectorAll('button')) b.setAttribute('aria-pressed', b === on); };
@@ -18,7 +19,7 @@ export function startSettings(on) {
 const number = (id, job, picture = true, name) => { $(id).onchange = e => { const i = e.target, lo = i.min === '' ? -5000 : +i.min, hi = i.max === '' ? 5000 : +i.max; if (i.value === '' || !isFinite(+i.value)) return fill(); i.value = Math.min(hi, Math.max(lo, +i.value)); if (job) change(() => job(+i.value), picture, name); }; };
 for (const id of ['light', 'shadow']) number(id, n => { on.now().look[id] = n; on.viewer().setLook({ [id]: n }); }, true, id === 'light' ? 'Light changed' : 'Shadow changed');
 $('capColour').oninput = e => change(() => { on.now().look.capColour = e.target.value; on.viewer().setLook({ capColour: e.target.value }); }, true, 'Cap colour changed');
-$('base').oninput = e => { change(() => { on.now().look.base = e.target.value; on.viewer().setLook({ base: e.target.value }); }, true, 'Base colour changed'); clearTimeout(number.t); number.t = setTimeout(() => wrap(on.viewer(), shapeOf(on.now()), on.sheet(), on.now().adjust, on.now().look.base), 250); };
+$('base').oninput = e => { change(() => { on.now().look.base = e.target.value; on.viewer().setLook({ base: e.target.value }); }, true, 'Base colour changed'); clearTimeout(number.t); number.t = setTimeout(() => wrap(on.viewer(), on.shape(), on.sheet(), on.now().adjust, on.now().look.base), 250); };
 for (const k of ['w', 'd', 'h', 'c']) $('booth_' + k).onchange = e => {     // the booth's real size
   const s = { ...BOOTH_SIZE, ...on.now().booth }, v = Math.round(+e.target.value * 10) / 10; if (!v || on.busy()) return fill(); s[k] = Math.min(+e.target.max, Math.max(+e.target.min, v)); if (k === 'w') s.hw = Math.max(10, s.w - 2); s.h = Math.max(s.h, s.c + s.hh + 8);
   run('Changing the size…', async () => { change(() => { on.now().booth = s; }, true, 'Size changed'); await show(); });
@@ -29,7 +30,7 @@ $('cap').onchange = e => change(() => { on.now().look.cap = e.target.checked; on
 $('opens').onchange = e => { change(() => { on.now().look.opens = e.target.checked; }, false, ''); if (!on.now().look.opens && on.now().look.pose === 'open') on.setPose('closed'); on.fillPose(); };
 number('fold', n => { on.now().look.pose = n === 100 ? 'closed' : 'part'; on.now().look.fold = n; on.press3d(); on.viewer().setFold(n); on.fillPose(); }, false, 'Fold changed');
 const MM = 25.4 / 72;                                             // the design is measured in points inside, in mm on the screen
-for (const id of ['dx', 'dy', 'scale']) number(id, n => { on.now().adjust[id] = id === 'scale' ? n : n / MM; wrap(on.viewer(), shapeOf(on.now()), on.sheet(), on.now().adjust, on.now().look.base); }, true, id === 'scale' ? 'Design size changed' : 'Design moved');
+for (const id of ['dx', 'dy', 'scale']) number(id, n => { on.now().adjust[id] = id === 'scale' ? n : n / MM; wrap(on.viewer(), on.shape(), on.sheet(), on.now().adjust, on.now().look.base); }, true, id === 'scale' ? 'Design size changed' : 'Design moved');
 number('size');
 for (const [id, name] of SHADOWS) { const b = el('button', { textContent: name, onclick: () => { change(() => { on.now().look.shadowKind = id; on.viewer().setLook({ shadowKind: id }); on.viewer().centre(); }, true, 'Shadow changed'); fillShadow(); } }); b.dataset.s = id; $('shadows').append(b); }
 const dial = lightDial($('dial'), a => change(() => { on.now().look.lightAngle = a; on.viewer().setLook({ lightAngle: a }); }, true, 'Light moved'));

@@ -1,3 +1,4 @@
+// VERSION v34f
 // can.js: the metal can. One label wraps round soft corners; rims, lid, handle and cap are metal.
 // Sizes are in millimetres and turned into 3D units with U.
 import * as THREE from 'three';
@@ -100,3 +101,9 @@ export function makeCan({ artShader, redMat, grain, scene }) {
   shape(0);
   return { root, outer, skins: [], bounds, shape, outline, mix, wide: 2.85, head: .5 };
 }
+// what the tool needs to know about this product: its keyline page, the design area and its size
+export const SHAPE = {
+  name: 'Metal can', noun: 'Can', page: { w: 1827.57, h: 1017.98 }, area: { x: 170.72, y: 127.12, w: 1519.38, h: 708.66 }, scale: 5.35,
+  panels: [{ id: 'wrap', pts: [[170.72, 127.12], [1690.1, 127.12], [1690.1, 835.78], [170.72, 835.78]], art: 1 }], label: { w: 536, h: 250, panels: CAN_PANELS }, size: () => ({ w: 166, d: 102, h: 250, top: 102 }),
+};
+export const make = makeCan;

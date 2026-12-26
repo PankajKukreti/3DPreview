@@ -1,18 +1,14 @@
-// VERSION v32c
+// VERSION v34f
 // compare.js: the product beside something everybody knows, both at their true size. A hand for small packs, a person for big ones.
-import { PERSON_HALF } from '../booth.js';
+import { kind } from '../kinds.js';
+import { trim } from '../pictures.js';
+const { PERSON_HALF } = kind('booth');
 import { fullName } from '../sides.js';
 const HAND = 190, PERSON = 1700, LINE = 'fill="#f6f7f6" stroke="#4a544e" stroke-width="2" vector-effect="non-scaling-stroke"';                     // millimetres
 // both stand on the ground line at 0 and go up. 1 unit = 1 mm
 const hand = () => `<path transform="translate(0 -190)" ${LINE} stroke-linejoin="round" d="M29 190C29 176 22 164 19 148C16 131 13 117 11 104L1 61C-1 48 11 45 14 57L25 98C26 103 30 103 30 98L25 22C24 9 39 8 41 20L48 90C49 95 53 95 53 90L52 9C52 -3 68 -3 68 9L70 90C70 95 74 95 75 90L83 26C85 14 99 15 98 28L94 90C93 105 95 118 98 127C100 132 104 130 107 126C114 116 122 110 134 103C146 96 155 106 147 113C137 123 131 136 122 148C111 162 94 172 92 190Z"/>`;
 const person = () => { const h = PERSON_HALF, all = [...h, ...[...h].reverse().map(([x, y]) => [-x, y])]; let d = `M${all[0]}`; all.forEach((_, i) => { const a = all[(i + 1) % all.length], b = all[(i + 2) % all.length]; d += `Q${a} ${(a[0] + b[0]) / 2},${(a[1] + b[1]) / 2}`; }); return `<g transform="translate(320 -1700) scale(10)"><path d="${d}Z" ${LINE}/><ellipse cy="11.6" rx="8.4" ry="11.6" ${LINE}/></g>`; };
 
-// only the product itself, with nothing empty round it
-export function trim(img) {
-  const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, k = Math.min(1, 1400 / w), c = Object.assign(document.createElement('canvas'), { width: Math.round(w * k), height: Math.round(h * k) }), g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, c.width, c.height);
-  const d = g.getImageData(0, 0, c.width, c.height).data; let a = c.width, b = 0, t = c.height, e = 0; for (let i = 3, n = 0; i < d.length; i += 4, n++) if (d[i] > 190) { const x = n % c.width, y = (n / c.width) | 0; if (x < a) a = x; if (x > b) b = x; if (y < t) t = y; if (y > e) e = y; }
-  if (b <= a || e <= t) return null; const o = Object.assign(document.createElement('canvas'), { width: b - a + 1, height: e - t + 1 }); o.getContext('2d').drawImage(c, -a, -t); return o;
-}
 
 // on = { product(), size() in words, front() the picture from the front, person() true when a person is already in that picture, say(text) }
 export function makeCompare($, on) {

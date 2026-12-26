@@ -1,14 +1,14 @@
+// VERSION v34b
 // products.js: the left side. One folder per client; products and folders can be dragged into any order.
 import { shapeOf } from './shapes.js';
 import { sizeText } from './downloads.js';
-import { ICON } from './icons.js';
-import { intoView } from './words.js';
 import { fullName } from './sides.js';
 import { isOn } from './parts.js';
+import { productRow } from './parts/row.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-const OTHER = 'Other products', PLAIN = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"/%3E';
+const OTHER = 'Other products';
 const groupOf = p => shapeOf(p).group === 'booth' ? 'Booths' : 'Products';          // sorted by itself inside every folder
 export const folderOf = p => p.company?.trim() || OTHER;
 
@@ -56,7 +56,7 @@ export function startProducts(ask) {
   function row(p) {
     const all = mates(p), many = all.length > 1, now = ask.now(), on = all.includes(now), shown = on ? now : p, says = told(all), li = el('li', { className: 'card' + (on ? ' on' : '') + says }); li.dataset.id = shown.id;
     if (renaming === p) { li.append(field(p.name, 'Product name', v => ask.rename(p, v))); return [li]; }
-    const b = el('button', { className: 'item', title: WORDS[says] || (only() ? '' : 'Double-click to rename, drag to change the order'), onclick: () => { if (!on) ask.open(p); }, ondblclick: () => rename(p) }, el('img', { src: shown.thumb || PLAIN, alt: '', draggable: false }), el('span', {}, el('b', { textContent: p.name }), ...(many ? [all.length + ' variants'] : [shapeOf(p).name, sizeText(p)]).filter(Boolean).map(t => el('small', { textContent: t })))); if (on) b.setAttribute('aria-current', 'true');
+    const b = productRow({ src: shown.thumb || `shape-${p.shape || 'box'}.jpg`, name: p.name, lines: many ? [all.length + ' variants'] : [shapeOf(p).name, sizeText(p)], title: WORDS[says], open: () => { if (!on) ask.open(p); }, on }); b.ondblclick = () => rename(p);
     const d = dots(p.name, () => [['Rename', () => { renaming = p; draw(); }], ['Make a copy', () => ask.copyOf(p)], ...(leads(live()).length > 1 ? [[many ? 'Delete with all variants' : 'Delete', () => ask.remove(p), 1]] : [])]);
     li.append(b); if (!only()) { li.append(d); dragged(li, p); } landing(li, x => x.id && groupOf(x) === groupOf(p) && folderOf(x) === folderOf(p), (x, below) => place(x, p, below)); if (!on || (only() && !many)) return [li];
     const kids = el('li', { className: 'sizes' + says }, ...(many ? all : []).flatMap(q => {
@@ -64,22 +64,16 @@ export function startProducts(ask) {
       const s = el('button', { textContent: q.variant, title: only() ? '' : 'Double-click to rename', onclick: () => { if (q !== ask.now()) ask.open(q); }, ondblclick: () => rename(q.id) }); s.setAttribute('aria-pressed', q === now); return s; }), ...(only() ? [] : [el('button', { className: 'plus', textContent: '+ Add variant', onclick: () => ask.addSize(shown) })]), ...(many && !only() ? [dots('this variant', () => [['Rename this variant', () => { renaming = shown.id; draw(); }], ['Delete this variant', () => ask.remove(shown, true), 1]])] : []));
     return [li, kids];
   }
-  // the client page: only small round pictures, a thin line between clients. The name shows when you point at one
-  const wideRow = () => { const b = el('button', { className: 'wideGo', innerHTML: ICON.more }), say = () => { const on = document.body.classList.contains('wide'); b.setAttribute('aria-expanded', on); b.title = on ? 'Show only pictures' : 'Show full names'; b.setAttribute('aria-label', b.title); }; b.onclick = () => { document.body.classList.toggle('wide'); say(); }; say(); return el('li', { className: 'wideRow' }, b); };
-  function circles() {
-    const now = ask.now(); $('list').replaceChildren(wideRow(), ...folders().flatMap((f, n) => [...(n ? [el('li', { className: 'between' })] : []), ...inside(f).map(p => {
-      const says = told([p]), b = el('button', { className: 'round' + says, title: [fullName(p), f, WORDS[says]].filter(Boolean).join(' · '), onclick: () => p !== ask.now() && ask.open(p) }, el('img', { src: p.thumb || PLAIN, alt: '', draggable: false }), el('span', {}, fullName(p), el('small', { textContent: f }))); b.dataset.id = p.id; b.setAttribute('aria-label', b.title); if (p === now) b.setAttribute('aria-current', 'true'); return el('li', {}, b); })])); intoView($('list').querySelector('[aria-current]'));
-  }
   // on a phone: the client as a heading, one line for each product. The three dots stand only at the open one, on Edit
   function lines() {
     const now = ask.now(); $('list').replaceChildren(...folders().flatMap(f => [el('li', { className: 'head2', textContent: f }), ...inside(f).map(p => {
       const li = el('li'), many = mates(p).length > 1; if (renaming === p) { li.append(field(p.name, 'Product name', v => ask.rename(p, v))); return li; }
-      const b = el('button', { className: 'line', onclick: () => ask.open(p) }, el('img', { src: p.thumb || PLAIN, alt: '' }), el('span', { textContent: fullName(p) })); b.dataset.id = p.id; li.append(b);
+      const b = productRow({ look: 'line', src: p.thumb || `shape-${p.shape || 'box'}.jpg`, name: fullName(p), open: () => ask.open(p) }); b.dataset.id = p.id; li.append(b);
       if (p === now) { b.setAttribute('aria-current', 'true'); if (!only()) li.append(dots(p.name, () => [['Rename', () => { renaming = p; draw(); }], ['Add variant', () => ask.addSize(p)], ['Make a copy', () => ask.copyOf(p)], ...(leads(live()).length > 1 ? [[many ? 'Delete with all variants' : 'Delete', () => ask.remove(p), 1]] : [])])); } return li; })]));
   }
   matchMedia('(max-width:900px)').addEventListener('change', () => draw());
   function draw() {
-    if (dragging || !ask.now()) return; if (innerWidth <= 900) return lines(); if (only()) return circles(); const all = folders(), gone = ask.products().filter(p => p.deleted); opened ??= folderOf(ask.now());
+    if (dragging || !ask.now()) return; if (innerWidth <= 900) return lines(); const all = folders(), gone = ask.products().filter(p => p.deleted); opened ??= folderOf(ask.now());
     $('list').replaceChildren(...all.map(f => {
       const items = inside(f), open = f === opened, box = el('li', { className: 'folder' + (open ? ' open' : told(items) === ' no' ? ' no' : '') });
       if (renaming === f) box.append(field(f, 'Folder name', v => { const list = all.map(q => q === f ? v : q); items.forEach(p => ask.edit(p, () => { p.company = v; })); opened = v; ask.setOrder(list); }));

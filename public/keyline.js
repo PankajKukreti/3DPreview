@@ -1,13 +1,10 @@
-// VERSION v33e
+// VERSION v34f
 // keyline.js: the keyline file for Illustrator. Red lines, panel names, no-print areas and the photo are separate named groups.
 // Every group here is left out again when the finished design is imported.
 import { PANELS, CAP, keyLines, rectOf } from './panels.js';
-import { CAN_PANELS } from './can.js';
-import { BOTTLE_PANELS, OUTLINE } from './bottle.js';
-import { BOOK_PANELS } from './book.js';
-import { DRUM_PANELS, DRUM_KEY } from './drum.js';
+import { kind } from './kinds.js';
+const { CAN_PANELS } = kind('can'), { BOTTLE_PANELS, OUTLINE } = kind('bottle'), { BOOK_PANELS } = kind('book'), { DRUM_PANELS, DRUM_KEY } = kind('drum'), { boothPanels } = kind('booth');
 import { marksOf, wordsFor } from './marks.js';
-import { boothPanels } from './booth.js';
 import { shapeOf } from './shapes.js';
 
 const esc = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`);

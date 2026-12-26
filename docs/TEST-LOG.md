@@ -27,3 +27,15 @@
 **v33d, 26 Dec 2026, later:** design at 100 percent, label boxes, handle, bump and logo on the keyline. Seen once: Keyline, Flat view, PDF pages 2 and 3, keyline file. Not tested: a client link, a real phone.
 
 **v33e, 26 Dec 2026:** the finished drum, the same as the test page he approved. New small picture in Add product.
+
+**v34, 26 Dec 2026:** opened once on a simulated computer and phone. Seen: one opening screen, a photo placed on the can and shown in 3D, keyline page for box, can, bottle, booth, book and drum, old and new design with Show changes, endless row forwards and backwards, swipe in full screen, whole handle in Top view, Upload ZIP of a product that is already there. Not tested: a real phone, the store page on a phone, a client link with old and new, SVG or PDF of another size, the installed app updating itself, Chrome with the new icon.
+
+**v34a, 26 Dec 2026:** every changed screen looked at once with the four questions, simulated computer and phone. Seen: product list on Edit, Client page, phone and client link, Share window on both, Before and after with its movement, keyline page, More settings, loading with the name, colour box dragged (70 px left, 60 px down, exactly the same as the hand). Not tested: a real phone, Before and after on a phone, a real client link, the installed app.
+
+**v34b, 26 Dec 2026:** seen once on a simulated computer: Product open and closed, Picture and PDF, store page sharp. Not tested: a real phone.
+
+**v34c, 26 Dec 2026:** the whole update done once on a simulated computer and phone: image on the keyline, 3D, back to the keyline (zoom kept), Before and after, Update to Version 3. Add product with a known shape: goes directly to Flat design. Not tested: a real phone, SVG or PDF of another size, a real client link.
+
+**v34d, 26 Dec 2026:** whole update done once on a simulated computer and phone, watched 10 times a second: no empty moment. Seen: the shared middle in the window, Keyline there, Before and after, Version 3. Not tested: a real phone, Invite a friend, the other-tab window, a real client link.
+
+**v34f, 26 Dec 2026:** 16 files broken on purpose, one after the other: the tool opened every time. Client link opened without sign-in on a simulated computer and phone. Not tested: a whole design update, a real phone, the link /new-product.txt.

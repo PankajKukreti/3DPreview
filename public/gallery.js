@@ -1,10 +1,12 @@
-// VERSION v33e
+// VERSION v34f
 // gallery.js: the middle of both screens. Left column: only photos of the product. Top right, small: Flat view, Keyline, Compare size.
 // Your tool and the client page use this same piece, so they cannot differ. Nothing here changes unless you click it.
 import { ALL_LIFE } from './life.js';
 import { sideName, SIDE_NAMES, facing, fullName } from './sides.js';
 import { picture } from './pictures.js';
-import { makeCompare, trim } from './parts/compare.js';
+import { trim } from './pictures.js';
+import { part } from './alone.js';
+const { makeCompare } = await part('compare', 'Compare size', () => import('./parts/compare.js'));
 import { isOn } from './parts.js';
 import { ICON } from './icons.js';
 import { breathe, wobble } from './theme/glide.js';
@@ -34,7 +36,7 @@ export function makeGallery($, on) {
   let mine = null, greeted = null, back3d = 0, lastView = null;
   const views = () => [...bar.querySelectorAll('button')];
   function glide() {
-    const on2 = views().find(b => !b.hidden && b.getAttribute('aria-pressed') === 'true'); pill.style.opacity = on2 ? 1 : 0; const small = phone(); if (on2 && lastView && lastView !== on2) breathe(bar); lastView = on2 || lastView;
+    const on2 = views().find(b => !b.hidden && b.getAttribute('aria-pressed') === 'true'); pill.style.opacity = on2 ? 1 : 0; const small = phone(); if (on2 && lastView && lastView !== on2) { breathe(bar); wobble(on2.querySelector('svg'), 180); } lastView = on2 || lastView;
     if (small) { const L = views().filter(b => b.dataset.m !== 'compare' && b.offsetWidth), w = b => b.lastElementChild.offsetWidth + 36; if (!L.length) return; bar.style.width = L.reduce((n, b) => n + w(b), 0) + 23 + 8 + 'px'; if (on2) { let x = 4; for (const b of L) { if (b === on2) break; x += w(b); } Object.assign(pill.style, { left: x + 'px', width: w(on2) + 23 + 'px' }); } }
     else { bar.style.width = ''; if (on2) Object.assign(pill.style, { left: on2.offsetLeft + 'px', width: on2.offsetWidth + 'px' }); }
   }
@@ -76,7 +78,7 @@ export function makeGallery($, on) {
   for (const b of views()) b.onclick = () => { if (!phone()) inSight(); return b.dataset.m === 'compare' ? compare.open() : b.dataset.m === 'design' ? show('angle') : setMode(b.dataset.m); };            // 3D view always comes back to the same view
   let g = null; stage.addEventListener('pointerdown', e => { if (phone() || e.target.closest('button') || beside() || (in3d(showing) && !on.swipe?.())) return; g = { x: e.clientX, y: e.clientY, a: near.x, b: near.y, far: 0 }; if (near.z > 1) stage.setPointerCapture(e.pointerId); });
   stage.addEventListener('pointermove', e => { if (!g) return; g.far = Math.max(g.far, Math.hypot(e.clientX - g.x, e.clientY - g.y)); if (near.z > 1) { $('pictures').classList.add('held'); near.x = g.a + e.clientX - g.x; near.y = g.b + e.clientY - g.y; place(); } });
-  stage.addEventListener('pointerup', e => { const q = g; g = null; $('pictures').classList.remove('held'); const dx = q && e.clientX - q.x; if (q && near.z === 1 && Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(e.clientY - q.y)) { const ids = on.ids(), to = ids[ids.indexOf(showing) + (dx < 0 ? 1 : -1)]; if (to) show(to); return; } if (!q || q.far > 6 || in3d(showing)) return; if (!$('gallery').classList.contains('large')) return large(true); const r = stage.getBoundingClientRect(), k = 1.8; Object.assign(near, near.z > 1 ? { z: 1, x: 0, y: 0 } : { z: k, x: (r.left + r.width / 2 - e.clientX) * (k - 1), y: (r.top + r.height / 2 - e.clientY) * (k - 1) }); place(); });
+  stage.addEventListener('pointerup', e => { const q = g; g = null; $('pictures').classList.remove('held'); const dx = q && e.clientX - q.x; if (q && near.z === 1 && Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(e.clientY - q.y)) { const ids = on.ids(), to = ids[(Math.max(0, ids.indexOf(showing)) + (dx < 0 ? 1 : -1) + ids.length) % ids.length]; if (to) show(to); return; } if (!q || q.far > 6 || in3d(showing)) return; if (!$('gallery').classList.contains('large')) return large(true); const r = stage.getBoundingClientRect(), k = 1.8; Object.assign(near, near.z > 1 ? { z: 1, x: 0, y: 0 } : { z: k, x: (r.left + r.width / 2 - e.clientX) * (k - 1), y: (r.top + r.height / 2 - e.clientY) * (k - 1) }); place(); });
   stage.addEventListener('pointercancel', () => { g = null; });
   const large = open => { $('gallery').classList.toggle('large', open); whole(); }; $('grow').onclick = () => large(!$('gallery').classList.contains('large'));
   addEventListener('keydown', e => { if (e.key === 'Escape' && $('gallery').classList.contains('large')) { e.stopPropagation(); large(false); } }, true);
@@ -85,6 +87,14 @@ export function makeGallery($, on) {
   const hasCompare = () => !on.level && !!on.size() && isOn('compare');
   if (on.rail) rail = makeRail($, { product: on.product, ids: on.ids, live: on.live, hasCompare, picture: on.picture, compare: () => compare.fresh(), level: on.level, hit: (x, y) => on.viewer().hit(x, y), finger: yes => on.viewer()?.finger(yes), tap: (id, pic) => on.tap(id, pic, free),
     seen: id => { const was = showing; showing = id; lit(); if (id === 'angle' && was !== id) nod(); }, changed: () => { compare.close(true); showing = 'angle'; mode === 'design' || on.setMode(mode = 'design'); thumbs(); if (!phone()) still('angle', ++turn); } });
+  // where the product stands on this screen, kept on this device for the next time
+  const fits = () => { try { return JSON.parse(localStorage.getItem('packstudio-fit')) || {}; } catch { return {}; } };
+  function measure() {
+    const p = on.product(), c = $('stage').querySelector('canvas:not(.bg)'); if (!p?.id || !c?.width || !on.live() || mode !== 'design' || free) return; const W = 200, H = Math.round(200 * c.height / c.width), t = document.createElement('canvas'); t.width = W; t.height = H; const x = t.getContext('2d', { willReadFrequently: true }); x.drawImage(c, 0, 0, W, H);
+    const d = x.getImageData(0, 0, W, H).data; let l = W, r = 0, u = H, b = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 40) { const n = (i - 3) / 4, X = n % W, Y = n / W | 0; l = Math.min(l, X); r = Math.max(r, X + 1); u = Math.min(u, Y); b = Math.max(b, Y + 1); } if (b <= u) return;
+    const q = $('stage').getBoundingClientRect(), g = stage.getBoundingClientRect(), k = q.height / g.height, all = fits(); all[p.id + (phone() ? 'p' : 'c')] = { h: +((b - u) / H * k).toFixed(4), x: +(((l + r) / 2 / W * q.width + q.left - g.left) / g.width).toFixed(4), y: +(((u + b) / 2 / H * q.height + q.top - g.top) / g.height).toFixed(4) };
+    try { localStorage.setItem('packstudio-fit', JSON.stringify(all)); } catch { }
+  }
   // what you see now, in words, for the file name
   const seen = () => beside() ? NAME.compare : mode !== 'design' && !life(showing) ? NAME[mode] : NAME[free && in3d(showing) ? facing(on.viewer().camera()) : showing];
   if ($('one')) $('one').onclick = () => on.one(seen(), showing, beside() ? compare.picture : free || (mode !== 'design' && !life(showing)));
@@ -93,8 +103,9 @@ export function makeGallery($, on) {
     phone, nod, hasCompare,
     compareFile: dark => compare.file(dark),
     // the product is getting ready: its picture, soft, with a line. off: the 3D comes in and turns a little
-    soon(src) { const s = $('soon'), p = on.product(); stage.classList.remove('ready'); s.className = 'on'; const b = document.createElement('b'), l = document.createElement('s'); b.textContent = 'Loading in 3D'; s.replaceChildren(b, l); if (src) { const i = new Image(); i.onload = () => { const c = on.product() === p && trim(i); if (c && s.isConnected) { s.querySelector('canvas')?.remove(); s.prepend(c); } }; i.src = src; } },
-    here() { stage.classList.add('ready'); $('soon').className = ''; rail?.fresh(); setTimeout(nod, 450); hello(); },
+    // sharp: a finished picture of the product. It stands exactly where the 3D will stand, so nothing jumps
+    soon(src, sharp, q) { const s = $('soon'), p = q || on.product(), same = () => q || on.product() === p; stage.classList.remove('ready'); s.className = 'on' + (sharp ? ' sharp' : ''); const b = document.createElement('b'), l = document.createElement('s'); b.textContent = 'Loading ' + fullName(p); s.replaceChildren(b, l); return new Promise(shown => { if (!src) return shown(); const i = new Image(); i.onerror = shown; i.onload = () => { const c = same() && s.classList.contains('on') && trim(i); if (c && s.isConnected) { s.querySelector('canvas')?.remove(); if (sharp) { const f = fits()[p.id + (phone() ? 'p' : 'c')] || { h: .68, x: .5, y: .48 }; c.style.cssText = `height:${f.h * 100}%;left:${f.x * 100}%;top:${f.y * 100}%`; } s.prepend(c); } requestAnimationFrame(() => requestAnimationFrame(shown)); }; i.src = src; }); },
+    here() { stage.classList.add('ready'); $('soon').className = ''; rail?.fresh(); requestAnimationFrame(() => requestAnimationFrame(measure)); setTimeout(nod, 450); hello(); },
     onlyPicture() { $('soon').className = phone() ? 'on still' : ''; },
     turned() { if (phone()) try { localStorage.setItem('packstudio-turned', '1'); } catch { } if (!free) { free = true; lit(); } tip(); },         // you turned it by hand: no side is lit, and nothing else changes
     reset() { compare.close(true); rail?.go('angle'); showing = 'angle'; free = false; mode = 'design'; turn++; whole(); large(false); $('pictures').replaceChildren(); thumbs(); },

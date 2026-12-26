@@ -159,3 +159,10 @@ It worked because every point was written down, repeats became visible, and each
 - Saying plainly what is assumed and what is not tested.
 
 **The one question for every addition: what does the client, or the next designer, get from this?** No answer means it is not added.
+
+## v34, what we learned
+- **Endless row without copies:** the pictures change places in the row (`order`) after the swipe rests. Copies would need a second 3D.
+- **A picture frame must measure every part.** The handle was drawn but not measured, so it was cut.
+- **Loading is a question of who leaves last.** The first screen stays until the product stands there.
+- **An installed app on a computer is seldom hidden**, only behind another window. So it looks for updates also when it gets the focus back.
+- **His page and my joining together were faster** than building it alone.

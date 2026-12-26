@@ -1,3 +1,4 @@
+// VERSION v34e
 // backup.js: every product, design and picture in one file, and the way back from that file.
 import { zip } from './client/zip.js';
 import { blobOf } from './artwork.js';
@@ -7,7 +8,7 @@ export async function makeBackup(products, state, fileUrl, tell) {
   const ids = [...new Set(products.flatMap(FILES))], out = [], bytes = async b => new Uint8Array(await b.arrayBuffer()), lost = [];
   for (const [i, id] of ids.entries()) { tell(`Saving file ${i + 1} of ${ids.length}…`); try { out.push(['files/' + id, await bytes(await blobOf(await fileUrl(id)))]); } catch { lost.push(id); } }
   if (lost.length && lost.length === ids.length) throw new Friendly('The designs could not be read. Check your internet and try again.');
-  out.unshift(['products.json', new TextEncoder().encode(JSON.stringify({ tool: 'Real 3D Preview', made: new Date().toISOString(), products: products.map(({ stale, ...p }) => p), folders: state.folders || [], maker: state.maker || null }))]);
+  out.unshift(['products.json', new TextEncoder().encode(JSON.stringify({ tool: 'Real 3D Preview', made: new Date().toISOString(), products: products.map(({ stale, cover, lite, ...p }) => p), folders: state.folders || [], maker: state.maker || null }))]);
   return { file: zip(out), lost: lost.length };
 }
 export async function readBackup(file) {                           // our own files are stored plain, so reading them back is simple

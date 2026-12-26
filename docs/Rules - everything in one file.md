@@ -7,7 +7,7 @@ Read part 0 and the pointers first, always. Inside: locked rules · pointers · 
 # THE RULE BOOK · Real 3D Preview
 **One file. Nothing else to read.** Read all of it before every build. A new decision replaces the old rule here, at once.
 
-**Mistake counter: 320295 · Rating: 0 of 10**
+**Mistake counter: 520380 · Rating: 0 of 10**
 
 ## 0. LOCKED: hardcoded rules. They never change
 
@@ -862,7 +862,7 @@ Everything stays where it is on the live page. Locked.
 | **+1000** | Tested again what was already finished, used his credits | **What is finished is not tested again** | 303272 |
 | **+5000** | Not obeying | **Zip ready = send and stop** | 308272 |
 | **+3** | The store page was made complicated | **The store page is a normal shop: only pictures, one by one** | 308275 |
-| **+2** | JPEG was not named as allowed, and one part of the book cannot be changed alone | **On the list for the next update** | 308277 |
+| **+2** | JPEG was not named as allowed | **On the list for the next update** | 308277 |
 | **+3** | App icon understood wrong, three loading screens | **Ask first what is meant. On the list** | 308280 |
 | **+2** | Started before asking | **Ask first, then wait** | 308282 |
 | **+1** | Time told without the smart guide | **Smart guide first, then the time** | 308283 |
@@ -871,8 +871,28 @@ Everything stays where it is on the live page. Locked.
 | **+2001** | The QR code was stretched, twice | **Client artwork is never stretched. Measure the QR code on the product before saying it is done** | 320286 |
 | **+6** | Line at the edges, wire not in the hole, circles on the lid, no grip, trim not named first, text not sharp | **New product: first a table of bleed, trim, safety and real size, and what I see in his pictures. He says right, then code** | 320292 |
 | **+3** | Label boxes, handle and bump were not marked, Client page forgotten | **Every keyline marks the places where no design may go, the same on every screen** | 320295 |
+| **+4** | Full zip for a small change, Chrome's update button, the old product showing while a new one loads, handle cut in Top view | **Small zip with only the changed files. The picture frame measures every part of the product** | 320301 |
+| **+5000** | The endless loop had to be said again | **A thing on the list is named in every "ready" message until it is done** | 325301 |
+| **+2** | Asked for 45 minutes without a breakdown | **Every time comes with a breakdown** | 325303 |
+| **+5001** | The breakdown had to be asked for again | **Work it out from the smart guide first, then tell it once** | 330304 |
+| **+24** | Better ideas did not come from me, too many choices, heavy work done alone | **Bring the better way myself, decide myself, give heavy new pages to other tools with a ready text** | 330328 |
+| **+7** | Before and after not in "Check in 3D", an arrow in a row of its own, Product behind a second click, sharing hidden at the bottom right | **Ask when the person needs it, and put it there** | 330336 |
+| **+10000** | The product list looked different on Edit and Client page. It was written four times | **One thing is one file. `parts/row.js`** | 340330 |
+| **+5007** | The rules were there and were not used. Move the design too large, open parts not marked, both columns scrolled | **Read the one page before every build** | 345337 |
+| **+5001** | Edit and Client page without icons and movement, About with small numbers beside a big arrow | **A switch is one piece. One line, one job** | 350338 |
+| **+5003** | Loading without the product name, Version 1 and 2 instead of Before and After, information in four corners | **Say the name. Everything together, top left** | 355341 |
+| **+50000** | Only cosmetic: checked that it opens, not that it is understood | **Four questions on every changed screen** | 405341 |
+| **+5002** | The points were written down but not read | **One page of twelve questions, and a check that stops me** | 410343 |
+| **+1** | The colour box jumped from corner to corner and could not be dragged | **What you hold follows your hand. Nothing jumps** | 410344 |
+| **+1** | Hex code and OK stood far from the colour box | **What belongs together is one unit** | 410345 |
+| **+5005** | Product could not be closed, open parts looked different from the list | **Always open also needs a way to close** | 415350 |
+| **+5002** | Store page blurry in the test page, finished pages changed by new rules | **Client page, client link and store page are finished: compare their pictures before every test page** | 420352 |
+| **+5006** | Asked for the client although the shape tells it. Updating jumped between a window and a full screen | **One job, one window. Never ask what the tool knows** | 425358 |
+| **+55001** | Started because the word "code" stood inside another sentence | **Only a message that clearly tells me to start counts** | 480359 |
+| **+5000** | A blank panel between Next and the 3D | **A click shows something at once. Watch the seconds between the steps** | 485359 |
+| **+15002** | The update window, the keyline page and Before and after had their own buttons, boxes and switch | **Take the piece that exists. The table is on the one page** | 505370 |
 
-**Plus points: 10020.** +10000 on 26 December 2026: the paint drum. It worked because we understood his pictures first, asked what was not clear, measured on the product, and marked what the next designer needs.
+**Plus points: 10120.** +10000 on 26 December 2026: the paint drum. It worked because we understood his pictures first, asked what was not clear, measured on the product, and marked what the next designer needs.
 
 **First 20 points:** The spine text ran from bottom to top. Seen before the print, told once, with the reason.
 
@@ -1467,3 +1487,31 @@ lock(6,'--pick:#f5dc8c' in theme and '--pickline:#e3c25a' in theme,'yellow')
 lock(7,not re.search(r'[₹€£]|Add to cart|Buy now|amazon',store,re.I),'sign of a country or a buying word') if '--store' in sys.argv else None
 print('GUARD OK' if not bad else 'GUARD STOPS\n- '+'\n- '.join(bad))
 ```
+
+### Rules 32 to 38, 26 December 2026
+32. **Decide, do not ask.** One answer, one reason, one time. Ask only if it changes the client's design, costs money or cannot be undone.
+33. **Bring the better way first.** When he names a problem, think how the best tools solve it, and bring that idea before he has to.
+34. **Every time comes with a breakdown.** Told once, the maximum, never moved.
+35. **Share the work.** New pages that stand alone and checks of screen recordings go to Google AI Studio, pictures go to ChatGPT, each with a ready text. The 3D, exact sizes, joining and the final zip stay here. Client designs never go to free tools.
+36. **A page from outside is joined, not trusted.** Read it first, take only the page itself, no names of other tools, no internet calls inside.
+37. **A small change is a small zip:** only new and changed files. A full zip only when he asks or when a version was missed.
+38. **The app icon and app name change once.** Every change brings Chrome's own "App update available" button, and the tool cannot switch it off.
+39. **One page first.** Read "READ FIRST - one page" completely before every build and before every test page.
+40. **One thing is one file.** Edit, Client page, phone and client link may hide a part. They never draw it again.
+41. **Two columns:** the short one stays in place, the long one scrolls.
+42. **Finished means gone from "Coming next"**, in the same update.
+43. **Sharing** is a window in the middle. On a phone the share icon stays one tap.
+44. **Client page, client link and online store page are finished.** A rule for Edit never changes them. Their pictures are compared before every test page. A change there is told first, he decides.
+45. **One job, one window. LOCKED.** Choose the file, place it on the keyline, see it in 3D, Before and after, Update. Only the right side changes. Nothing opens on top of it.
+46. **Before and after is the last step, and only when there is a new design.**
+47. **Do the whole job once** from the first click to the last before every test page, and count the screens.
+48. **Edit and Client page change without a screen in between.**
+49. **Never draw a new part of a screen. LOCKED.** First look in the table of pieces on "READ FIRST - one page". If nothing fits, tell him first.
+50. **One mistake shown = look for it on all screens** and correct all of them together. He should never have to show every screen.
+
+51. **No testing here. LOCKED.** Only the code is checked for typing errors. He gets a short list of what to try and what was not checked. Testing starts only when he writes "test it".
+52. **No update takes longer than 5 minutes. LOCKED.** Bigger work is split. First use his solutions: leave out what is not needed, use what we have, use what the phone or browser can do, give heavy pages to Google AI Studio, open only the file that changes, no testing.
+53. **A new product is made without help here.** Another AI makes one file from the text in `public/new-product.txt`. He gives only the name and photos.
+54. **Short and easy for a person.** No forms, no long lists, no cautions. Say it in a few lines.
+
+**v34e, mistake:** told 5 minutes, needed about 12. The first measurement came at the end and showed that the opening screen still covered the new picture. For speed work, look first at what the person really sees, before building, and plan the time for it.

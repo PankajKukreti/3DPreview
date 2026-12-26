@@ -119,7 +119,7 @@ export async function onRequest({ request, env, next, waitUntil }) {
       return enter({ email }, env);
     }
     if (path[1] === 'join' && request.method === 'POST') return join(request, env);
-    if (path[1] === 'signout' && request.method === 'POST') return json({ in: false }, 200, { 'Set-Cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` });
+    if (path[1] === 'signout' && request.method === 'POST') return json({ in: false }, 200, { 'Set-Cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`, 'Clear-Site-Data': '"cache"' });
     if (!me) return json({ error: 'signin' }, 401);
     if (path[1] === 'friends') return me === 'owner' ? friends(request, env, path[2]) : json({ error: 'owner' }, 403);
     // ---------- from here you and the friends you invited ----------

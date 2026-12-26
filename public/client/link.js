@@ -1,4 +1,4 @@
-// VERSION v33
+// VERSION v34d
 // link.js: opens the client page from a shared link, and keeps it up to date by itself.
 import { keepFresh } from '../theme/fresh.js';
 import { ALL_LIFE } from '../life.js';
@@ -17,14 +17,14 @@ const loader = makeLoader(root.getElementById('wait')), closed = root.getElement
 // the product itself from the first moment: the store page knows it from the tab before, a link brings its picture and name with the page
 let known = null; try { known = storeTab && JSON.parse(localStorage.getItem('packstudio-store')); } catch { }
 const card = document.querySelector('meta[property="og:image"]')?.content; if (card && !known) root.getElementById('wait').style.background = '#e6e6e6';
-const LOAD = known ? { src: known.src, title: known.name, note: 'Opening the online store', key: 'link', usual: 4 } : card ? { src: card, title: document.title, note: 'Loading in 3D', key: 'link', usual: 4 } : { title: 'Opening your designs', key: 'link', usual: 4 }; loader.start(LOAD);
+const LOAD = known ? { src: known.src, title: 'Loading ' + known.name, key: 'link', usual: 4 } : card ? { src: card, title: 'Loading ' + document.title, key: 'link', usual: 4 } : { title: 'Loading your designs', key: 'link', usual: 4 }; loader.start(LOAD);
 let LINK = window.CLIENT_LINK; const key = 'client-' + LINK; let mine = {}; try { mine = JSON.parse(localStorage.getItem(key)) || {}; } catch { }
 let store = null, page = null, shown = '', sheets = {};
 const idOf = p => p.id + '-v' + p.version, isOff = d => !d || d.off || d.on === false;
 const read = async () => { store ??= await openStore(); return store.get('shares/' + LINK); };
 const build = d => Promise.all(d.products.map(async p => {
   const pics = {}, life = {}; for (const k in p.pics) (LIFE.includes(k) ? life : pics)[k] = await store.fileUrl(p.pics[k]); if (pics.angle && !p.sides) pics['3d'] = pics.front || pics['3d']; const design = await store.fileUrl(p.design), pdf = p.pdf;
-  return { ...p, date: p.date || p.sent, sides: p.sides || ['back', 'left', 'right', 'top'], thumbs: { ...p.thumbs }, pics, life, sheet: () => sheets[design] ??= picture(design), pdf: pdf ? async () => (await fetch(await store.fileUrl(pdf))).blob() : null };
+  return { ...p, date: p.date || p.sent, sides: p.sides || ['back', 'left', 'right', 'top'], thumbs: { ...p.thumbs }, old: p.old ? { version: p.old.version, pic: await store.fileUrl(p.old.pic) } : null, pics, life, sheet: () => sheets[design] ??= picture(design), pdf: pdf ? async () => (await fetch(await store.fileUrl(pdf))).blob() : null };
 }));
 async function show(d) {
   if (d?.moved) { LINK = d.moved; return show(await read()); }                       // the link got a better name

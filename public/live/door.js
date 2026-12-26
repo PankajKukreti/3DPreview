@@ -1,9 +1,10 @@
-// VERSION v33a
+// VERSION v34e
 // door.js: the door of the tool on the internet. You come in with your Google account, a friend with a link you made. Nothing of the tool is loaded before that.
 const box = document.getElementById('door'), $ = q => box.querySelector(q), ask = (path, body) => fetch('/api/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : undefined);
 let started = false; const tabs = new BroadcastChannel('r3d-door'), tell = t => { $('p').textContent = t; };
-// the logo stays until the tool is loaded, so nobody sees a half-built page
-async function enter() { box.inert = true; if (started) box.classList.add('gone'); else { started = true; $('#google').replaceChildren(); tell('Opening…'); try { await import('../studio.js'); } catch (e) { started = false; console.error(e); tell('It could not open. It will try again by itself.'); setTimeout(() => location.reload(), 4000); return; } box.classList.add('gone'); const me = await (await ask('me')).json().catch(() => ({})); const { isOn } = await import('../parts.js'); if (me.owner && isOn('invite')) (await import('../parts/invite.js')).start(); if (isOn('install')) (await import('../parts/install.js')).start(); } }
+// one screen from the first moment until the product stands there. If there is a newer version, it says so here and loads behind it
+async function newer() { try { const v = (await (await fetch('/theme/version.txt', { cache: 'no-store' })).text()).trim().slice(0, 20), had = localStorage.getItem('packstudio-version'); if (!/^v\d+[a-z]?$/.test(v)) return ''; localStorage.setItem('packstudio-version', v); return had && had !== v ? 'Updating to ' + v + '…' : ''; } catch { return ''; } }
+async function enter() { box.inert = true; if (started) box.classList.add('gone'); else { started = true; window.OWN_FILES?.(); $('#google').replaceChildren(); const ready = new Promise(ok => { addEventListener('tool-ready', ok, { once: true }); setTimeout(ok, 25000); }); tell(await newer() || 'Loading your products…'); try { await import('../studio.js'); } catch (e) { started = false; console.error(e); tell('It could not open. It will try again by itself.'); setTimeout(() => location.reload(), 4000); return; } ready.then(() => box.classList.add('gone')); const me = await (await ask('me')).json().catch(() => ({})); const { isOn } = await import('../parts.js'); if (me.owner && isOn('invite')) (await import('../parts/invite.js')).start(); if (isOn('install')) (await import('../parts/install.js')).start(); } }
 // a friend comes with a link you made. It always opens, until you remove the person
 const token = (location.hash.match(/^#join-([\w.-]+)$/) || [])[1];
 async function invited() {

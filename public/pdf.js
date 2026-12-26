@@ -1,9 +1,10 @@
-// VERSION v33e
+// VERSION v34f
 // pdf.js: the client PDF. A4 landscape: 1 the product, 2 the design on its keyline, 3 the keyline only.
 import { marksOf, wordsFor, drawLogo } from './marks.js';
 import { PANELS, FLAT, BOX, LABELS, labelSpot, keyLines, rectOf } from './panels.js';
 import { shapeOf } from './shapes.js';
-import { OUTLINE } from './bottle.js';
+import { kind } from './kinds.js';
+const { OUTLINE } = kind('bottle');
 import { canvas, cutPanel, loadScript } from './artwork.js';
 import { fullName, sideName, SIDE_NAMES } from './sides.js';
 import { saveFile, fileName, sizeText, breathe } from './downloads.js';

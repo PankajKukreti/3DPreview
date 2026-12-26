@@ -1,3 +1,5 @@
+**First open "READ FIRST - one page.md". Then this.**
+
 # Smart build: read this before every build
 
 **One rule above all: never make what is already made.**
@@ -76,3 +78,11 @@ Learned with the paint drum. Do it in this order, and it is right the first time
 13. Turn it all the way round: the line behind the handle, the back, the top.
 14. Look at Keyline, Flat view and the PDF.
 15. Say what was not tested. Zip only on his word.
+
+## 8. Quick and shared builds
+1. Write the list with minutes beside every line. Same place in the code = one job. Rule book, version and test page are done once.
+2. A heavy new page that stands alone: write a ready text for Google AI Studio. Name the function, what goes in, what comes out, colours, sizes, behaviour and a demo. Join it here afterwards.
+3. Joining a page: take only its own part, put it in a shadow root so no style can mix, load it only when it is opened.
+4. A change that must be seen needs an example in the test page.
+5. Several opening screens: the first one stays until the last one is ready.
+6. The test page is always built in a new, empty folder.
