@@ -1,4 +1,4 @@
-// VERSION v34h
+// VERSION v34k
 // product.js: the one window for adding a product, updating its design and adding a size.
 // Left: a checklist that ticks itself and says what is left. Right: only the step you are on.
 import { Friendly } from './report.js';
@@ -47,10 +47,12 @@ export function startProductWindow(ask) {
   const PANES = {
     shape() {
       if (d.shape === 'other') {
-        const words = 'Please add a new product shape to Real 3D Preview.\n\nI am attaching:\n1. The keyline of the product (SVG, PDF or Illustrator file)\n2. One clear photo of the real product\n\nReal size: ___ wide x ___ deep x ___ high, in mm\nDoes it open? Yes or No\n\nKeep everything else in the tool exactly as it is.', b = el('button', { className: 'plain btn dark', innerHTML: ICON.copy + '<span>Copy the message</span>' });
-        b.onclick = async () => { let ok = true; try { await navigator.clipboard.writeText(words); } catch { ok = false; } b.lastChild.textContent = ok ? 'Copied' : 'Please select the text and copy it'; setTimeout(() => { b.lastChild.textContent = 'Copy the message'; }, 2500); };
+        // the prompt lives in one file, new-product.txt. When it learns something, this box shows it too
+        const box = el('textarea', { className: 'shapeWords', readOnly: true, value: 'Loading the prompt…', rows: 14 }), b = el('button', { className: 'plain btn dark', disabled: true, innerHTML: ICON.copy + '<span>Copy the prompt</span>' }); box.setAttribute('aria-label', 'The prompt'); let words = '';
+        const load = async () => { try { const r = await fetch('./new-product.txt', { cache: 'no-cache' }), t = r.ok ? await r.text() : ''; if (!t || /^\s*</.test(t)) throw new Error('no prompt'); words = box.value = t; b.lastChild.textContent = 'Copy the prompt'; } catch (e) { console.warn(e); box.value = 'The prompt could not load. Check your internet and try again.'; b.lastChild.textContent = 'Try again'; } b.disabled = false; };
+        b.onclick = async () => { if (!words) { b.disabled = true; box.value = 'Loading the prompt…'; return load(); } let ok = true; try { await navigator.clipboard.writeText(words); } catch { ok = false; box.select(); } b.lastChild.textContent = ok ? 'Copied' : 'Please copy the marked text'; setTimeout(() => { b.lastChild.textContent = 'Copy the prompt'; }, 2500); }; load();
         foot.replaceChildren(el('button', { textContent: '← Back to the shapes', onclick: () => { d.shape = ''; go('shape'); } }));
-        return right.replaceChildren(...head('Add a new shape', 'Every new shape is made once. After that you can use it for any design.'), el('ol', { className: 'askShape' }, el('li', { textContent: 'Copy this message.' }), el('li', { textContent: 'Paste it in the same chat where you ask for updates of this tool.' }), el('li', { textContent: 'Attach the keyline and the photo there, and send. You get the shape in the next update.' })), el('textarea', { className: 'shapeWords', readOnly: true, value: words, rows: 11 }), b);
+        return right.replaceChildren(...head('Add a new shape', 'Every new shape is made once. After that you can use it for any design.'), el('ol', { className: 'askShape' }, ...['Copy this prompt.', 'Paste it into Google AI Studio.', 'Write the product name, add your photos, and send.'].map(t => el('li', { textContent: t }))), b, box);
       }
       if (update()) { next('Next', 'design'); return right.replaceChildren(...head('Shape', 'The shape of a product stays the same.'), el('div', { className: 'shapeOne' }, el('img', { src: `shape-${d.shape}.jpg`, alt: '' }), el('div', {}, el('b', { textContent: SHAPES[d.shape].name }), widthField(), keylineButton()))); }
       const pick = k => { if (d.shape !== k) { d.shape = k; d.d = null; place = null; d.seen = false; wrong = null; const c = ask.clientOf(k); if (c) d.company = c; } keep(); go('shape'); };

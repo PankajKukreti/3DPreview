@@ -1,6 +1,7 @@
-// VERSION v34j
+// VERSION v34k
 // history.js: version names. Add one entry at the top for every update. NEXT holds what is planned.
 export const VERSIONS = [
+  { name: 'v34k Prompt · 26 Dec 2026', why: 'Adding a new shape still needed a message to somebody else', changes: ['Add a new shape shows the full prompt: copy it, paste it into Google AI Studio, add your photos', 'A chosen field has a thin yellow line, no black frame', 'The small logo in WhatsApp has no black patch', 'One name for one job: Update design', 'Old texts are up to date'] },
   { name: 'v34j Short · 26 Dec 2026', why: 'The links were too long', changes: ['A link is the company, one short word and a number, for example company-drum-739204', 'Every link has its own random number', 'A long link leads to the new short one'] },
   { name: 'v34i One link · 26 Dec 2026', why: 'A link for one product showed the picture of another one', changes: ['One link shows one product, with its variants. The list with several products is gone', 'WhatsApp shows the picture and the name of this product, never of another one', 'On a phone a link leaves only when its pictures are ready', 'A deleted product closes its link', 'The address of a link carries the name of the product'] },
   { name: 'v34h App · 26 Dec 2026', why: 'On a phone the tool behaved like a small website', changes: ['Two fingers zoom only the picture. The cross and all buttons keep their place and size', 'No scrollbar, no reload when pulling down, no marked text, no flash, and no button stays lit after a tap', 'Edit and Client page have one switch on the phone. On Edit, Upload new version lights up', 'The Back button of the phone closes every window', 'The product has one size from picture to picture, and stays still when About opens', 'The open product is clearly marked in the menu. Sign out asks once more', 'Names use the space of the screen and are never cut off. The drum has its true size in Compare size', 'What changed shows only with a change you decided to show'] },
@@ -55,5 +56,5 @@ export const VERSIONS = [
   { name: 'v2 Studio · 24 Dec 2026', why: 'A clean screen that is easy to use', changes: ['Product list with rename, delete and bring back', 'Autosave, undo and crash report', 'Client PDF with closed and open view', 'White base instead of brown'] },
   { name: 'v1 Fold · 24 Dec 2026', why: 'Making every angle by hand took too long', changes: ['The box folds in 3D from its keyline', 'First client preview page'] },
 ];
-export const NEXT = ['Client answers by email', 'Bottles standing on the booth counter', 'Public portfolio page for finished work', 'All sizes of a range in one picture', 'Brand colours listed in the PDF', 'Click the product to read a colour code', 'Download a whole folder at once'];
+export const NEXT = ['Upload a new product file', 'Client answers by email', 'Bottles standing on the booth counter', 'Public portfolio page for finished work', 'All sizes of a range in one picture', 'Brand colours listed in the PDF', 'Click the product to read a colour code', 'Download a whole folder at once'];
 export const VERSION = VERSIONS[0].name;

@@ -1,4 +1,4 @@
-// VERSION v34h
+// VERSION v34k
 // gallery.js: the middle of both screens. Left column: only photos of the product. Top right, small: Flat view, Keyline, Compare size.
 // Your tool and the client page use this same piece, so they cannot differ. Nothing here changes unless you click it.
 import { ALL_LIFE } from './life.js';
@@ -51,7 +51,7 @@ export function makeGallery($, on) {
     const name = beside() || mode !== 'design' && !life(showing) ? '' : NAME[now]; if (name) $('sideName').textContent = name; $('sideName').classList.toggle('on', !!name);              // the name of the side you see, top left
   }
   // help for moving the product: only the first time, never again
-  const words = () => mode === 'flat' ? 'Drag to move, scroll to zoom' : matchMedia('(pointer:coarse)').matches ? 'Drag to turn, pinch to zoom' : 'Drag to turn, scroll to zoom';
+  const words = () => `Drag to ${mode === 'flat' ? 'move' : 'turn'}, ${matchMedia('(pointer:coarse)').matches ? 'pinch' : 'scroll'} to zoom`;
   const tip = (t, stay = 4500) => { clearTimeout(tipT); if (t) $('tip').textContent = t; $('tip').classList.toggle('on', !!t); if (t) tipT = setTimeout(() => $('tip').classList.remove('on'), stay); };
   function firstTip() { if (on.level) return; if (phone()) { try { if (localStorage.getItem('packstudio-turned')) return; } catch { } return on.say('Turn it with your finger'); } try { if (localStorage.getItem('packstudio-hint')) return; localStorage.setItem('packstudio-hint', '1'); } catch { } tip(words(), 7000); }
 

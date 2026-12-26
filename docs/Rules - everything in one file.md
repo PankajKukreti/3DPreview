@@ -7,7 +7,7 @@ Read part 0 and the pointers first, always. Inside: locked rules · pointers · 
 # THE RULE BOOK · Real 3D Preview
 **One file. Nothing else to read.** Read all of it before every build. A new decision replaces the old rule here, at once.
 
-**Mistake counter: 525388 · Rating: 0 of 10**
+**Mistake counter: 565411 · Rating: 0 of 10**
 
 ## 0. LOCKED: hardcoded rules. They never change
 
@@ -892,6 +892,9 @@ Everything stays where it is on the live page. Locked.
 | **+5000** | A blank panel between Next and the 3D | **A click shows something at once. Watch the seconds between the steps** | 485359 |
 | **+15002** | The update window, the keyline page and Before and after had their own buttons, boxes and switch | **Take the piece that exists. The table is on the one page** | 505370 |
 | **+5008** | The client saw "Version 2 to Version 3", Show changes and a Back button. "3D view" stood there twice | **The client sees only the current design. He decides what is shown** | 525388 |
+| **+10007** | Two fingers enlarged the whole page and even the cross, a scrollbar on the phone, Edit without a sign, sudden jumps | **On a phone it is an app. 14 questions** | 535394 |
+| **+10009** | Old "What changed" text on the client's page, 3D and pictures in different sizes, one letter in the second line, thin mark in the menu | **24 questions, every screen, before he sees it** | 545403 |
+| **+5006** | A friend got the link of the drum and saw the can as picture. Share buttons gave different links | **What leaves the tool is followed to the receiver** | 550404 |
 
 **Plus points: 10120.** +10000 on 26 December 2026: the paint drum. It worked because we understood his pictures first, asked what was not clear, measured on the product, and marked what the next designer needs.
 
@@ -1518,5 +1521,16 @@ print('GUARD OK' if not bad else 'GUARD STOPS\n- '+'\n- '.join(bad))
 56. **A change is shown to the client only when he switches it on.** Two kinds of updates: his own correction (nobody is told) and a change he wants to show (Before and after). The first is normal, the second is the exception. Off at the start.
 57. **Before anything goes to the client's screen, ask: did he decide that the client sees this?** If not, it stays on Edit and he is told first.
 58. **A new view brings no own buttons.** No Back, no extra switch. The usual bar closes it. Nothing on the screen is written twice.
+59. **On a phone the tool is an app, not a small website. LOCKED.** Read `PHONE IS AN APP.md` before any screen a phone can show, and answer its 24 questions. The client's link first.
+60. **Before building something people know from other apps** (gallery, zoom, share, menu), look up how it works there and which mistakes are common. Do not invent it.
+61. **A text looks at its own screen.** It uses the space that is there. One line, else two, never one letter alone. No fixed numbers of letters.
+62. **One size for the product.** The 3D sets it. Every picture at most 10% taller or shorter, at least 10% free above and below.
+63. **An option without content does not exist on the screen.** No blank title, no grey button.
+64. **He gives one example, I find the family.** Before he sees anything, go through the 24 questions of `PHONE IS AN APP.md` and the list of screens in `CHECKS.md`. He should not have to give every point.
+65. **The open product decides.** Whatever is shared, sent or saved belongs to the product that is open. Never "the first one" as a stopgap. Checked to the end, as the receiver sees it, with the second product of a client.
+66. **One link shows one product, with its variants. LOCKED.** No list of products, no sending of several at once. On a phone a link leaves only when its pictures are ready.
+67. **A link is short: company, one short word, six numbers.** The numbers are new for every link and stay the same for its life. Nothing else in the address, except the variant.
+68. **Before each update, tell what the receiver will see differently.** The client and the person who gets the link, not only the workshop. If they see nothing new, say that.
+69. **One job has one name everywhere.** Changing a design is "Update design". Old texts are looked for in every update that changes how something works.
 
 **v34e, mistake:** told 5 minutes, needed about 12. The first measurement came at the end and showed that the opening screen still covered the new picture. For speed work, look first at what the person really sees, before building, and plan the time for it.

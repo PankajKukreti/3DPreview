@@ -1,4 +1,4 @@
-// VERSION v34h
+// VERSION v34k
 // invite.js: Invite a friend. One link for one person, with full access. Only you see this part.
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const ask = async (method, path = '', body) => { const r = await fetch('/api/friends' + path, { method, headers: { 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) }); if (!r.ok) throw new Error(r.status); return r.json(); };
@@ -13,7 +13,7 @@ export function start() {
   const shut = () => { box.classList.remove('on'); box.inert = true; }, copy = async t => { try { await navigator.clipboard.writeText(t); return true; } catch { return false; } };
   async function draw() {
     const all = await ask('GET'); list.replaceChildren(...all.map(f => { const b = el('button', { className: 'link', textContent: 'Remove' }); let sure = false;
-      b.onclick = async () => { if (!sure) { sure = true; b.textContent = 'Click again to remove'; return setTimeout(() => { sure = false; b.textContent = 'Remove'; }, 4000); } try { await ask('DELETE', '/' + f.id); await draw(); note.textContent = f.name + ' cannot open the tool any more.'; } catch { note.textContent = 'It could not be removed. Please try again.'; } };
+      b.onclick = async () => { if (!sure) { sure = true; b.textContent = (matchMedia('(pointer:coarse)').matches ? 'Tap' : 'Click') + ' again to remove'; return setTimeout(() => { sure = false; b.textContent = 'Remove'; }, 4000); } try { await ask('DELETE', '/' + f.id); await draw(); note.textContent = f.name + ' cannot open the tool any more.'; } catch { note.textContent = 'It could not be removed. Please try again.'; } };
       const c = el('button', { className: 'link', type: 'button', textContent: 'Copy link', onclick: async () => { note.textContent = await copy(location.origin + '/#join-' + f.token) ? 'Link copied. Send it to ' + f.name + '.' : 'Copy did not work here.'; } });
       return el('li', {}, el('div', {}, el('b', { textContent: f.name }), el('small', { textContent: f.used ? 'Has access' : 'Link not opened yet' })), el('span', { className: 'two2' }, ...(f.token ? [c] : []), b)); }));
   }

@@ -67,12 +67,17 @@ async function mail(env, home, a, p, s) {
 }
 
 const LINK = /^[a-z0-9-]{6,60}$/, isOff = s => !s || s.off || s.on === false;
+// one link shows one product, with its variants. An older link with several shows the one it was sent for, else its first. What was changed goes out only when you decided to show it
+function onlyOne(s, which) {
+  const all = s.products || [], p = all.find(q => q.id === which) || all[0], key = q => q.group || q.id;
+  return all.filter(q => key(q) === key(p)).map(({ mark, from, old, changed, whatChanged, ...q }) => old?.shown ? { ...q, old, changed, whatChanged } : q);
+}
 async function client(request, env, path, later) {                        // what anybody with a link may do: see that one page, and answer
   const db = env.DB; if (await tooMany(request, db)) return json({ error: 'wait' }, 429);
   if (request.method === 'GET') {
     const id = path[1] || '', s = LINK.test(id) ? await get(db, 'shares/' + id) : null; if (!s) { await wrong(request, db); return json(null); }
     if (s.moved) return json({ moved: s.moved }); if (isOff(s)) return json({ on: false, designer: s.designer });
-    return json({ client: s.client, designer: s.designer, maker: s.maker, on: true, made: s.made, products: (s.products || []).map(({ mark, from, ...p }) => p) });
+    return json({ client: s.client, designer: s.designer, maker: s.maker, on: true, made: s.made, products: onlyOne(s, new URL(request.url).searchParams.get('p')) });
   }
   if (request.method === 'POST') {
     if (+request.headers.get('Content-Length') > 20000) return json({ error: 'long' }, 413);
@@ -89,10 +94,10 @@ const safe = t => String(t || '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)}
 async function card(request, env, url, id, page) {
   if (page.status !== 200 || !/html/.test(page.headers.get('Content-Type') || '') || await tooMany(request, env.DB)) return page;
   let s = await get(env.DB, 'shares/' + id); if (!s) return page; if (s.moved) s = await get(env.DB, 'shares/' + s.moved); if (isOff(s)) return page;
-  const p = (s.products || []).find(q => q.id === url.searchParams.get('p')) || (s.products || [])[0]; if (!p) return page;
+  const which = url.searchParams.get('p') || url.searchParams.get('store'), p = which ? (s.products || []).find(q => q.id === which) : (s.products || [])[0]; if (!p) return page;                  // never the picture of another product
   const name = safe([p.name, p.variant].filter(Boolean).join(' · ')), pic = p.card && `${url.origin}/api/files/${p.card}`, html = await page.text(), headers = new Headers(page.headers); for (const h of ['ETag', 'Content-Length', 'Last-Modified']) headers.delete(h); headers.set('Cache-Control', 'no-cache');
   const tags = `<title>${name}</title><meta property="og:title" content="${name}"><meta property="og:type" content="website"><meta property="og:url" content="${safe(url.href)}">` + (pic ? `<meta property="og:image" content="${pic}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="800"><meta property="og:image:height" content="800">` : '');
-  return new Response(html.replace(/<title>[^<]*<\/title>/, () => tags), { status: 200, headers });
+  return new Response(html.replace('/icon-192-v4.png', '/logo-link.png').replace(/<title>[^<]*<\/title>/, () => tags), { status: 200, headers });
 }
 
 export async function onRequest({ request, env, next, waitUntil }) {

@@ -68,7 +68,7 @@
 | File | What it is for | Used in | Where to look (name and line) |
 |---|---|---|---|
 | `client/client.js` | the page a client opens by link. It is put together from the same pieces as your tool. | link | wait 26, open_ 28, mount 31, root 32, now 33, asStore 34, ids 35, chip 36, link 37, image 38, get 39, gallery 40, backdrop 41, oldNew 43 |
-| `client/link.js` | opens the client page from a shared link, and keeps it up to date by itself. | link | host 14, root 15, loader 16, known 18, card 19, LOAD 20, LINK 21, store 22, idOf 23, read 24, build 25, pics 26, show 29, own 42 |
+| `client/link.js` | opens the client page from a shared link, and keeps it up to date by itself. | link | host 14, root 15, loader 16, known 18, card 19, LOAD 20, LINK 21, store 22, asked 23, idOf 24, read 25, build 26, pics 27, show 30 |
 | `client/page.js` | the client page. Everything both screens share comes from the main tool: its style (the "look" part of index.html), | link | own 9, look 10, CSS 11, STORE_PHONE 21, BODY 31 |
 | `client/real3d.js` | the second 3D, for the client page, for checking a new design, and for making the client's pictures. | link and tool | canShow 3, LOOK 6, viewer 7, park 8, show 9, hide 10, start 11, put 16, wide 18, turn 24, use 25 |
 | `client/zip.js` | packs pictures into one file. They are already small, so nothing is squeezed. | link and tool | zip 2, crc 3, out 4, size 11 |
@@ -94,7 +94,7 @@
 | `parts/place.js` | the page where an image is placed under the keyline. It knows nothing about products: it gets an image and lines, and gives back the result. | when needed | host 3, clamp 32, run 132, leave 147, pressUse 148, mine 149 |
 | `parts/row.js` | one product in a list. The picture, the name and small lines under it. Edit, Client page, the phone and the client's link all use this one. | link and tool | el 3, PLAIN 4, productRow 6 |
 | `parts/settings.js` | More settings on Edit. Product, light and shadow, picture and PDF. Backup is in studio.js. | tool | BOOTH_SIZE 11, el 13, press 14, startSettings 17, number 19, MM 32, dial 36, fillShadow 37, oldLooks 40, fillLook 41, fillMaterial 50, balls 51, fill 57, can 62 |
-| `parts/share.js` | one link for each client, kept up to date by itself. Sharing starts with the product you have open. | tool | el 12, plainText 14, nameLink 15, linkOf 16, steady 18, wait 20, startShare 23, shares 24, all 25, wants 26, newest 27, shareOf 28, isOn 29, mark 31 |
+| `parts/share.js` | one link for one product, with its variants, kept up to date by itself. It belongs to the product you have open. | tool | el 12, plainText 14, nameLink 15, linkOf 16, steady 18, wait 20, startShare 23, shares 24, all 25, wants 26, newest 28, shareOf 29, olds 30, isOn 31 |
 | `parts/waiting.js` | the tab on Edit when a client answered. Yellow: a change is asked. Green: approved. It stays, whatever product is open, until you press the button on it. | tool | el 5, makeWaiting 8, tab 9 |
 
 ## 8. Edit, light, files and the rest
@@ -105,7 +105,7 @@
 | `backup.js` | every product, design and picture in one file, and the way back from that file. | tool | FILES 6, makeBackup 7, ids 8, readBackup 14, info 17, putBack 20, now 21 |
 | `downloads.js` | pictures and the client PDF. File names and types are chosen here, not by the person. | link and tool | saveFile 7, clean 11, fileName 12, breathe 14, clear 16, sizeText 18 |
 | `gallery.js` | the middle of both screens. Left column: only photos of the product. Top right, small: Flat view, Keyline, Compare size. | link and tool | LIFE_IDS 14, inOrder 16, viewOf 17, el 18, makeGallery 21, stage 22, beside 23, inSight 24, thumbs 25, more 33, bar 35, mine 36, views 37, glide 38 |
-| `history.js` | version names. Add one entry at the top for every update. NEXT holds what is planned. | tool | VERSIONS 3, NEXT 56, VERSION 57 |
+| `history.js` | version names. Add one entry at the top for every update. NEXT holds what is planned. | tool | VERSIONS 3, NEXT 59, VERSION 60 |
 | `life.js` | three real-life pictures for a product. The tool writes the prompt, ChatGPT makes the picture, you add it in the product window. | link and tool | LIFE 4, SHOOT 5, LIKE 7, prompt 9, real 11, booth 12, scene 13, square 20, url 21 |
 | `materials.js` | what the pack is made of. Standard is the clean look every product starts with. | tool | MATERIALS 3, STANDARD 4, FEEL 5, applyMaterial 11, feelShader 16 |
 | `pdf.js` | the client PDF. A4 landscape: 1 the product, 2 the design on its keyline, 3 the keyline only. | tool | INK 12, longDate 13, savePdf 15, pdf 18, shape 19, text 20, stroke 27, frame 28, paper 42, cell 43, sides 53, folds 63, label 70, sheets 95 |
@@ -119,4 +119,4 @@
 
 | File | What it is for | Where to look |
 |---|---|---|
-| `functions/[[path]].js` | The only server file. It keeps your products (D1, called DB) and pictures (KV, called FILES), checks who is signed in, and gives a client only their own link. | MINE 3, HEAD 4, json 5, b64 6, un64 7, ready 9, setup 10, get 11, put 12, secret 15, key 16, same 20, signedIn 21, google 26, pub 29, good 30, enter 35, hash 36, join 38, db 39, friends 47, db 48, slot 56, tooMany 57, wrong 58, mail 61, line 64, LINK 69, client 70, db 71, GUARDED 87, safe 88, card 89, name 93, tags 94, onRequest 98, url 99, clean 100 |
+| `functions/[[path]].js` | The only server file. It keeps your products (D1, called DB) and pictures (KV, called FILES), checks who is signed in, and gives a client only their own link. | MINE 3, HEAD 4, json 5, b64 6, un64 7, ready 9, setup 10, get 11, put 12, secret 15, key 16, same 20, signedIn 21, google 26, pub 29, good 30, enter 35, hash 36, join 38, db 39, friends 47, db 48, slot 56, tooMany 57, wrong 58, mail 61, line 64, LINK 69, onlyOne 71, all 72, client 75, db 76, GUARDED 92, safe 93, card 94, which 97, name 98, tags 99, onRequest 103, url 104, clean 105 |

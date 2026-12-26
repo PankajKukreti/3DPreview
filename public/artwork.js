@@ -1,4 +1,4 @@
-// VERSION v34f
+// VERSION v34k
 // artwork.js: reads a design file and cuts it into panels along the keyline.
 import { rectOf } from './panels.js';
 import { SHAPES, shapeFor, fits } from './shapes.js';
@@ -106,12 +106,12 @@ async function readPicture(file, want) {
 export async function readDesign(file, want, size) {
   boothSize = want === 'booth' ? { ...BOOTH, ...size } : null; let r;
   if (/\.svg$/i.test(file.name)) r = await readSvg(file, want); else if (/\.(pdf|ai)$/i.test(file.name)) r = await readPdf(file, want); else if (/\.(png|jpe?g|webp)$/i.test(file.name)) r = await readPicture(file, want);
-  else throw new Friendly('This kind of file cannot be read. Use SVG or PDF, or a PNG or JPG of the full keyline page.');
+  else throw new Friendly('This kind of file cannot be read. Use SVG, PDF, PNG or JPG.');
   if (r.shape === 'booth' && boothSize && !r.slots) r.sheet = toSlots(r.sheet, boothSize);
   r.checks = [[true, 'Fits the ' + SHAPES[r.shape].name.toLowerCase()], ...(r.checks || [[!r.tip, 'Sharp enough', r.tip]])];
   r.words = (r.words || []).map(t => t.replace(/\s+/g, ' ').trim()).filter(t => /^[A-Z0-9]/.test(t) && t.split(' ').length >= 3 && t.length >= 14 && t.length <= 70 && !/batch|expiry|manufactur|address|phone|email|www|@|p\.?o\.? box/i.test(t)).slice(0, 4); return r;
 }
-export const toBlob = (c, type = 'image/webp', q = .92) => new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Friendly('This computer could not make that size. Try a smaller size.')), type, q));
+export const toBlob = (c, type = 'image/webp', q = .92) => new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Friendly('This device could not make that size. Try a smaller size.')), type, q));
 
 // ---------- cutting ----------
 export function cutPanel(shape, panel, sheet, { dx = 0, dy = 0, scale = 100 } = {}, base = '#ffffff') {

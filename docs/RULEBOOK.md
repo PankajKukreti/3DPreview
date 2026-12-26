@@ -1,7 +1,7 @@
 # THE RULE BOOK · Real 3D Preview
 **One file. Nothing else to read.** Read all of it before every build. A new decision replaces the old rule here, at once.
 
-**Mistake counter: 555406 · Rating: 0 of 10**
+**Mistake counter: 565411 · Rating: 0 of 10**
 
 ## 0. LOCKED: hardcoded rules. They never change
 
@@ -932,5 +932,7 @@ Everything stays where it is on the live page. Locked.
 65. **The open product decides.** Whatever is shared, sent or saved belongs to the product that is open. Never "the first one" as a stopgap. Checked to the end, as the receiver sees it, with the second product of a client.
 66. **One link shows one product, with its variants. LOCKED.** No list of products, no sending of several at once. On a phone a link leaves only when its pictures are ready.
 67. **A link is short: company, one short word, six numbers.** The numbers are new for every link and stay the same for its life. Nothing else in the address, except the variant.
+68. **Before each update, tell what the receiver will see differently.** The client and the person who gets the link, not only the workshop. If they see nothing new, say that.
+69. **One job has one name everywhere.** Changing a design is "Update design". Old texts are looked for in every update that changes how something works.
 
 **v34e, mistake:** told 5 minutes, needed about 12. The first measurement came at the end and showed that the opening screen still covered the new picture. For speed work, look first at what the person really sees, before building, and plan the time for it.

@@ -1,4 +1,4 @@
-// VERSION v34h
+// VERSION v34k
 // studio.js: joins the screen to the box. One product is open at a time and every change saves itself.
 import { glideIn } from './theme/glide.js';
 import { keepFresh } from './theme/fresh.js';
@@ -40,7 +40,7 @@ const [{ startSettings }, { makeWaiting }, { makeStore }, { makeDownloads }, { m
   part('', 'Own colour', () => import('./picker.js')),
   part('', 'The menu', () => import('./phone/sheet.js')),
   part('', 'Full screen', () => import('./phone/big.js')),
-  part('', 'Add product and Upload new version', () => import('./product.js')),
+  part('', 'Add product and Update design', () => import('./product.js')),
   job('Download detailed PDF', () => import('./pdf.js')),
   job('Download keyline', () => import('./keyline.js')),
   job('Backup', () => import('./backup.js')),
@@ -123,7 +123,7 @@ let coverT; function covers(p) { clearTimeout(coverT); coverT = setTimeout(async
 // what the client may see of an update. Off: only the new design. On: Before and after, compared with the last design he was shown, not with the corrections in between
 const shownTo = (p, old, n, show) => { const from = p.base || p.history?.findLast(h => h.art) || old; return show ? { before: from, base: { art: n.art, adjust: copy(n.adjust || { dx: 0, dy: 0, scale: 100 }), booth: n.booth || p.booth || null } } : { before: null, base: from }; };
 async function getSheet(p) {
-  const first = '', key = onPhone() && p.lite?.of === p.art ? p.lite.id : p.art; if (!key) throw new Friendly('The design of ' + p.name + ' is missing. Please add it again with Upload new version.');
+  const first = '', key = onPhone() && p.lite?.of === p.art ? p.lite.id : p.art; if (!key) throw new Friendly('The design of ' + p.name + ' is missing. Please add it again with Update design.');
   if (!sheets[key]) { for (const k in sheets) if (Object.keys(sheets).length > 2) delete sheets[k]; sheets[key] = await loadImage(key ? await store.fileUrl(key) : first); }
   return sheets[key];
 }
@@ -286,7 +286,7 @@ function lifeOf(p) {
   for (const id of ALL_LIFE) { const f = have[id]; if (f && (f[0] === '@' ? own.includes(f) && !p.art : (p.lifeFor?.[id] ?? artOf(p)) === artOf(p))) out[id] = f; } return out;
 }
 let answers = []; const answerOf = p => answers.filter(q => q.product === p.id && q.is && (q.version || 1) === p.version).sort((x, y) => x.at < y.at ? 1 : -1)[0];
-share = startShare({ lookOf, now: () => now, products: () => products.filter(p => !p.deleted), store: () => store, sheetOf: p => getSheet({ ...p, lite: null }), sides, maker: () => maker(), lifeOf, fileUrl, say, chip, seeing: () => seeing, draw: () => list.draw(), loader: makeLoader($('wait')), busy: () => busy || win.isOpen() || paused, shape: shapeOf, size: sizeText, answer: q => answerOf(q) });
+share = startShare({ lookOf, gone: id => products.some(p => p.id === id && p.deleted), now: () => now, products: () => products.filter(p => !p.deleted), store: () => store, sheetOf: p => getSheet({ ...p, lite: null }), sides, maker: () => maker(), lifeOf, fileUrl, say, chip, seeing: () => seeing, draw: () => list.draw(), loader: makeLoader($('wait')), busy: () => busy || win.isOpen() || paused, shape: shapeOf, size: sizeText, answer: q => answerOf(q) });
 // a change you marked as done is finished. If the client writes again, it is new and shows again
 const isDone = p => { const a = answerOf(p); return a?.is === 'change' && a.at === p.doneAt; };
 const approvedNew = p => p.status === 'approved' && p.approvedFrom === 'client' && answerOf(p)?.is === 'approved' && answerOf(p).at !== p.doneAt, changeNew = p => p.status !== 'approved' && answerOf(p)?.is === 'change' && !isDone(p);
@@ -357,7 +357,7 @@ $('remindGo').onclick = () => { $('moreSet').open = $('backupSet').open = true; 
 // ---------- start ----------
 async function start() {
   try { viewer = window.viewer ??= createViewer($('stage'), { onDrag: dragged, onLost: () => crash(new Error('The 3D picture stopped (graphics card reset)')) }); }
-  catch (e) { throw new Friendly('This browser cannot show 3D. Please open Real 3D Preview in Chrome on a computer.'); }
+  catch (e) { throw new Friendly('This browser cannot show 3D. Please update your browser or try another one.'); }
   await onlyTab(); store = await openStore(); products = await store.list(); state = { ...await store.state() };
   for (const p of products) { p.look = { ...copy(DEFAULT_LOOK), ...p.look }; if (p.look.pose === 'flat') Object.assign(p, { mode: 'flat', look: { ...p.look, pose: 'closed', fold: 100 } }); }
   for (const p of products) if (READY_MADE[p.id] && !p.px && READY_MADE[p.id].px && !p.art) p.px = READY_MADE[p.id].px;
