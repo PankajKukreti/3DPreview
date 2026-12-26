@@ -15,7 +15,7 @@
 | `shapes.js` | the product shapes the Studio knows. A design is matched to a shape by the size of its artboard. | link and tool | SHAPES 6, MISSING 14, shapeOf 15, off 16, fits 17, shapeFor 18 |
 | `kinds.js` | the list of all kinds of products. A new kind is one file and one line here. The box is in panels.js, because all others use its tools. | link and tool | FILES 4, NAMES 11, KINDS 12, kind 13 |
 | `alone.js` | every part and every kind of product stands on its own. If one of them breaks, it is taken off the screen and all others go on working. | link and tool | broken 5, still 6, DRAWS 7, off 8, kindFrom 14, part 16, file 17, safe 18, job 24 |
-| `parts.js` | the switchboard. Every feature is one file in the parts folder and one line here. | link and tool | PARTS 3, isOn 19, hidden 20 |
+| `parts.js` | the switchboard. Every feature is one file in the parts folder and one line here. | link and tool | PARTS 4, isOn 20, hidden 21 |
 | `sides.js` | the names of the sides, which side faces you, and which sides have a design on them. Used by every screen, the pictures and the PDF. | link and tool | SIDE_NAMES 5, sideName 6, fullName 7, facing 9, bareSide 15, places 17, sidesOf 24 |
 | `artwork.js` | reads a design file and cuts it into panels along the keyline. | link and tool | boothSize 7, KEYLINE 12, CDN 13, canvas 15, loadImage 16, scripts 17, loadScript 18, pick 21, key 26, place 31, isBlank 36, readSvg 37, doc 38, box 40 |
 | `pictures.js` | the one place that makes product pictures. Always square, the whole product inside, no background. | link and tool | cut 4, png 5, picture 6, asCanvas 13, asPng 14, trim 16 |
@@ -82,7 +82,7 @@
 | `parts/background.js` | six backgrounds, the most used first. What is selected is what you see and what you download. | link and tool | el 7, PLAIN 8, light 9, icon 10, makeBackground 13, kind 14, css 15, add 16, pixel 20, pick 21, learn 22, draw 23, apply 27, tone 34 |
 | `parts/chip.js` | the one message, bottom centre: what it is about, and what is happening. It never jumps: the same message changes its words. | link and tool | el 2, makeChip 4, timer 5 |
 | `parts/compare.js` | the product beside something everybody knows, both at their true size. A hand for small packs, a person for big ones. | link and tool | HAND 7, hand 9, person 10, makeCompare 14, shown 15, sizeOf 16, draw 17, open 26, make 30, fresh 32, file 34, close 35, picture 38 |
-| `parts/downloads.js` | Download images, Download detailed PDF, and only the picture you see. Every step says which product and what is happening. | link and tool | wait 8, phone 9, makeDownloads 12, busy 13, lock 14, job 15, appleSave 27, images 31, all 43, pdf 47, one 55 |
+| `parts/downloads.js` | Download images, Download detailed PDF, and only the picture you see. Every step says which product and what is happening. | link and tool | wait 9, phone 10, makeDownloads 13, busy 14, lock 15, job 16, appleSave 28, images 32, all 44, pdf 48, one 56 |
 | `parts/feedback.js` | Send feedback opens the email of the phone or computer, with the product and its link already written. | link and tool | FEEDBACK 3, MAIL 4, makeFeedback 7 |
 | `parts/install.js` | Install app. Chrome and Edge can put the tool on the desktop with its own icon. The line shows only when that is possible. | when needed | start 3, line 5 |
 | `parts/invite.js` | Invite a friend. One link for one person, with full access. Only you see this part. | when needed | el 2, ask 3, LOOK 5, MAIL 6, start 7, name 9, box 10, shut 11, draw 12, open 21 |
@@ -105,7 +105,7 @@
 | `backup.js` | every product, design and picture in one file, and the way back from that file. | tool | FILES 6, makeBackup 7, ids 8, readBackup 14, info 17, putBack 20, now 21 |
 | `downloads.js` | pictures and the client PDF. File names and types are chosen here, not by the person. | link and tool | saveFile 7, clean 11, fileName 12, breathe 14, clear 16, sizeText 18 |
 | `gallery.js` | the middle of both screens. Left column: only photos of the product. Top right, small: Flat view, Keyline, Compare size. | link and tool | LIFE_IDS 14, inOrder 16, viewOf 17, el 18, makeGallery 21, stage 22, beside 23, inSight 24, thumbs 25, more 33, bar 35, mine 36, views 37, glide 38 |
-| `history.js` | version names. Add one entry at the top for every update. NEXT holds what is planned. | tool | VERSIONS 3, NEXT 54, VERSION 55 |
+| `history.js` | version names. Add one entry at the top for every update. NEXT holds what is planned. | tool | VERSIONS 3, NEXT 55, VERSION 56 |
 | `life.js` | three real-life pictures for a product. The tool writes the prompt, ChatGPT makes the picture, you add it in the product window. | link and tool | LIFE 4, SHOOT 5, LIKE 7, prompt 9, real 11, booth 12, scene 13, square 20, url 21 |
 | `materials.js` | what the pack is made of. Standard is the clean look every product starts with. | tool | MATERIALS 3, STANDARD 4, FEEL 5, applyMaterial 11, feelShader 16 |
 | `pdf.js` | the client PDF. A4 landscape: 1 the product, 2 the design on its keyline, 3 the keyline only. | tool | INK 12, longDate 13, savePdf 15, pdf 18, shape 19, text 20, stroke 27, frame 28, paper 42, cell 43, sides 53, folds 63, label 70, sheets 95 |

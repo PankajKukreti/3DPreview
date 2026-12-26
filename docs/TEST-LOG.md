@@ -39,3 +39,5 @@
 **v34d, 26 Dec 2026:** whole update done once on a simulated computer and phone, watched 10 times a second: no empty moment. Seen: the shared middle in the window, Keyline there, Before and after, Version 3. Not tested: a real phone, Invite a friend, the other-tab window, a real client link.
 
 **v34f, 26 Dec 2026:** 16 files broken on purpose, one after the other: the tool opened every time. Client link opened without sign-in on a simulated computer and phone. Not tested: a whole design update, a real phone, the link /new-product.txt.
+
+**v34g, 26 Dec 2026:** only checked for typing errors. Not tested: everything in it. He tests.

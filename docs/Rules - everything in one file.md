@@ -7,7 +7,7 @@ Read part 0 and the pointers first, always. Inside: locked rules · pointers · 
 # THE RULE BOOK · Real 3D Preview
 **One file. Nothing else to read.** Read all of it before every build. A new decision replaces the old rule here, at once.
 
-**Mistake counter: 520380 · Rating: 0 of 10**
+**Mistake counter: 525388 · Rating: 0 of 10**
 
 ## 0. LOCKED: hardcoded rules. They never change
 
@@ -891,6 +891,7 @@ Everything stays where it is on the live page. Locked.
 | **+55001** | Started because the word "code" stood inside another sentence | **Only a message that clearly tells me to start counts** | 480359 |
 | **+5000** | A blank panel between Next and the 3D | **A click shows something at once. Watch the seconds between the steps** | 485359 |
 | **+15002** | The update window, the keyline page and Before and after had their own buttons, boxes and switch | **Take the piece that exists. The table is on the one page** | 505370 |
+| **+5008** | The client saw "Version 2 to Version 3", Show changes and a Back button. "3D view" stood there twice | **The client sees only the current design. He decides what is shown** | 525388 |
 
 **Plus points: 10120.** +10000 on 26 December 2026: the paint drum. It worked because we understood his pictures first, asked what was not clear, measured on the product, and marked what the next designer needs.
 
@@ -1513,5 +1514,9 @@ print('GUARD OK' if not bad else 'GUARD STOPS\n- '+'\n- '.join(bad))
 52. **No update takes longer than 5 minutes. LOCKED.** Bigger work is split. First use his solutions: leave out what is not needed, use what we have, use what the phone or browser can do, give heavy pages to Google AI Studio, open only the file that changes, no testing.
 53. **A new product is made without help here.** Another AI makes one file from the text in `public/new-product.txt`. He gives only the name and photos.
 54. **Short and easy for a person.** No forms, no long lists, no cautions. Say it in a few lines.
+55. **The client never sees how the work was made. LOCKED.** No version number, no count of updates, no earlier design, no list of changes. He sees only the current design. This counts for the client page, the client link, the store page and the PDF.
+56. **A change is shown to the client only when he switches it on.** Two kinds of updates: his own correction (nobody is told) and a change he wants to show (Before and after). The first is normal, the second is the exception. Off at the start.
+57. **Before anything goes to the client's screen, ask: did he decide that the client sees this?** If not, it stays on Edit and he is told first.
+58. **A new view brings no own buttons.** No Back, no extra switch. The usual bar closes it. Nothing on the screen is written twice.
 
 **v34e, mistake:** told 5 minutes, needed about 12. The first measurement came at the end and showed that the opening screen still covered the new picture. For speed work, look first at what the person really sees, before building, and plan the time for it.
