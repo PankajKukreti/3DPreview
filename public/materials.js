@@ -1,6 +1,7 @@
+// VERSION v33e
 // materials.js: what the pack is made of. Standard is the clean look every product starts with.
 export const MATERIALS = [['standard', 'Standard'], ['card', 'Matt card'], ['gloss', 'Glossy card'], ['plastic', 'Plastic'], ['metal', 'Metal']];
-const STANDARD = { box: { roughness: .62, clearcoat: 0, env: 1 }, can: { roughness: .42, clearcoat: .22, coat: .3, env: 1 }, booth: { roughness: .46, clearcoat: .15, coat: .3, env: 1 }, bottle: { roughness: .36, clearcoat: .3, coat: .28, env: 1 } };
+const STANDARD = { box: { roughness: .62, clearcoat: 0, env: 1 }, can: { roughness: .42, clearcoat: .22, coat: .3, env: 1 }, drum: { roughness: .62, clearcoat: 0, env: 1 }, booth: { roughness: .46, clearcoat: .15, coat: .3, env: 1 }, bottle: { roughness: .36, clearcoat: .3, coat: .28, env: 1 } };
 const FEEL = {                                                     // paper: fibres you can see, the same on every side
   card: { roughness: 1, clearcoat: 0, env: .95, paper: 1 },
   gloss: { roughness: .5, clearcoat: 1, coat: .04, env: 1.15 },

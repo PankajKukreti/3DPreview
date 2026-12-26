@@ -1,7 +1,7 @@
 # THE RULE BOOK · Real 3D Preview
 **One file. Nothing else to read.** Read all of it before every build. A new decision replaces the old rule here, at once.
 
-**Mistake counter: 308275 · Rating: 0 of 10**
+**Mistake counter: 320295 · Rating: 0 of 10**
 
 ## 0. LOCKED: hardcoded rules. They never change
 
@@ -30,6 +30,16 @@
 | 20 | No address is given before it was opened. Say what opens there today |
 | 1a | The online store page shows only still pictures, one by one. No 3D view, Flat view, Keyline or Compare size there. The client page keeps all of them, that is the difference |
 | 21 | He tests look and feel. One check here: it opens, and the other products are the same |
+| 22 | **New product: understand first.** Before "code" he gets a table with bleed, trim (die cut), safety and real product size, and one line on what I see in his pictures. He says right or corrects it |
+| 23 | **Real size before shape.** Keyline, picture and real products on the internet must agree. If they do not, solve it before building and say which size is assumed |
+| 24 | **Client artwork is never stretched, moved or resized.** 100 percent, on the trim area. Only plain background may continue, and he is told how many millimetres |
+| 25 | **Measure, do not only calculate.** A QR code must be a square and a round logo round: in the file, on the product, on the screen. He gets the numbers |
+| 26 | **No line where the design meets itself.** The two edges must have the same colours |
+| 27 | **The product must look like his photo.** Metal is metal, paint is matte with fine grain, holes are holes, wires go in. No decoration that the real product does not have |
+| 28 | **The keyline helps the next designer.** It marks every place that must stay free, with its size: label boxes, handle, bump. The client's logo stands there once, white with a thin outline. The colour logo is in the PDF |
+| 29 | **The same on every screen.** Edit, Client page, client link, phone and computer read one list (`marks.js`) |
+| 30 | **Every addition needs a reason for the client.** If I cannot say in one line why the client needs it, it is not added |
+| 31 | **Zips only after "code start zipping".** Until then only the test page is updated |
 | 16 | Hints are movement, never text: one small wobble, once. No flicker |
 
 **Before “ready”, five questions about the part that changed:** many or few (1, 6, 10)? long or missing? another product? another device, a slow phone? is everything from the last version still there?
@@ -846,5 +856,16 @@ Everything stays where it is on the live page. Locked.
 | **+1000** | Tested again what was already finished, used his credits | **What is finished is not tested again** | 303272 |
 | **+5000** | Not obeying | **Zip ready = send and stop** | 308272 |
 | **+3** | The store page was made complicated | **The store page is a normal shop: only pictures, one by one** | 308275 |
+| **+2** | JPEG was not named as allowed, and one part of the book cannot be changed alone | **On the list for the next update** | 308277 |
+| **+3** | App icon understood wrong, three loading screens | **Ask first what is meant. On the list** | 308280 |
+| **+2** | Started before asking | **Ask first, then wait** | 308282 |
+| **+1** | Time told without the smart guide | **Smart guide first, then the time** | 308283 |
+| **+10001** | The drum was as square as the keyline, not tall like the picture | **New shape: check the real product size and his picture first. Does the keyline not match? Solve it before building** | 318284 |
+| **+1** | 8 minutes for a correction | **Correct only what is wrong, keep the rest** | 318285 |
+| **+2001** | The QR code was stretched, twice | **Client artwork is never stretched. Measure the QR code on the product before saying it is done** | 320286 |
+| **+6** | Line at the edges, wire not in the hole, circles on the lid, no grip, trim not named first, text not sharp | **New product: first a table of bleed, trim, safety and real size, and what I see in his pictures. He says right, then code** | 320292 |
+| **+3** | Label boxes, handle and bump were not marked, Client page forgotten | **Every keyline marks the places where no design may go, the same on every screen** | 320295 |
 
-**Plus points: 20.** The spine text ran from bottom to top. Seen before the print, told once, with the reason.
+**Plus points: 10020.** +10000 on 26 December 2026: the paint drum. It worked because we understood his pictures first, asked what was not clear, measured on the product, and marked what the next designer needs.
+
+**First 20 points:** The spine text ran from bottom to top. Seen before the print, told once, with the reason.

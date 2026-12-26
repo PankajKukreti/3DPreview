@@ -1,9 +1,10 @@
-// VERSION v33
+// VERSION v33e
 // shapes.js: the product shapes the Studio knows. A design is matched to a shape by the size of its artboard.
 import { PANELS, BOX } from './panels.js';
 import { CAN_PANELS } from './can.js';
 import { BOTTLE_PANELS } from './bottle.js';
 import { BOOK, BOOK_PANELS, BOOK_LABEL } from './book.js';
+import { DRUM, DRUM_PANELS, DRUM_LABEL, DRUM_KEY } from './drum.js';
 import { BOOTH, SLOTS, boothPanels } from './booth.js';
 
 export const SHAPES = {
@@ -25,6 +26,11 @@ SHAPES.book = {
   name: 'Paperback book', noun: 'Book', unit: 'in', page: { w: 834.264, h: 560.88 }, area: { x: 0, y: 0, w: 834.264, h: 560.88 }, scale: 4.1667,
   panels: [{ id: 'wrap', pts: [[0, 0], [834.264, 0], [834.264, 560.88], [0, 560.88]], art: 1 }], label: { ...BOOK_LABEL, panels: BOOK_PANELS }, size: () => ({ ...BOOK, top: BOOK.d }),
 };
+// the paint drum: one design all the way round. The die cut line is the edge
+{ const { x, y, w, h } = DRUM_KEY; SHAPES.drum = {
+  name: 'Paint drum 18 L', noun: 'Drum', page: { w: 2809.63, h: 1203.82 }, area: { x, y, w, h }, scale: 4,
+  panels: [{ id: 'wrap', pts: [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], art: 1 }], label: { ...DRUM_LABEL, panels: DRUM_PANELS }, size: () => ({ ...DRUM, top: DRUM.d }),
+}; }
 // the booth's flat sheet: header above, then left side, front and right side in a row. 72 points = 1 inch, 3 inch margin
 SHAPES.booth = {
   name: 'Promotion booth', noun: 'Booth', group: 'booth', unit: 'in', page: { w: 4896, h: 3744 }, area: { x: 216, y: 216, w: 4464, h: 3312 }, scale: 1.6, units: 2.48, flat: p => boothPanels(p.booth),

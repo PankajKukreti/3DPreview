@@ -5,6 +5,7 @@ import { BOOTH, SLOTS, boothPanels } from './booth.js';
 let boothSize = null;                                                // the size of the open booth, while its new design is read
 import { Friendly } from './report.js';
 import { namesPicture } from './names.js';
+import { marksOf } from './marks.js';
 
 const KEYLINE = /key|die|cut|crease|fold|guide|measure|extra|photo|no[ _]?print|^names|^layer[ _]2$/i;   // layer names that never print
 const CDN = 'https://cdn.jsdelivr.net/npm/';
@@ -119,7 +120,7 @@ export function cutPanel(shape, panel, sheet, { dx = 0, dy = 0, scale = 100 } = 
   return c;
 }
 // the panel names for Keyline only
-export function nameParts(viewer, key, shape, p) { for (const q of shape.panels) viewer.setNames(q.id, namesPicture(key, q.id, p)); }
+export function nameParts(viewer, key, shape, p) { for (const q of shape.panels) viewer.setNames(q.id, namesPicture(key, q.id, p)); viewer.setMarks(marksOf(p)?.boxes || []); }
 export async function wrap(viewer, shape, sheet, adjust, base) { for (const p of shape.panels) await viewer.setArt(p.id, cutPanel(shape, p, sheet, adjust, base)); }
 // a saved picture as a file, for the backup and for copies
 export async function blobOf(src) { try { const r = await fetch(src); if (r.ok) return await r.blob(); } catch { } const i = await loadImage(src), c = canvas(i.naturalWidth, i.naturalHeight); c.getContext('2d').drawImage(i, 0, 0); return toBlob(c, 'image/webp', .95); }

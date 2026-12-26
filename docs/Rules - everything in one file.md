@@ -7,7 +7,7 @@ Read part 0 and the pointers first, always. Inside: locked rules · pointers · 
 # THE RULE BOOK · Real 3D Preview
 **One file. Nothing else to read.** Read all of it before every build. A new decision replaces the old rule here, at once.
 
-**Mistake counter: 308275 · Rating: 0 of 10**
+**Mistake counter: 320295 · Rating: 0 of 10**
 
 ## 0. LOCKED: hardcoded rules. They never change
 
@@ -36,6 +36,16 @@ Read part 0 and the pointers first, always. Inside: locked rules · pointers · 
 | 20 | No address is given before it was opened. Say what opens there today |
 | 1a | The online store page shows only still pictures, one by one. No 3D view, Flat view, Keyline or Compare size there. The client page keeps all of them, that is the difference |
 | 21 | He tests look and feel. One check here: it opens, and the other products are the same |
+| 22 | **New product: understand first.** Before "code" he gets a table with bleed, trim (die cut), safety and real product size, and one line on what I see in his pictures. He says right or corrects it |
+| 23 | **Real size before shape.** Keyline, picture and real products on the internet must agree. If they do not, solve it before building and say which size is assumed |
+| 24 | **Client artwork is never stretched, moved or resized.** 100 percent, on the trim area. Only plain background may continue, and he is told how many millimetres |
+| 25 | **Measure, do not only calculate.** A QR code must be a square and a round logo round: in the file, on the product, on the screen. He gets the numbers |
+| 26 | **No line where the design meets itself.** The two edges must have the same colours |
+| 27 | **The product must look like his photo.** Metal is metal, paint is matte with fine grain, holes are holes, wires go in. No decoration that the real product does not have |
+| 28 | **The keyline helps the next designer.** It marks every place that must stay free, with its size: label boxes, handle, bump. The client's logo stands there once, white with a thin outline. The colour logo is in the PDF |
+| 29 | **The same on every screen.** Edit, Client page, client link, phone and computer read one list (`marks.js`) |
+| 30 | **Every addition needs a reason for the client.** If I cannot say in one line why the client needs it, it is not added |
+| 31 | **Zips only after "code start zipping".** Until then only the test page is updated |
 | 16 | Hints are movement, never text: one small wobble, once. No flicker |
 
 **Before “ready”, five questions about the part that changed:** many or few (1, 6, 10)? long or missing? another product? another device, a slow phone? is everything from the last version still there?
@@ -852,8 +862,264 @@ Everything stays where it is on the live page. Locked.
 | **+1000** | Tested again what was already finished, used his credits | **What is finished is not tested again** | 303272 |
 | **+5000** | Not obeying | **Zip ready = send and stop** | 308272 |
 | **+3** | The store page was made complicated | **The store page is a normal shop: only pictures, one by one** | 308275 |
+| **+2** | JPEG was not named as allowed, and one part of the book cannot be changed alone | **On the list for the next update** | 308277 |
+| **+3** | App icon understood wrong, three loading screens | **Ask first what is meant. On the list** | 308280 |
+| **+2** | Started before asking | **Ask first, then wait** | 308282 |
+| **+1** | Time told without the smart guide | **Smart guide first, then the time** | 308283 |
+| **+10001** | The drum was as square as the keyline, not tall like the picture | **New shape: check the real product size and his picture first. Does the keyline not match? Solve it before building** | 318284 |
+| **+1** | 8 minutes for a correction | **Correct only what is wrong, keep the rest** | 318285 |
+| **+2001** | The QR code was stretched, twice | **Client artwork is never stretched. Measure the QR code on the product before saying it is done** | 320286 |
+| **+6** | Line at the edges, wire not in the hole, circles on the lid, no grip, trim not named first, text not sharp | **New product: first a table of bleed, trim, safety and real size, and what I see in his pictures. He says right, then code** | 320292 |
+| **+3** | Label boxes, handle and bump were not marked, Client page forgotten | **Every keyline marks the places where no design may go, the same on every screen** | 320295 |
 
-**Plus points: 20.** The spine text ran from bottom to top. Seen before the print, told once, with the reason.
+**Plus points: 10020.** +10000 on 26 December 2026: the paint drum. It worked because we understood his pictures first, asked what was not clear, measured on the product, and marked what the next designer needs.
+
+**First 20 points:** The spine text ran from bottom to top. Seen before the print, told once, with the reason.
+
+---
+
+# Smart build: read this before every build
+
+**One rule above all: never make what is already made.**
+
+## 1. Before any code
+1. Write the list of changes. One line each.
+2. Write the minutes beside each line.
+3. Every line over **2 minutes** goes through the five questions below.
+4. Tell him the total time in one line. Start only on the word **"code"**.
+
+## 2. The five questions, for every part over 2 minutes
+Ask them in this order. Stop at the first yes.
+
+| | Question | If yes |
+|---|---|---|
+| 1 | Do we need it at all? What happens if we leave it out? | Leave it out |
+| 2 | Is it already in our own files? | Move it or change its colour. Do not write it again |
+| 3 | Does the phone or the browser already do it? (swipe, zoom, share, Back, save, fit to size) | Use that |
+| 4 | Is there ready, free code online that we are allowed to use? | Take it, change only colours and words |
+| 5 | Can it be cut into smaller parts? | Cut it, and ask the five questions again for each part |
+
+**No endless loop:** at most 3 rounds for one part. If it is still over 2 minutes, tell him in two lines what is heavy and what the lighter way is. He decides.
+
+## 3. While building
+- Everything comes from one place: names, colours, sizes, buttons. Change it there, and it changes everywhere.
+- Bars keep their size. The product fills the space that is left. Remove a part, and the rest adjusts by itself.
+- Every feature has one on/off line.
+- Build all points together, once. No versions in between.
+- No new words, no new buttons, no new page style without asking.
+
+## 4. Checking
+- His approved picture is the plan. Build exactly that.
+- One check only: it opens without sign-in, nothing overlaps, the computer version is unchanged.
+- Fix only what is really broken. Do not test the same thing twice.
+- He tests swipe, hold and tap on his own phone.
+- Say plainly what was not checked.
+
+## 5. Talking to him
+- Two lines. A longer answer only when he asks for it.
+- One picture before the code, not ten messages.
+- When he gives feedback: write it down, wait for "that's all", then change once.
+- Never start anything without his word.
+
+## 6. Used on the phone build (v31)
+
+| Part | First plan | Smart way |
+|---|---|---|
+| Swipe between photos | Write it | The phone's own swipe |
+| Zoom | Write it | The phone's own two-finger zoom |
+| Share | Link, copy, paste | The phone's own share menu |
+| Sizes | Calculate them | The browser fits by ratio |
+| Loading screen | New one | The one we have, new colour |
+| Name, colours, About, downloads | New phone page | The same parts, moved |
+| **Time** | **85 minutes** | **about 8 minutes** |
+
+## 7. Adding a new product: the order that works
+Learned with the paint drum. Do it in this order, and it is right the first time.
+
+**Before "code"**
+1. Look at every picture he sent. Write what you see: shape, height against width, material, lid, handle, rings, holes.
+2. Read the keyline: bleed, trim, safety, panel middles, places that must stay free. Send him the table.
+3. Check the real size of this kind of product on the internet, at least two sellers.
+4. Does the keyline height fit the product? Round product: width = design length ÷ 3.1416. Tell him at once if it does not fit.
+5. Ask only what the files cannot answer: size, colour of the lid, handle up or down, is a frame printed or only a guide.
+
+**Building**
+6. Reuse: a round or wrapped shape starts from `drum.js`, `can.js` or `book.js`. The list of places to connect a new shape is in MAP.md.
+7. The design goes on at 100 percent on the trim area. A shape that is narrower at the base shrinks the design by the same amount in width and in height.
+8. Missing height: continue only the background, the same amount above and below. Blend the two edges so there is no line.
+9. Long design: two pictures, front half and back half, so small text stays sharp. No grain on white text, logos and codes.
+10. Places that must stay free belong to the product (`areas`). Handle and bump belong to the shape.
+11. Handle and lid colour use the switches we already have: Show cap and Cap colour.
+
+**Checking, once**
+12. Measure the QR code or a round logo: file, product, screen. Give him the numbers.
+13. Turn it all the way round: the line behind the handle, the back, the top.
+14. Look at Keyline, Flat view and the PDF.
+15. Say what was not tested. Zip only on his word.
+
+---
+
+# What 27 versions taught us
+
+**For any AI, or any person, who builds a tool for a client.**
+
+One web tool for showing packaging in 3D took 27 versions. The 3D, the saving and the sharing were not the main problem. **Most versions were needed because of small things a client sees in the first ten seconds.**
+
+## Before you build
+
+### 1. Find the reason first
+
+**What went wrong:** The words were followed and the reason was missed. This was the biggest cause of all.
+
+*Example:* “No clutter” was heard as “delete the settings”. It meant “fold them away”.
+
+**Do this: Write one line: what is this for? Then build.**
+
+### 2. Give good advice early
+
+**What went wrong:** A better way to build it was known, but it was only said after he asked.
+
+*Example:* Making every feature a separate part would have saved many slow updates.
+
+**Do this: Say the better way before building, with the reason and the time.**
+
+### 3. Plan one feature, one file
+
+**What went wrong:** New parts were added on top of old ones.
+
+*Example:* One small feature lived in four files, so every small change became heavy.
+
+**Do this: One feature, one file, one line to switch it off. Decide this on day one.**
+
+### 4. Answer first, then work
+
+**What went wrong:** Too much was built at once, in silence.
+
+*Example:* Ten changes together, his questions not answered, and a long wait.
+
+**Do this: Answer the questions, say the time, then build in small parts.**
+
+## While you build
+
+### 5. Lock what is finished
+
+**What went wrong:** Finished things were changed again.
+
+*Example:* A big PDF button became a tiny line of text. Nobody had asked for that.
+
+**Do this: Never move, shrink or delete a finished thing without asking.**
+
+### 6. Put the client's screen first
+
+**What went wrong:** The maker's screen got more care than the screen the client sees.
+
+*Example:* The client page still had photo names and buttons that made no sense to a client.
+
+**Do this: Finish the client's screen before polishing your own.**
+
+### 7. Give each thing its right size
+
+**What went wrong:** Everything looked equally important.
+
+*Example:* Invite, Sign out and Version history all looked the same.
+
+**Do this: The most used thing is biggest and first. The rare thing is small and last.**
+
+### 8. Use everyday words
+
+**What went wrong:** It was checked that a button works, not that a client understands it.
+
+*Example:* A photo was named “Front and side”. It is now “3D view”.
+
+**Do this: Read every word aloud. If a normal person would not say it, change it.**
+
+### 9. Make the screen tell the truth
+
+**What went wrong:** The screen said one thing and showed another.
+
+*Example:* “Transparent” was selected, but the screen showed grey. A Send button only pretended to send.
+
+**Do this: What is selected is what you see and what you get. A button that does not work must not be there.**
+
+## Before you send
+
+### 10. Look with your own eyes
+
+**What went wrong:** The code was trusted and the result was not looked at closely.
+
+*Example:* A border was drawn twice, and a selected photo was not highlighted.
+
+**Do this: Click every button on every screen, and on a phone.**
+
+### 11. Compare with the last version
+
+**What went wrong:** Useful things went missing without anyone noticing.
+
+*Example:* The “More settings” button disappeared in one update.
+
+**Do this: Check that everything from the last version is still there, in the same place.**
+
+### 12. Say what is not done
+
+**What went wrong:** A missing part was found by him, not told to him.
+
+*Example:* The store page was left out of a version, and he had to ask where it was.
+
+**Do this: Say plainly, at the top, what is missing and what was not checked.**
+
+### 13. Fix the cause, not the spot
+
+**What went wrong:** The same kind of fault came back in a new place.
+
+*Example:* Alignment and sizes were corrected on one screen and were wrong on the next.
+
+**Do this: Turn each fault into a rule, then check every screen against it.**
+
+## Checklist before every delivery
+
+1. **Reason:** can I say in one line why each button is there?
+2. **Nothing lost:** is every finished thing still in its place?
+3. **Works:** did I click every button, also on a phone?
+4. **Truth:** does the screen show exactly what is selected?
+5. **Words:** is every word plain, and said only once?
+6. **Size:** is the most used thing the biggest?
+7. **Space:** does anything touch, overlap or get cut off?
+8. **Text:** is anything smaller than 13px?
+9. **Dummy content:** can anyone mistake it for real? A price of 999 looks real. 000 does not.
+10. **Honesty:** did I say what is not done and not checked?
+
+**If one answer is wrong, it is not ready.**
+
+## Why there was a mistake counter
+
+The counter reached 3441. That is not 3441 separate faults. Some mistakes were counted 50, 100 or 1000 times, and the total was once doubled, because they were repeated.
+
+**A new mistake costs a little. The same mistake again costs trust.**
+
+It worked because every point was written down, repeats became visible, and each fault became a rule.
+
+## What the paint drum taught us (26 December 2026)
+
+| What went wrong | Why | The lesson |
+|---|---|---|
+| The drum was square | I followed the keyline and not his picture | When two sources do not agree, stop and ask. Check real products first |
+| The QR code was stretched, and after my correction even more | I calculated and did not measure. The correction went in the wrong direction | Measure on the product before saying it is done |
+| The background was stretched | I wanted to fill the height quickly | Client artwork stays as it is. Continue plain background, equally above and below |
+| It looked like plastic | One flat grey for all metal | Tin has soft light and dark. Paint is matte with fine grain |
+| Circles on the lid | I added decoration | Only what the real product has |
+| The wire lay on top of the knob, no grip | I did not look closely at the photo | Look at every joint: what goes into what |
+| A line on the back | The two edges of the design had different colours | Compare both edges before wrapping |
+| Small text was not sharp | One picture for a very long design | Split a long design into two pictures |
+| Free places were not marked | I thought of the picture, not of the next designer | The keyline is a tool for the next person |
+| I tested again and again, and zipped too early | I wanted to be sure | One look, then his word |
+
+**What went right, and must be repeated**
+- Understanding first, building second. The last version was right because everything was clear before "code".
+- He measured with the QR code. That is now our own check.
+- One list for all screens. Nothing can differ.
+- Saying plainly what is assumed and what is not tested.
+
+**The one question for every addition: what does the client, or the next designer, get from this?** No answer means it is not added.
 
 ---
 
@@ -901,7 +1167,7 @@ Phone and computer differ only in **where** things stand. Everything below is th
 | Large photo | `public/phone/big.js` | 7 |
 | Panel with the download choice | `public/phone/sheet.js` | 4 |
 | Menu, share icon | `public/phone/shell.js` | 9 |
-| Product size on the screen | `public/viewer.js` | 151 |
+| Product size on the screen | `public/viewer.js` | 153 |
 | White page or link does not open | `public/client/link.js` | 29 |
 
 ### Online store page
@@ -941,7 +1207,7 @@ Phone and computer differ only in **where** things stand. Everything below is th
 | Product list on the left | `public/products.js` | 56 |
 | Folders, drag and drop | `public/products.js` | 81 |
 | Add product, Upload new version | `public/product.js` | 18 |
-| More settings | `public/parts/settings.js` | 15 |
+| More settings | `public/parts/settings.js` | 16 |
 | Invite a friend | `public/parts/invite.js` | 7 |
 | Install app | `public/parts/install.js` | 3 |
 | Version history text | `public/history.js` | 3 |
@@ -965,7 +1231,7 @@ Phone and computer differ only in **where** things stand. Everything below is th
 | Answer tab on Edit | `public/parts/waiting.js` | 8 |
 | Share link | `public/parts/share.js` | 22 |
 | 3D view, Flat view, Keyline | `public/gallery.js` | 19 |
-| Turning, camera, light | `public/viewer.js` | 158 |
+| Turning, camera, light | `public/viewer.js` | 160 |
 | Loading screen | `public/loader.js` | 6 |
 
 ### Look and words
@@ -999,8 +1265,8 @@ Phone and computer differ only in **where** things stand. Everything below is th
 
 - **`functions/[[path]].js`** (137 lines): The only server file. It keeps your products (D1, called DB) and pictures (KV, called FILES), checks who is signed in, and gives a client only their o  
   MINE: 3, HEAD: 4, json: 5, un64: 7, setup: 10, same: 20, signedIn: 21, google: 26, enter: 35, hash: 36, join: 38, friends: 47, slot: 56, tooMany: 57, wrong: 58, mail: 61, line: 64, LINK: 69, client: 70, GUARDED: 87, safe: 88, card: 89, onRequest: 98
-- **`public/artwork.js`** (126 lines): artwork.js: reads a design file and cuts it into panels along the keyline.  
-  canvas: 12, loadImage: 13, scripts: 14, loadScript: 15, pick: 18, place: 28, isBlank: 33, readSvg: 34, liveText: 41, draw: 43, lost: 51, smallPhoto: 55, readPdf: 67, readBooth: 79, pages: 80, byShape: 81, real: 83, sheet: 84, missing: 89, toSlots: 92, flat: 93, wordsOf: 97, readPicture: 98, readDesign: 103, toBlob: 111, cutPanel: 114, nameParts: 122, wrap: 123, blobOf: 125
+- **`public/artwork.js`** (127 lines): artwork.js: reads a design file and cuts it into panels along the keyline.  
+  canvas: 13, loadImage: 14, scripts: 15, loadScript: 16, pick: 19, place: 29, isBlank: 34, readSvg: 35, liveText: 42, draw: 44, lost: 52, smallPhoto: 56, readPdf: 68, readBooth: 80, pages: 81, byShape: 82, real: 84, sheet: 85, missing: 90, toSlots: 93, flat: 94, wordsOf: 98, readPicture: 99, readDesign: 104, toBlob: 112, cutPanel: 115, nameParts: 123, wrap: 124, blobOf: 126
 - **`public/backgrounds.js`** (72 lines): backgrounds.js: colour, gradient, ready images, own image or nothing, painted the same on screen and in downloads.  
   shade: 2, READY: 5, kindOf: 30, GRADIENTS: 32, styleOf: 33, placeOf: 35, paintBackground: 38, ready: 47, designGradients: 57, light: 68, main: 69
 - **`public/backup.js`** (24 lines): backup.js: every product, design and picture in one file, and the way back from that file.  
@@ -1026,25 +1292,29 @@ Phone and computer differ only in **where** things stand. Everything below is th
 - **`public/computer/look.js`** (13 lines): computer/look.js: only the places on a computer. The theme is in theme/theme.js
 - **`public/downloads.js`** (19 lines): VERSION v33  
   saveFile: 7, clean: 11, fileName: 12, breathe: 14, clear: 16, sizeText: 18
-- **`public/gallery.js`** (103 lines): VERSION v33b  
+- **`public/drum.js`** (110 lines): VERSION v33e  
+  DRUM: 8, DRUM_PANELS: 9, DRUM_KEY: 10, DRUM_MARKS: 12, LEAN: 14, face: 16, ROWS: 17, spot: 20, lathe: 21, petals: 23, cols: 24, noise: 31, picture: 32, SHINE: 34, band: 37, disc: 39, paint: 43, makeDrum: 44, strips: 80, redGeo: 84, shape: 88, marks: 95, outline: 99
+- **`public/gallery.js`** (103 lines): VERSION v33e  
   LIFE_IDS: 12, inOrder: 14, viewOf: 15, makeGallery: 19, stage: 20, beside: 21, inSight: 22, thumbs: 23, more: 31, views: 35, glide: 36, hello: 43, wayBack: 44, words: 52, firstTip: 54, near: 57, still: 59, show: 60, slide: 67, setMode: 73, large: 81, hasCompare: 85, seen: 89
-- **`public/history.js`** (48 lines): VERSION v33b  
-  VERSIONS: 3, NEXT: 46
+- **`public/history.js`** (49 lines): VERSION v33e  
+  VERSIONS: 3, NEXT: 47
 - **`public/icons.js`** (4 lines): icons.js: the small line icons, the same on every screen.  
   ICON: 3
 - **`public/index.html`** (248 lines): styles and page
-- **`public/keyline.js`** (78 lines): VERSION v33  
-  NAMES: 13, keylineSvg: 17, flat: 18, text: 19, names: 20, booth: 64
+- **`public/keyline.js`** (89 lines): VERSION v33e  
+  NAMES: 15, keylineSvg: 19, drum: 20, text: 21, names: 22, booth: 75
 - **`public/life.js`** (25 lines): VERSION v33  
   LIFE: 4, SHOOT: 5, LIKE: 7, prompt: 9, real: 11, scene: 13, square: 20
 - **`public/live/door.js`** (26 lines): VERSION v33a  
   started: 4, enter: 6, invited: 9, open: 13, forget: 22
 - **`public/loader.js`** (31 lines): loader.js: the one loading picture for every screen. The product, one big line, a bar with the time on its right, and one small line to read.  
   FACTS: 2, times: 4, makeLoader: 6, note: 10, stop: 11, tick: 12
-- **`public/materials.js`** (25 lines): materials.js: what the pack is made of. Standard is the clean look every product starts with.  
-  MATERIALS: 2, STANDARD: 3, FEEL: 4, applyMaterial: 10, feelShader: 15
-- **`public/names.js`** (28 lines): VERSION v33  
-  BOX_NAMES: 6, tidy: 7, namesOn: 8, ORDER: 16, panelSizes: 17, namesPicture: 18
+- **`public/marks.js`** (25 lines): VERSION v33e  
+  marksOf: 7, wordsFor: 9, drawMarks: 11, drawLogo: 20
+- **`public/materials.js`** (26 lines): VERSION v33e  
+  MATERIALS: 3, STANDARD: 4, FEEL: 5, applyMaterial: 11, feelShader: 16
+- **`public/names.js`** (29 lines): VERSION v33e  
+  BOX_NAMES: 7, tidy: 8, namesOn: 9, ORDER: 17, panelSizes: 18, namesPicture: 19
 - **`public/panels.js`** (165 lines): panels.js: the N50 box. Its keyline, panel shapes, red lines and panel names.  
   side: 16, FLAT: 27, PANELS: 29, rectOf: 39, BOARD: 47, insetPolygon: 49, panelGeometry: 60, area: 62, paperGrain: 79, makeCap: 87, flange: 89, keyLines: 106, lines: 107, lineGeometry: 116, draw: 122, LABELS: 134, labelSpot: 140, makeSign: 144, makeLabels: 152, group: 153
 - **`public/parts.js`** (21 lines): parts.js: the switchboard. Every feature is one file in the parts folder and one line here.  
@@ -1071,14 +1341,14 @@ Phone and computer differ only in **where** things stand. Everything below is th
   LOREM: 8, STARS: 10, makeStore: 14, fill: 21
 - **`public/parts/pixel.js`** (47 lines): VERSION v32c  
   makePixel: 14, shot: 17, open: 26
-- **`public/parts/settings.js`** (68 lines): settings.js: More settings on Edit. Product, light and shadow, picture and PDF. Backup is in studio.js.  
-  press: 12, startSettings: 15, number: 17, dial: 34, fillShadow: 35, oldLooks: 38, fillLook: 39, fillMaterial: 48, balls: 49, fill: 55
-- **`public/parts/share.js`** (107 lines): VERSION v33  
+- **`public/parts/settings.js`** (69 lines): VERSION v33e  
+  press: 13, startSettings: 16, number: 18, dial: 35, fillShadow: 36, oldLooks: 39, fillLook: 40, fillMaterial: 49, balls: 50, fill: 56
+- **`public/parts/share.js`** (107 lines): VERSION v33e  
   plainText: 13, nameLink: 14, linkOf: 15, steady: 17, wait: 19, startShare: 22, shares: 23, wants: 25, newest: 26, shareOf: 27, isOn: 28, mark: 30, late: 31, plain: 32, forReal: 33, cardOf: 36, pack: 37, save: 46, later: 49, sync: 50, share: 64, link: 70, copy: 76, allOf: 89, pickT: 93, rename: 95, loading: 99
 - **`public/parts/waiting.js`** (17 lines): waiting.js: the tab on Edit when a client answered. Yellow: a change is asked. Green: approved. It stays, whatever product is open, until you press th  
   makeWaiting: 8
-- **`public/pdf.js`** (119 lines): VERSION v33  
-  longDate: 11, savePdf: 13, shape: 17, text: 18, stroke: 25, frame: 26, paper: 40, cell: 41, sides: 51, folds: 61, label: 68, sheets: 85
+- **`public/pdf.js`** (128 lines): VERSION v33e  
+  longDate: 12, savePdf: 14, shape: 18, text: 19, stroke: 26, frame: 27, paper: 41, cell: 42, sides: 52, folds: 62, label: 69, sheets: 94
 - **`public/phone/back.js`** (6 lines): back.js: the Back button of the phone closes what is open: the menu or the large photo.  
   open: 2, layer: 4, back: 5
 - **`public/phone/big.js`** (30 lines): big.js: a tap on the photo shows it large on a dark screen. Two fingers zoom, two taps too. Close: the cross, a swipe up or down, or Back.  
@@ -1102,9 +1372,9 @@ Phone and computer differ only in **where** things stand. Everything below is th
   steps: 3, note: 4, quiet: 13, crash: 16, close: 21
 - **`public/shadow.js`** (98 lines): shadow.js: the shadow and the reflection on the table.  
   SHADOWS: 6, KIND: 7, samples: 11, tableShadow: 19, area: 24, strength: 31, tableMirror: 67, target: 68
-- **`public/shapes.js`** (37 lines): VERSION v33  
-  SHAPES: 9, shapeOf: 33, fits: 35, shapeFor: 36
-- **`public/sides.js`** (32 lines): VERSION v33  
+- **`public/shapes.js`** (43 lines): VERSION v33e  
+  SHAPES: 10, shapeOf: 39, fits: 41, shapeFor: 42
+- **`public/sides.js`** (33 lines): VERSION v33e  
   SIDE_NAMES: 5, sideName: 6, fullName: 7, facing: 9, bareSide: 15, places: 17, sidesOf: 24
 - **`public/store.js`** (30 lines): store.js: keeps products and pictures in your own space online.  
   browserStore: 3, open: 4, liveStore: 20, send: 22, openStore: 29
@@ -1117,9 +1387,9 @@ Phone and computer differ only in **where** things stand. Everything below is th
 - **`public/theme/glide.js`** (28 lines): VERSION v32c  
   EASE: 3, breathe: 6, wobble: 14, glideIn: 17, chosen: 18
 - **`public/theme/theme.js`** (28 lines): VERSION v33a
-- **`public/viewer.js`** (362 lines): VERSION v33b  
-  pose: 16, POSES: 18, ease: 23, MODES: 27, DEFAULT_LOOK: 34, createViewer: 39, lamps: 52, grain: 61, uWhite: 63, MAKE: 88, solid: 89, shape: 90, setBoard: 96, fold: 101, foldBox: 107, applyMix: 133, getFolds: 141, setFolds: 142, foldsFor: 143, fitDistance: 144, withLabels: 149, fillPhone: 151, moveCamera: 158, aimLights: 170, applyLook: 180, wallLine: 190, paint: 197, draw: 198, picture: 203, sharp: 204, resize: 205, frame: 214, pressed: 243, VIEWS: 248, viewOf: 249, LEFT: 250, quiet: 252, hold: 253, setMix: 254, size: 255
-- **`public/words.js`** (9 lines): VERSION v33  
+- **`public/viewer.js`** (370 lines): VERSION v33e  
+  pose: 17, POSES: 19, ease: 24, MODES: 28, DEFAULT_LOOK: 35, halfOf: 40, createViewer: 41, lamps: 54, grain: 63, uWhite: 65, MAKE: 90, solid: 91, shape: 92, setBoard: 98, fold: 103, foldBox: 109, applyMix: 135, getFolds: 143, setFolds: 144, foldsFor: 145, fitDistance: 146, withLabels: 151, fillPhone: 153, moveCamera: 160, aimLights: 172, applyLook: 182, wallLine: 192, paint: 199, draw: 200, picture: 205, sharp: 206, resize: 207, frame: 216, pressed: 245, VIEWS: 250, viewOf: 251, LEFT: 252, quiet: 254, hold: 255, setMix: 256
+- **`public/words.js`** (9 lines): VERSION v33e  
   longDate: 3, safeName: 4, thing: 5, intoView: 8
 
 ---
@@ -1145,6 +1415,14 @@ Phone and computer differ only in **where** things stand. Everything below is th
 **v33a, 25 Dec 2026, simulated computer and phone:** Upload ZIP closes the window and opens the book, four icons at 1000 and 1240 px, 3D view light grey on a photo, a tapped small picture passes no others, store page: 3D view button grey, yellow, the finger turns, grey again. NOT confirmed: the swipe on the store page, because the simulated swipe moved no picture, not even a plain photo. Not tested: a real phone, the logo at the start.
 
 **v33b, 25 Dec 2026:** store page opened once on a simulated phone. Not tested: the swipe on a real phone.
+
+**v33c, 26 Dec 2026:** new product paint drum 18 L, opened once on a simulated computer. Not tested: a real phone.
+
+**v33d, 26 Dec 2026:** paint drum corrected to 297 × 275 × 370 mm, real tin and matte grain. Opened once on a simulated computer. Not tested: a real phone.
+
+**v33d, 26 Dec 2026, later:** design at 100 percent, label boxes, handle, bump and logo on the keyline. Seen once: Keyline, Flat view, PDF pages 2 and 3, keyline file. Not tested: a client link, a real phone.
+
+**v33e, 26 Dec 2026:** the finished drum, the same as the test page he approved. New small picture in Add product.
 
 ---
 

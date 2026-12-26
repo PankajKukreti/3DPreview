@@ -1,6 +1,7 @@
-// VERSION v33b
+// VERSION v33e
 // history.js: version names. Add one entry at the top for every update. NEXT holds what is planned.
 export const VERSIONS = [
+  { name: 'v33e Drum · 26 Dec 2026', why: 'A new kind of product: a paint drum', changes: ['New shape in Add product: Paint drum 18 L, 297 × 275 × 370 mm, with tin lid, raised ring and handle', 'The design stands on it at 100 percent, nothing is stretched', 'Keyline and Flat view mark the label boxes, the handle and the bump. The keyline also carries the logo', 'The handle can be hidden and the lid can have another colour, in More settings'] },
   { name: 'v33b Shop · 25 Dec 2026', why: 'The store page had 3D, and a swipe turned the product', changes: ['The online store page shows only still pictures, one by one, like a normal shop', '3D view, Flat view, Keyline and Compare size stay on the client page'] },
   { name: 'v33a Calm · 25 Dec 2026', why: 'The yellow outline jumped from box to box', changes: ['The chosen small picture grows a little inside its box. The outline appears in place and nothing travels', 'When a photo is open, 3D view is light grey with its icon: tap it to go back', 'Upload ZIP in Add product brings in a finished product and opens it', 'The logo stays until the tool is ready', 'All icons on a small laptop too'] },
   { name: 'v33 Book · 25 Dec 2026', why: 'A new kind of product: a paperback book', changes: ['New shape in Add product: Paperback book, 5.07 × 7.79 inches with a 1.447 inch spine', 'Its keyline, flat view, sizes in inches and detailed PDF', 'Photos of a product shoot can stand after the plain sides'] },

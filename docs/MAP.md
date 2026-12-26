@@ -42,7 +42,7 @@ Phone and computer differ only in **where** things stand. Everything below is th
 | Large photo | `public/phone/big.js` | 7 |
 | Panel with the download choice | `public/phone/sheet.js` | 4 |
 | Menu, share icon | `public/phone/shell.js` | 9 |
-| Product size on the screen | `public/viewer.js` | 151 |
+| Product size on the screen | `public/viewer.js` | 153 |
 | White page or link does not open | `public/client/link.js` | 29 |
 
 ### Online store page
@@ -82,7 +82,7 @@ Phone and computer differ only in **where** things stand. Everything below is th
 | Product list on the left | `public/products.js` | 56 |
 | Folders, drag and drop | `public/products.js` | 81 |
 | Add product, Upload new version | `public/product.js` | 18 |
-| More settings | `public/parts/settings.js` | 15 |
+| More settings | `public/parts/settings.js` | 16 |
 | Invite a friend | `public/parts/invite.js` | 7 |
 | Install app | `public/parts/install.js` | 3 |
 | Version history text | `public/history.js` | 3 |
@@ -106,7 +106,7 @@ Phone and computer differ only in **where** things stand. Everything below is th
 | Answer tab on Edit | `public/parts/waiting.js` | 8 |
 | Share link | `public/parts/share.js` | 22 |
 | 3D view, Flat view, Keyline | `public/gallery.js` | 19 |
-| Turning, camera, light | `public/viewer.js` | 158 |
+| Turning, camera, light | `public/viewer.js` | 160 |
 | Loading screen | `public/loader.js` | 6 |
 
 ### Look and words
@@ -140,8 +140,8 @@ Phone and computer differ only in **where** things stand. Everything below is th
 
 - **`functions/[[path]].js`** (137 lines): The only server file. It keeps your products (D1, called DB) and pictures (KV, called FILES), checks who is signed in, and gives a client only their o  
   MINE: 3, HEAD: 4, json: 5, un64: 7, setup: 10, same: 20, signedIn: 21, google: 26, enter: 35, hash: 36, join: 38, friends: 47, slot: 56, tooMany: 57, wrong: 58, mail: 61, line: 64, LINK: 69, client: 70, GUARDED: 87, safe: 88, card: 89, onRequest: 98
-- **`public/artwork.js`** (126 lines): artwork.js: reads a design file and cuts it into panels along the keyline.  
-  canvas: 12, loadImage: 13, scripts: 14, loadScript: 15, pick: 18, place: 28, isBlank: 33, readSvg: 34, liveText: 41, draw: 43, lost: 51, smallPhoto: 55, readPdf: 67, readBooth: 79, pages: 80, byShape: 81, real: 83, sheet: 84, missing: 89, toSlots: 92, flat: 93, wordsOf: 97, readPicture: 98, readDesign: 103, toBlob: 111, cutPanel: 114, nameParts: 122, wrap: 123, blobOf: 125
+- **`public/artwork.js`** (127 lines): artwork.js: reads a design file and cuts it into panels along the keyline.  
+  canvas: 13, loadImage: 14, scripts: 15, loadScript: 16, pick: 19, place: 29, isBlank: 34, readSvg: 35, liveText: 42, draw: 44, lost: 52, smallPhoto: 56, readPdf: 68, readBooth: 80, pages: 81, byShape: 82, real: 84, sheet: 85, missing: 90, toSlots: 93, flat: 94, wordsOf: 98, readPicture: 99, readDesign: 104, toBlob: 112, cutPanel: 115, nameParts: 123, wrap: 124, blobOf: 126
 - **`public/backgrounds.js`** (72 lines): backgrounds.js: colour, gradient, ready images, own image or nothing, painted the same on screen and in downloads.  
   shade: 2, READY: 5, kindOf: 30, GRADIENTS: 32, styleOf: 33, placeOf: 35, paintBackground: 38, ready: 47, designGradients: 57, light: 68, main: 69
 - **`public/backup.js`** (24 lines): backup.js: every product, design and picture in one file, and the way back from that file.  
@@ -167,25 +167,29 @@ Phone and computer differ only in **where** things stand. Everything below is th
 - **`public/computer/look.js`** (13 lines): computer/look.js: only the places on a computer. The theme is in theme/theme.js
 - **`public/downloads.js`** (19 lines): VERSION v33  
   saveFile: 7, clean: 11, fileName: 12, breathe: 14, clear: 16, sizeText: 18
-- **`public/gallery.js`** (103 lines): VERSION v33b  
+- **`public/drum.js`** (110 lines): VERSION v33e  
+  DRUM: 8, DRUM_PANELS: 9, DRUM_KEY: 10, DRUM_MARKS: 12, LEAN: 14, face: 16, ROWS: 17, spot: 20, lathe: 21, petals: 23, cols: 24, noise: 31, picture: 32, SHINE: 34, band: 37, disc: 39, paint: 43, makeDrum: 44, strips: 80, redGeo: 84, shape: 88, marks: 95, outline: 99
+- **`public/gallery.js`** (103 lines): VERSION v33e  
   LIFE_IDS: 12, inOrder: 14, viewOf: 15, makeGallery: 19, stage: 20, beside: 21, inSight: 22, thumbs: 23, more: 31, views: 35, glide: 36, hello: 43, wayBack: 44, words: 52, firstTip: 54, near: 57, still: 59, show: 60, slide: 67, setMode: 73, large: 81, hasCompare: 85, seen: 89
-- **`public/history.js`** (48 lines): VERSION v33b  
-  VERSIONS: 3, NEXT: 46
+- **`public/history.js`** (49 lines): VERSION v33e  
+  VERSIONS: 3, NEXT: 47
 - **`public/icons.js`** (4 lines): icons.js: the small line icons, the same on every screen.  
   ICON: 3
 - **`public/index.html`** (248 lines): styles and page
-- **`public/keyline.js`** (78 lines): VERSION v33  
-  NAMES: 13, keylineSvg: 17, flat: 18, text: 19, names: 20, booth: 64
+- **`public/keyline.js`** (89 lines): VERSION v33e  
+  NAMES: 15, keylineSvg: 19, drum: 20, text: 21, names: 22, booth: 75
 - **`public/life.js`** (25 lines): VERSION v33  
   LIFE: 4, SHOOT: 5, LIKE: 7, prompt: 9, real: 11, scene: 13, square: 20
 - **`public/live/door.js`** (26 lines): VERSION v33a  
   started: 4, enter: 6, invited: 9, open: 13, forget: 22
 - **`public/loader.js`** (31 lines): loader.js: the one loading picture for every screen. The product, one big line, a bar with the time on its right, and one small line to read.  
   FACTS: 2, times: 4, makeLoader: 6, note: 10, stop: 11, tick: 12
-- **`public/materials.js`** (25 lines): materials.js: what the pack is made of. Standard is the clean look every product starts with.  
-  MATERIALS: 2, STANDARD: 3, FEEL: 4, applyMaterial: 10, feelShader: 15
-- **`public/names.js`** (28 lines): VERSION v33  
-  BOX_NAMES: 6, tidy: 7, namesOn: 8, ORDER: 16, panelSizes: 17, namesPicture: 18
+- **`public/marks.js`** (25 lines): VERSION v33e  
+  marksOf: 7, wordsFor: 9, drawMarks: 11, drawLogo: 20
+- **`public/materials.js`** (26 lines): VERSION v33e  
+  MATERIALS: 3, STANDARD: 4, FEEL: 5, applyMaterial: 11, feelShader: 16
+- **`public/names.js`** (29 lines): VERSION v33e  
+  BOX_NAMES: 7, tidy: 8, namesOn: 9, ORDER: 17, panelSizes: 18, namesPicture: 19
 - **`public/panels.js`** (165 lines): panels.js: the N50 box. Its keyline, panel shapes, red lines and panel names.  
   side: 16, FLAT: 27, PANELS: 29, rectOf: 39, BOARD: 47, insetPolygon: 49, panelGeometry: 60, area: 62, paperGrain: 79, makeCap: 87, flange: 89, keyLines: 106, lines: 107, lineGeometry: 116, draw: 122, LABELS: 134, labelSpot: 140, makeSign: 144, makeLabels: 152, group: 153
 - **`public/parts.js`** (21 lines): parts.js: the switchboard. Every feature is one file in the parts folder and one line here.  
@@ -212,14 +216,14 @@ Phone and computer differ only in **where** things stand. Everything below is th
   LOREM: 8, STARS: 10, makeStore: 14, fill: 21
 - **`public/parts/pixel.js`** (47 lines): VERSION v32c  
   makePixel: 14, shot: 17, open: 26
-- **`public/parts/settings.js`** (68 lines): settings.js: More settings on Edit. Product, light and shadow, picture and PDF. Backup is in studio.js.  
-  press: 12, startSettings: 15, number: 17, dial: 34, fillShadow: 35, oldLooks: 38, fillLook: 39, fillMaterial: 48, balls: 49, fill: 55
-- **`public/parts/share.js`** (107 lines): VERSION v33  
+- **`public/parts/settings.js`** (69 lines): VERSION v33e  
+  press: 13, startSettings: 16, number: 18, dial: 35, fillShadow: 36, oldLooks: 39, fillLook: 40, fillMaterial: 49, balls: 50, fill: 56
+- **`public/parts/share.js`** (107 lines): VERSION v33e  
   plainText: 13, nameLink: 14, linkOf: 15, steady: 17, wait: 19, startShare: 22, shares: 23, wants: 25, newest: 26, shareOf: 27, isOn: 28, mark: 30, late: 31, plain: 32, forReal: 33, cardOf: 36, pack: 37, save: 46, later: 49, sync: 50, share: 64, link: 70, copy: 76, allOf: 89, pickT: 93, rename: 95, loading: 99
 - **`public/parts/waiting.js`** (17 lines): waiting.js: the tab on Edit when a client answered. Yellow: a change is asked. Green: approved. It stays, whatever product is open, until you press th  
   makeWaiting: 8
-- **`public/pdf.js`** (119 lines): VERSION v33  
-  longDate: 11, savePdf: 13, shape: 17, text: 18, stroke: 25, frame: 26, paper: 40, cell: 41, sides: 51, folds: 61, label: 68, sheets: 85
+- **`public/pdf.js`** (128 lines): VERSION v33e  
+  longDate: 12, savePdf: 14, shape: 18, text: 19, stroke: 26, frame: 27, paper: 41, cell: 42, sides: 52, folds: 62, label: 69, sheets: 94
 - **`public/phone/back.js`** (6 lines): back.js: the Back button of the phone closes what is open: the menu or the large photo.  
   open: 2, layer: 4, back: 5
 - **`public/phone/big.js`** (30 lines): big.js: a tap on the photo shows it large on a dark screen. Two fingers zoom, two taps too. Close: the cross, a swipe up or down, or Back.  
@@ -243,9 +247,9 @@ Phone and computer differ only in **where** things stand. Everything below is th
   steps: 3, note: 4, quiet: 13, crash: 16, close: 21
 - **`public/shadow.js`** (98 lines): shadow.js: the shadow and the reflection on the table.  
   SHADOWS: 6, KIND: 7, samples: 11, tableShadow: 19, area: 24, strength: 31, tableMirror: 67, target: 68
-- **`public/shapes.js`** (37 lines): VERSION v33  
-  SHAPES: 9, shapeOf: 33, fits: 35, shapeFor: 36
-- **`public/sides.js`** (32 lines): VERSION v33  
+- **`public/shapes.js`** (43 lines): VERSION v33e  
+  SHAPES: 10, shapeOf: 39, fits: 41, shapeFor: 42
+- **`public/sides.js`** (33 lines): VERSION v33e  
   SIDE_NAMES: 5, sideName: 6, fullName: 7, facing: 9, bareSide: 15, places: 17, sidesOf: 24
 - **`public/store.js`** (30 lines): store.js: keeps products and pictures in your own space online.  
   browserStore: 3, open: 4, liveStore: 20, send: 22, openStore: 29
@@ -258,7 +262,7 @@ Phone and computer differ only in **where** things stand. Everything below is th
 - **`public/theme/glide.js`** (28 lines): VERSION v32c  
   EASE: 3, breathe: 6, wobble: 14, glideIn: 17, chosen: 18
 - **`public/theme/theme.js`** (28 lines): VERSION v33a
-- **`public/viewer.js`** (362 lines): VERSION v33b  
-  pose: 16, POSES: 18, ease: 23, MODES: 27, DEFAULT_LOOK: 34, createViewer: 39, lamps: 52, grain: 61, uWhite: 63, MAKE: 88, solid: 89, shape: 90, setBoard: 96, fold: 101, foldBox: 107, applyMix: 133, getFolds: 141, setFolds: 142, foldsFor: 143, fitDistance: 144, withLabels: 149, fillPhone: 151, moveCamera: 158, aimLights: 170, applyLook: 180, wallLine: 190, paint: 197, draw: 198, picture: 203, sharp: 204, resize: 205, frame: 214, pressed: 243, VIEWS: 248, viewOf: 249, LEFT: 250, quiet: 252, hold: 253, setMix: 254, size: 255
-- **`public/words.js`** (9 lines): VERSION v33  
+- **`public/viewer.js`** (370 lines): VERSION v33e  
+  pose: 17, POSES: 19, ease: 24, MODES: 28, DEFAULT_LOOK: 35, halfOf: 40, createViewer: 41, lamps: 54, grain: 63, uWhite: 65, MAKE: 90, solid: 91, shape: 92, setBoard: 98, fold: 103, foldBox: 109, applyMix: 135, getFolds: 143, setFolds: 144, foldsFor: 145, fitDistance: 146, withLabels: 151, fillPhone: 153, moveCamera: 160, aimLights: 172, applyLook: 182, wallLine: 192, paint: 199, draw: 200, picture: 205, sharp: 206, resize: 207, frame: 216, pressed: 245, VIEWS: 250, viewOf: 251, LEFT: 252, quiet: 254, hold: 255, setMix: 256
+- **`public/words.js`** (9 lines): VERSION v33e  
   longDate: 3, safeName: 4, thing: 5, intoView: 8

@@ -1,9 +1,9 @@
-// VERSION v33
+// VERSION v33e
 // sides.js: the names of the sides, which side faces you, and which sides have a design on them. Used by every screen, the pictures and the PDF.
 import { shapeOf } from './shapes.js';
 import { rectOf } from './panels.js';
 export const SIDE_NAMES = { front: 'Front', angle: '3D view', back: 'Back', left: 'Left side', right: 'Right side', top: 'Top' };
-export const sideName = (p, id) => id === 'left' && p?.shape === 'book' ? 'Spine' : SIDE_NAMES[id];
+export const sideName = (p, id) => id === 'left' && p?.shape === 'book' ? 'Spine' : id === 'top' && p?.shape === 'drum' ? 'Top view' : SIDE_NAMES[id];
 export const fullName = p => [p.name, p.variant].filter(Boolean).join(' ');
 
 export function facing({ p, t }) {                                 // which side is facing right now
@@ -24,6 +24,7 @@ function places(p) {
 export function sidesOf(p, sheet) {
   const s = shapeOf(p), w = sheet.naturalWidth || sheet.width, k = w / s.area.w, spots = places(p), c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }); c.width = c.height = 80; const base = p.look?.base || '#ffffff';
   return ['back', 'left', 'right', 'top'].filter(id => {
+    if (id === 'top' && p.shape === 'drum') return true;                       // the lid is worth a picture
     const r = spots[id]; if (!r) return false; const m = .06, W = r[2] - r[0], H = r[3] - r[1]; g.fillStyle = base; g.fillRect(0, 0, 80, 80); const [R, G, B] = g.getImageData(0, 0, 1, 1).data;
     g.drawImage(sheet, (r[0] + W * m - s.area.x) * k, (r[1] + H * m - s.area.y) * k, W * (1 - 2 * m) * k, H * (1 - 2 * m) * k, 0, 0, 80, 80);
     const d = g.getImageData(0, 0, 80, 80).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - R) + Math.abs(d[i + 1] - G) + Math.abs(d[i + 2] - B) > 36) n++; return n > 6400 * .006;

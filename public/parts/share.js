@@ -1,4 +1,4 @@
-// VERSION v33
+// VERSION v33e
 // share.js: one link for each client, kept up to date by itself. Sharing starts with the product you have open.
 // Pictures are made with the second 3D, so your tool stays free. A link always shows the last complete version.
 import { toBlob, canvas } from '../artwork.js';
@@ -29,7 +29,7 @@ export function startShare(ask) {
   // what the client would notice. The background you try out is not part of it
   const mark = p => { const { background, pose, fold, ...look } = ask.lookOf(p), t = steady([p.name, p.variant, p.group, p.version, p.art, p.adjust, p.booth, p.width, look, ask.lifeOf(p), p.whatChanged, p.status, p.approvedBy, p.company]); let h = 5381; for (let i = 0; i < t.length; i++) h = (h * 33 ^ t.charCodeAt(i)) >>> 0; return 'b' + h.toString(36) + t.length; };
   const late = s => { const L = picked(s), have = s.products || []; return L.length !== have.length || L.some((p, i) => have[i].id !== p.id || have[i].mark !== mark(p) || !have[i].card); };
-  const plain = p => ({ id: p.id, group: p.group || '', variant: p.variant || '', shape: p.shape || 'box', name: p.name, company: p.company, kind: ask.shape(p).name, version: p.version, date: new Date(p.at || Date.now()).toISOString(), size: ask.size(p), changed: p.whatChanged || '', whatChanged: p.whatChanged || '', width: p.width || 0, px: p.px || 0, adjust: p.adjust, booth: p.booth || null, look: { ...ask.lookOf(p), background: { colour: '#e6e6e6' } }, status: p.status || 'sent', approvedBy: p.approvedBy || '', approvedOn: p.approvedOn || '', sides: p.sides || null });
+  const plain = p => ({ areas: p.areas, logo: p.logo, id: p.id, group: p.group || '', variant: p.variant || '', shape: p.shape || 'box', name: p.name, company: p.company, kind: ask.shape(p).name, version: p.version, date: new Date(p.at || Date.now()).toISOString(), size: ask.size(p), changed: p.whatChanged || '', whatChanged: p.whatChanged || '', width: p.width || 0, px: p.px || 0, adjust: p.adjust, booth: p.booth || null, look: { ...ask.lookOf(p), background: { colour: '#e6e6e6' } }, status: p.status || 'sent', approvedBy: p.approvedBy || '', approvedOn: p.approvedOn || '', sides: p.sides || null });
   const forReal = p => ({ ...p, look: ask.lookOf(p), sheet: () => ask.sheetOf(p) });
 
   // the picture WhatsApp shows with the link: small, on the soft grey
@@ -39,7 +39,7 @@ export function startShare(ask) {
     for (const id of ids) { await wait(60); const c = cut(v, 1600, viewOf(id)); const t = canvas(180, 180), g = t.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, 180, 180); small[id] = t.toDataURL('image/webp', .8); files.push(toBlob(c, 'image/webp', .95).then(b => store.upload(b)).then(f => { pics[id] = f; tick(1 / (ids.length + 2)); })); }
     for (const q of ALL_LIFE.map(id => ({ id }))) if (have[q.id]) { if (have[q.id][0] !== '@') pics[q.id] = have[q.id]; else { const i = new Image(); i.src = await ask.fileUrl(have[q.id]); await i.decode(); const c = canvas(i.naturalWidth, i.naturalHeight); c.getContext('2d').drawImage(i, 0, 0); files.push(toBlob(c, 'image/jpeg', .92).then(b => store.upload(b)).then(f => { pics[q.id] = f; })); } }
     const card = await cardOf(cut(v, 800, viewOf('angle'))); let design = had?.design; const from = p.art || 'first';
-    if (!design || had.from !== from) { const s = await ask.sheetOf(p), k = Math.min(1, 4096 / s.width, Math.sqrt(14.5e6 / (s.width * s.height))), c = canvas(s.width * k, s.height * k), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(s, 0, 0, c.width, c.height); design = await store.upload(await toBlob(c, 'image/webp', .9)); }
+    if (!design || had.from !== from) { const s = await ask.sheetOf(p), k = Math.min(1, (p.shape === 'drum' ? 6000 : 4096) / s.width, Math.sqrt(14.5e6 / (s.width * s.height))), c = canvas(s.width * k, s.height * k), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(s, 0, 0, c.width, c.height); design = await store.upload(await toBlob(c, 'image/webp', .9)); }
     tick(1 / (ids.length + 2)); const pdf = window.LIVE ? await store.upload(await savePdf(v, p, await ask.sheetOf(p), { ...ask.maker(), blob: true }, () => { })) : null; await Promise.all(files); tick(1 / (ids.length + 2));
     return JSON.parse(JSON.stringify({ ...doc, sides: p.sides, mark: m, from, design, card, pics, thumbs: small, pdf }));
   }

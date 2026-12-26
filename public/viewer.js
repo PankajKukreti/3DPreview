@@ -1,10 +1,11 @@
-// VERSION v33b
+// VERSION v33e
 // viewer.js: lights the product, folds or unrolls it, and draws it. The shapes are in panels.js (box) and can.js.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { PANELS, CAP, RISE, Q, K, P, BOARD, panelGeometry, paperGrain, makeCap, lineGeometry, makeLabels } from './panels.js';
 import { makeCan } from './can.js';
 import { makeBook } from './book.js';
+import { makeDrum } from './drum.js';
 import { makeBottle } from './bottle.js';
 import { makeBooth, setBooth } from './booth.js';
 import { studioRoom } from './studiolight.js';
@@ -36,6 +37,7 @@ export const DEFAULT_LOOK = {
   light: 100, lightAngle: -30, shadow: 100, shadowKind: 'none', material: 'standard', person: true, pose: 'closed', fold: 100, opens: false,
 };
 
+const halfOf = (s, i) => { const W = s.naturalWidth || s.width, H = s.naturalHeight || s.height, c = Object.assign(document.createElement('canvas'), { width: Math.round(W / 2), height: H }); c.getContext('2d').drawImage(s, i * W / 2, 0, W / 2, H, 0, 0, c.width, H); return c; };          // one half of a long design
 export function createViewer(host, { look = {}, maxTexture = innerWidth < 800 ? 4096 : 8192, onMove, onDrag, onLost, client = false } = {}) {
   const S = { ...DEFAULT_LOOK, ...look };
   const back = document.createElement('canvas'), renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -85,7 +87,7 @@ export function createViewer(host, { look = {}, maxTexture = innerWidth < 800 ? 
   const cap = makeCap(capMat); cap.matrixAutoUpdate = false; root.add(cap);
 
   let labels = makeLabels(0); root.add(labels);
-  const MAKE = { can: makeCan, bottle: makeBottle, booth: makeBooth, book: makeBook }, solids = {};    // made the first time they are needed
+  const MAKE = { can: makeCan, bottle: makeBottle, booth: makeBooth, book: makeBook, drum: makeDrum }, solids = {};    // made the first time they are needed
   const solid = () => solids[shape] ??= (o => { scene.add(o.root); return o; })(MAKE[shape]({ artShader, redMat, grain, scene }));
   let shape = 'box', roll = 0; const isRound = () => shape !== 'box';   // roll: 0 the label is on the product, 1 it lies flat
 
@@ -246,7 +248,7 @@ export function createViewer(host, { look = {}, maxTexture = innerWidth < 800 ? 
   controls.addEventListener('change', () => { dirty = true; });
 
   const VIEWS = { angle: [.62, .42, 1], angleL: [-.6, .36, 1], angleR: [.6, .36, 1], front: [0, .07, 1], back: [0, .07, -1], left: [-1, .07, 0], right: [1, .07, 0], top: [0, 1, .02], bottom: [0, -1, .02], inside: [.8, .5, -1], straight: [0, .0151, 1] };
-  const viewOf = name => new THREE.Vector3(...(name === 'angle' && isRound() ? shape === 'bottle' ? [-.5, .3, 1] : shape === 'booth' ? [.55, .2, 1] : shape === 'book' ? [-.62, .26, 1] : [.62, .5, 1] : VIEWS[name]));
+  const viewOf = name => new THREE.Vector3(...(name === 'angle' && isRound() ? shape === 'bottle' ? [-.5, .3, 1] : shape === 'booth' ? [.55, .2, 1] : shape === 'book' ? [-.62, .26, 1] : shape === 'drum' ? [.3, .15, 1] : [.62, .5, 1] : VIEWS[name]));
   const LEFT = { turn: THREE.MOUSE.ROTATE, move: THREE.MOUSE.PAN }; let hand = false;
   let finger = false, level = false; const ray = new THREE.Raycaster();
   const quiet = () => innerWidth <= 900 && matchMedia('(pointer:coarse)').matches && !finger;          // on a phone a finger beside the product swipes and scrolls. On the product it turns, see phone/rail.js
@@ -305,13 +307,19 @@ export function createViewer(host, { look = {}, maxTexture = innerWidth < 800 ? 
     },
     setView(name) { moveCamera(viewOf(name)); },
     async setArt(id, source) {                                    // source: canvas, image or bitmap
+      if (isRound() && solid().two) { for (const [i, m] of solid().two.entries()) await this.dress(m, halfOf(source, i)); return; }
+      return this.dress(!isRound() ? parts[id].outer : solid().mats?.[id] || solid().outer, source);
+    },
+    async dress(m, source) {
       let s = source; const big = Math.max(s.width, s.height), max = Math.min(maxTexture, renderer.capabilities.maxTextureSize);
       if (big > max) { const c = document.createElement('canvas'); c.width = s.width * max / big; c.height = s.height * max / big; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(s, 0, 0, c.width, c.height); s = c; }
       const t = new THREE.Texture(s); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); t.needsUpdate = true;
-      const m = !isRound() ? parts[id].outer : solid().mats?.[id] || solid().outer; m.map?.dispose(); m.map = t; m.needsUpdate = true; dirty = true;
+      m.map?.dispose(); m.map = t; m.needsUpdate = true; dirty = true;
     },
+    setMarks(boxes) { if (isRound() && solid().marks) { solid().marks(boxes); fold(); } },
     // the names of the panels, printed on the product in Keyline only
-    setNames(id, canvas) { const m = !isRound() ? parts[id].outer : solid().mats?.[id] || solid().outer, slot = m.userData.names ??= { value: noNames }; if (slot.value !== noNames) slot.value.dispose(); const t = canvas && new THREE.CanvasTexture(canvas); if (t) { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); } slot.value = t || noNames; dirty = true; },
+    setNames(id, canvas) { if (isRound() && solid().two) return solid().two.forEach((m, i) => this.name(m, canvas && halfOf(canvas, i))); this.name(!isRound() ? parts[id].outer : solid().mats?.[id] || solid().outer, canvas); },
+    name(m, canvas) { const slot = m.userData.names ??= { value: noNames }; if (slot.value !== noNames) slot.value.dispose(); const t = canvas && new THREE.CanvasTexture(canvas); if (t) { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); } slot.value = t || noNames; dirty = true; },
     // Draws the view on screen, or a named view of the closed pack, at any size, in tiles.
     // Named views are framed by the real outline: always the whole pack, centred, the same height for every product and side.
     draw(W, H, { view, transparent, background, mode: as = 'design', kind, focus, person, white, fit } = {}) {

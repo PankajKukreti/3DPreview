@@ -1,4 +1,4 @@
-// VERSION v33b
+// VERSION v33e
 // gallery.js: the middle of both screens. Left column: only photos of the product. Top right, small: Flat view, Keyline, Compare size.
 // Your tool and the client page use this same piece, so they cannot differ. Nothing here changes unless you click it.
 import { ALL_LIFE } from './life.js';
@@ -22,7 +22,7 @@ export function makeGallery($, on) {
   const inSight = () => { if (innerWidth <= 900 && stage.getBoundingClientRect().top < 40) stage.scrollIntoView({ behavior: 'smooth', block: 'start' }); };          // on a phone the small pictures are below: go up, so the change is seen
   function thumbs() {
     const p = on.product(); if (!p) return; const all = on.ids(); rail?.fill(); setTimeout(more); $('thumbs').style.setProperty('--n', all.length);
-    NAME.left = sideName(p, 'left');
+    NAME.left = sideName(p, 'left'); $('printNote').textContent = 'RGB view. Colours may differ in print.' + (p.shape === 'drum' ? ' Sizes are approximate.' : '');
     // the same pictures as before: the row stays, only a picture that is new changes
     const have = [...$('thumbs').querySelectorAll('button')], same = have.filter(b => b.dataset.id !== 'compare'); if (mine === p && same.length === all.length && same.every((b, i) => b.dataset.id === all[i])) { for (const b of same) { const src = p.life[b.dataset.id] || p.thumbs[b.dataset.id], i = b.querySelector('img'); if (!src) continue; if (!i) { b.append(el('img', { src, alt: '', draggable: false })); b.classList.remove('wait'); } else if (i.getAttribute('src') !== src) i.src = src; } return lit(); } mine = p;
     $('thumbs').replaceChildren(...all.map(id => { const src = p.life[id] || p.thumbs[id], b = el('button', { title: NAME[id], onclick: () => { show(id); inSight(); } }); b.setAttribute('aria-label', b.title); if (src) b.append(el('img', { src, alt: '', draggable: false })); else b.classList.add('wait'); b.dataset.id = id; return b; })); lit();

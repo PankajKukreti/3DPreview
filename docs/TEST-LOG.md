@@ -19,3 +19,11 @@
 **v33a, 25 Dec 2026, simulated computer and phone:** Upload ZIP closes the window and opens the book, four icons at 1000 and 1240 px, 3D view light grey on a photo, a tapped small picture passes no others, store page: 3D view button grey, yellow, the finger turns, grey again. NOT confirmed: the swipe on the store page, because the simulated swipe moved no picture, not even a plain photo. Not tested: a real phone, the logo at the start.
 
 **v33b, 25 Dec 2026:** store page opened once on a simulated phone. Not tested: the swipe on a real phone.
+
+**v33c, 26 Dec 2026:** new product paint drum 18 L, opened once on a simulated computer. Not tested: a real phone.
+
+**v33d, 26 Dec 2026:** paint drum corrected to 297 × 275 × 370 mm, real tin and matte grain. Opened once on a simulated computer. Not tested: a real phone.
+
+**v33d, 26 Dec 2026, later:** design at 100 percent, label boxes, handle, bump and logo on the keyline. Seen once: Keyline, Flat view, PDF pages 2 and 3, keyline file. Not tested: a client link, a real phone.
+
+**v33e, 26 Dec 2026:** the finished drum, the same as the test page he approved. New small picture in Add product.

@@ -52,3 +52,27 @@ Ask them in this order. Stop at the first yes.
 | Loading screen | New one | The one we have, new colour |
 | Name, colours, About, downloads | New phone page | The same parts, moved |
 | **Time** | **85 minutes** | **about 8 minutes** |
+
+## 7. Adding a new product: the order that works
+Learned with the paint drum. Do it in this order, and it is right the first time.
+
+**Before "code"**
+1. Look at every picture he sent. Write what you see: shape, height against width, material, lid, handle, rings, holes.
+2. Read the keyline: bleed, trim, safety, panel middles, places that must stay free. Send him the table.
+3. Check the real size of this kind of product on the internet, at least two sellers.
+4. Does the keyline height fit the product? Round product: width = design length ÷ 3.1416. Tell him at once if it does not fit.
+5. Ask only what the files cannot answer: size, colour of the lid, handle up or down, is a frame printed or only a guide.
+
+**Building**
+6. Reuse: a round or wrapped shape starts from `drum.js`, `can.js` or `book.js`. The list of places to connect a new shape is in MAP.md.
+7. The design goes on at 100 percent on the trim area. A shape that is narrower at the base shrinks the design by the same amount in width and in height.
+8. Missing height: continue only the background, the same amount above and below. Blend the two edges so there is no line.
+9. Long design: two pictures, front half and back half, so small text stays sharp. No grain on white text, logos and codes.
+10. Places that must stay free belong to the product (`areas`). Handle and bump belong to the shape.
+11. Handle and lid colour use the switches we already have: Show cap and Cap colour.
+
+**Checking, once**
+12. Measure the QR code or a round logo: file, product, screen. Give him the numbers.
+13. Turn it all the way round: the line behind the handle, the back, the top.
+14. Look at Keyline, Flat view and the PDF.
+15. Say what was not tested. Zip only on his word.
