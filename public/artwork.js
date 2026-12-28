@@ -1,4 +1,4 @@
-// VERSION v34k
+// VERSION v34l
 // artwork.js: reads a design file and cuts it into panels along the keyline.
 import { rectOf } from './panels.js';
 import { SHAPES, shapeFor, fits } from './shapes.js';
@@ -118,7 +118,8 @@ export function cutPanel(shape, panel, sheet, { dx = 0, dy = 0, scale = 100 } = 
   const { page, area } = shape, [x0, y0, x1, y1] = rectOf(panel), s = panel.art ? shape.scale : shape.scale / 2, k = scale / 100, cx = page.w / 2, cy = page.h / 2;
   const c = canvas((x1 - x0) * s, (y1 - y0) * s), g = c.getContext('2d');
   g.fillStyle = base; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = 'high';
-  g.drawImage(sheet, (cx + (area.x - cx) * k + dx - x0) * s, (cy + (area.y - cy) * k + dy - y0) * s, area.w * k * s, area.h * k * s);
+  const W = area.w * k, X = cx + (area.x - cx) * k + dx - x0, Y = (cy + (area.y - cy) * k + dy - y0) * s, put = x => g.drawImage(sheet, x * s, Y, W * s, area.h * k * s);
+  if (shape.noun === 'Bucket' && dx) { const m = Math.round((((X % W) + W) % W) * s) / s; for (let x = m - W; x < x1 - x0; x += W) put(x); } else put(X);      // round the drum: what leaves on one side comes back on the other
   return c;
 }
 // the panel names for Keyline only

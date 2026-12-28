@@ -1,4 +1,4 @@
-// VERSION v34g
+// VERSION v34l
 // downloads.js: Download images, Download detailed PDF, and only the picture you see. Every step says which product and what is happening.
 import { zip } from '../client/zip.js';
 import { saveFile } from '../downloads.js';
@@ -49,7 +49,9 @@ export function makeDownloads($, give) {
     if (busy || (give.ready() && give.before && !await give.before())) return; const p = give.product();
     job('Making the detailed PDF', async title => {
       give.chip(title, { sub: 'Making the detailed PDF', part: .75, stay: true }); await wait(60);
-      await saveFile(safeName(fullName(p), 'Detailed PDF', give.client()) + '.pdf', await give.pdf(() => { })); give.chip('Detailed PDF saved ✓', { sub: PLACE });
+const own = give.pdfName?.(), name = safeName(own || fullName(p), own ? 'Preview' : 'Detailed PDF', give.client()) + '.pdf', blob = await give.pdf(() => { });
+      if (!give.look) { await saveFile(name, blob); return give.chip('Detailed PDF saved ✓', { sub: PLACE }); }
+      give.chip('The PDF is ready ✓'); const { seePdf } = await import('./seepdf.js'); seePdf(blob, () => saveFile(name, blob)).catch(async e => { console.warn(e); await saveFile(name, blob); });      // look first, download when it is right
     }, pdf);
   };
   $('all').onclick = all; $('pdf').onclick = pdf;

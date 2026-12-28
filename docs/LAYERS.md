@@ -5,7 +5,7 @@ Like floors of a house. A floor may use what is below it, never what is above it
 | Floor | What stands there | Files |
 |---|---|---|
 | 1. Base | Saving, the 3D room, the words, the list of parts | `store.js`, `viewer.js`, `panels.js`, `shapes.js`, `kinds.js`, `alone.js`, `parts.js` |
-| 2. Products | One file for each kind | `can.js`, `bottle.js`, `book.js`, `drum.js`, `booth.js` |
+| 2. Products | One file for each kind | `can.js`, `bottle.js`, `book.js`, `drum.js`, `bucket.js`, `booth.js` |
 | 3. Shared look | Colours, movement, icons | `theme/theme.js`, `theme/glide.js`, `icons.js` |
 | 4. Places | Where things stand | `phone/look.js`, `computer/look.js` |
 | 5. Parts | One feature, one file | the folder parts, `product.js`, `pdf.js`, `keyline.js`, `backup.js`, `picker.js` |
@@ -18,7 +18,7 @@ Every kind of product and every part is loaded on its own (`alone.js`). A broken
 
 | Broken | What stops | What goes on |
 |---|---|---|
-| `can.js`, `bottle.js`, `book.js`, `drum.js` or `booth.js` | Only this kind of product. In the list it says "Not available right now" | All other products. If it was the last open product, the next one opens |
+| `can.js`, `bottle.js`, `book.js`, `drum.js`, `bucket.js` or `booth.js` | Only this kind of product. In the list it says "Not available right now" | All other products. If it was the last open product, the next one opens |
 | `parts/settings.js` | More settings, and Backup, because it stands inside | Everything else |
 | `parts/share.js` | Share | Everything else. Links that were sent before go on working |
 | `pdf.js` | Download detailed PDF **and Share**, because every link carries the PDF | Everything else |

@@ -1,4 +1,4 @@
-// VERSION v34f
+// VERSION v34l
 // kinds.js: the list of all kinds of products. A new kind is one file and one line here. The box is in panels.js, because all others use its tools.
 import { kindFrom } from './alone.js';
 const FILES = {
@@ -6,8 +6,9 @@ const FILES = {
   bottle: () => import('./bottle.js'),
   book: () => import('./book.js'),
   drum: () => import('./drum.js'),
+  bucket: () => import('./bucket.js'),
   booth: () => import('./booth.js'),
 };
-const NAMES = { can: 'Metal can', bottle: 'Handle bottle', book: 'Paperback book', drum: 'Paint drum', booth: 'Promotion booth' };
+const NAMES = { can: 'Metal can', bottle: 'Handle bottle', book: 'Paperback book', drum: 'Paint drum', bucket: 'Metal bucket', booth: 'Promotion booth' };
 export const KINDS = Object.fromEntries((await Promise.all(Object.entries(FILES).map(async ([k, load]) => [k, await kindFrom(NAMES[k], load)]))).filter(q => q[1]));
 export const kind = k => KINDS[k] || {};

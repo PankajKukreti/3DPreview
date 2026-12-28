@@ -166,3 +166,12 @@ It worked because every point was written down, repeats became visible, and each
 - **Loading is a question of who leaves last.** The first screen stays until the product stands there.
 - **An installed app on a computer is seldom hidden**, only behind another window. So it looks for updates also when it gets the focus back.
 - **His page and my joining together were faster** than building it alone.
+
+## What the bucket and the variations taught us (28 December 2026)
+- **A new size of the same thing is not a new thing.** Same body, only height, ring and handle change.
+- **A design on a round body has no left and right end.** What leaves on one side comes back on the other. One number is enough.
+- **Two knobs on a keyline need not be opposite each other.** The handle does. Measure both and tell him.
+- **Printed tin is not metal.** 15% metal and a soft shine. The artwork keeps its colours.
+- **Seeing the front straight is what the client judges.** So the front is the big picture, at exactly 90 degrees.
+- **A quick mockup has five steps:** add, click, move, look, send. Whatever does not help one of them is in the way.
+- **What went right:** his own words were the plan: "use what is there", "logic with the tool, not the image", "look first, then download".

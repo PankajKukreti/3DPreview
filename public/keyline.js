@@ -1,9 +1,9 @@
-// VERSION v34f
+// VERSION v34l
 // keyline.js: the keyline file for Illustrator. Red lines, panel names, no-print areas and the photo are separate named groups.
 // Every group here is left out again when the finished design is imported.
 import { PANELS, CAP, keyLines, rectOf } from './panels.js';
 import { kind } from './kinds.js';
-const { CAN_PANELS } = kind('can'), { BOTTLE_PANELS, OUTLINE } = kind('bottle'), { BOOK_PANELS } = kind('book'), { DRUM_PANELS, DRUM_KEY } = kind('drum'), { boothPanels } = kind('booth');
+const { CAN_PANELS } = kind('can'), { BOTTLE_PANELS, OUTLINE } = kind('bottle'), { BOOK_PANELS } = kind('book'), PAILS = { drum: kind('drum'), bucket: kind('bucket') }, { boothPanels } = kind('booth');
 import { marksOf, wordsFor } from './marks.js';
 import { shapeOf } from './shapes.js';
 
@@ -14,7 +14,7 @@ const NAMES = {                                                    // panel: nam
 };
 
 export function keylineSvg(product, photo, facts) {
-  const drum = product.shape === 'drum', flat = product.shape === 'booth' && boothPanels(product.booth), page = flat ? { w: (Math.max(...flat.map(q => q[2] + q[4])) + 6) * 72, h: (Math.max(...flat.map(q => q[3] + q[5])) + 6) * 72 } : shapeOf(product).page, bottle = product.shape === 'bottle', can = product.shape === 'can' || bottle, u = bottle ? .6 : can || product.shape === 'book' ? 1 : drum ? 1.7 : 5;   // u: text and line size for this artboard
+  const { DRUM_PANELS, DRUM_KEY } = PAILS[product.shape] || {}, drum = !!DRUM_KEY, flat = product.shape === 'booth' && boothPanels(product.booth), page = flat ? { w: (Math.max(...flat.map(q => q[2] + q[4])) + 6) * 72, h: (Math.max(...flat.map(q => q[3] + q[5])) + 6) * 72 } : shapeOf(product).page, bottle = product.shape === 'bottle', can = product.shape === 'can' || bottle, u = bottle ? .6 : can || product.shape === 'book' ? 1 : drum ? 1.7 : 5;   // u: text and line size for this artboard
   const text = (t, x, y, size, { bold, colour = INK, turn, anchor = 'middle' } = {}) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="Arial, Helvetica, sans-serif" font-size="${(size * u).toFixed(1)}"${bold ? ' font-weight="700"' : ''} fill="${colour}" text-anchor="${anchor}"${turn ? ` transform="rotate(180 ${x.toFixed(1)} ${y.toFixed(1)})"` : ''}>${esc(t)}</text>`;
   const names = [], areas = [], lines = []; let logo = '';
 
@@ -32,7 +32,7 @@ export function keylineSvg(product, photo, facts) {
     const r = earR, at = [`M${x} ${earY - r}A${r} ${r} 0 0 1 ${x} ${earY + r}Z`, `M${x + w / 2} ${earY - r}A${r} ${r} 0 0 1 ${x + w / 2} ${earY + r}A${r} ${r} 0 0 1 ${x + w / 2} ${earY - r}Z`, `M${x + w} ${earY - r}A${r} ${r} 0 0 0 ${x + w} ${earY + r}Z`]; for (const d of at) { areas.push(`<path d="${d}" ${grey}/>`); lines.push(`<path d="${d}"/>`); } areas.push(text('Handle', x + w / 2, earY + 5, 9, { colour: SOFT }));
     for (const b of marks.boxes) { const size = `x="${X(b.x)}" y="${Y(b.y)}" width="${(b.w * mm).toFixed(2)}" height="${(b.h * mm).toFixed(2)}"`, cx = +X(b.x + b.w / 2), cy = +Y(b.y + b.h / 2); areas.push(`<rect ${size} ${grey}/>`, ...wordsFor(b).map((t, i) => text(t, cx, cy - 14 + i * 26, i ? 11 : 13, { bold: !i, colour: i ? SOFT : INK }))); lines.push(`<rect ${size}/>`); }
     if (marks.logo) { const L = marks.logo, s = L.w * mm / L.box[2]; logo = `<g id="Logo_guide" transform="translate(${X(L.x)} ${Y(L.y)}) scale(${s.toFixed(5)}) translate(${-L.box[0]} ${-L.box[1]})" fill="#ffffff" stroke="${SOFT}" stroke-width="4.5" stroke-linejoin="round">${L.paths.map(d => `<path d="${d}"/>`).join('')}</g>\n`; }
-    names.push(text('Your design: 913.957 × 267.544 mm. Above and below only background', x + w / 2, DRUM_KEY.trim[0] - 12, 11, { colour: SOFT }));
+    names.push(text('Your design: 913.957 × 267.544 mm. ' + (product.shape === 'bucket' ? 'Add 3 mm on every side' : 'Above and below only background'), x + w / 2, DRUM_KEY.trim[0] - 12, 11, { colour: SOFT }));
     for (const [name, s, W, size] of DRUM_PANELS) { const m = x + (s + W / 2) * 72 / 25.4; names.push(text(name, m, y + h * .088 - 4, 24, { bold: true }), text(size, m, y + h * .088 + 32, 14, { colour: SOFT })); }
   } else if (bottle) {
     const X = 67.1, Y = 47.56, mm = 72 / 25.4, at = (s, y) => `${(X + s * mm).toFixed(2)} ${(Y + y * mm).toFixed(2)}`, H = 368.5;
@@ -69,7 +69,7 @@ export function keylineSvg(product, photo, facts) {
   }
 
   // top right: small photo with the product's name
-  const booth = product.shape === 'booth', size = bottle ? 40 : can ? 106 : drum ? 150 : booth ? 560 : 1450, px = page.w - size - (bottle ? 6 : can ? 24 : drum ? 150 : booth ? 330 : 190), py = bottle ? 3 : can ? 10 : drum ? 912 : booth ? 60 : 190, info = [];
+  const booth = product.shape === 'booth', size = bottle ? 40 : can ? 106 : drum ? 150 : booth ? 560 : 1450, px = page.w - size - (bottle ? 6 : can ? 24 : drum ? 150 : booth ? 330 : 190), py = bottle ? 3 : can ? 10 : product.shape === 'bucket' ? 626 : drum ? 912 : booth ? 60 : 190, info = [];
   if (product.shape !== 'book') info.push(`<image x="${px}" y="${py}" width="${size}" height="${size}" xlink:href="${photo}"/>`);
   const tx = can ? px - (bottle ? 8 : 14) : drum ? px - 20 : px + size / 2, ty = bottle ? 15 : drum ? py + 60 : can ? py + 30 : booth ? py + size + 95 : py + size + 34 * u, anchor = can || drum ? 'end' : 'middle', step = bottle ? 10 : can ? 20 : 26 * u;
   if (product.shape !== 'book') info.push(text(product.name, tx, ty, can ? 20 : booth ? 17 : 24, { bold: true, anchor }), ...(bottle ? [facts.filter(Boolean).join('  ·  ')] : facts.filter(Boolean)).map((f, i) => text(f, tx, ty + step * (i + 1), 13, { colour: SOFT, anchor })));

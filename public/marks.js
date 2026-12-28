@@ -1,11 +1,11 @@
-// VERSION v34f
+// VERSION v34l
 // marks.js: the places on a keyline where no design may go, and the client's logo. One list for every screen, the keyline file and the PDF.
 // All numbers are millimetres on the flat design, from the left and from the top.
 import { kind } from './kinds.js';
-const { DRUM_MARKS } = kind('drum');
+const OWN = { drum: kind('drum').DRUM_MARKS, bucket: kind('bucket').DRUM_MARKS };
 export const GREY = '#dfe3e0', LINE = '#e9272a', SOFT = '#6b746f';
 // the label boxes and the logo belong to the product; the handle and the bump belong to the drum
-export function marksOf(p) { return p?.shape === 'drum' ? { boxes: p.areas || [], ...DRUM_MARKS, logo: p.logo || null } : null; }
+export function marksOf(p) { return OWN[p?.shape] ? { boxes: p.areas || [], ...OWN[p.shape], logo: p.logo || null } : null; }
 const n = v => Math.round(v * 10) / 10;
 export const wordsFor = b => [b.name || 'Label area', `${n(b.w)} × ${n(b.h)} mm`, 'keep free'];
 // draws them in any 2D canvas. k = pixels for one millimetre

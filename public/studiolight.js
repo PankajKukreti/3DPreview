@@ -2,11 +2,15 @@
 import * as THREE from 'three';
 
 // a smooth white studio: one large soft light at the front left, a softer one at the right, no dark corners
-export function studioRoom(pmrem) {
-  const g = new THREE.SphereGeometry(10, 96, 64), p = g.attributes.position, c = [], v = new THREE.Vector3();
+export function studioRoom(pmrem, strips) {
+  const g = new THREE.SphereGeometry(10, strips ? 240 : 96, 64), p = g.attributes.position, c = [], v = new THREE.Vector3();
   const lobe = (x, y, z, tight, power) => { const d = new THREE.Vector3(x, y, z).normalize(); return () => power * Math.exp((v.dot(d) - 1) * tight); };
   const lights = [lobe(-.35, .55, 1, 5, 1.5), lobe(1, .35, .35, 9, .9), lobe(0, 1, 0, 3, .5)];
-  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).normalize(); const b = .62 + .16 * v.y + lights.reduce((t, l) => t + l(), 0); c.push(b, b, b); }
+  // tall soft lamps round the pack: they draw the bright lines down a metal bucket. [turn, half width, strength]
+  const soft = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }, LAMPS = [[-45, 8, 5.2], [134, 8, 5], [-115, 8, 4]],      // measured on a real studio HDR: lamps about 6 times brighter than the average, the room round them nearly dark. The total light is the same as before
+    real = [lobe(.4, .45, .95, 2.6, 1.6), lobe(0, 1, 0, 6, 1.2)];
+  const tall = () => { const turn = Math.atan2(v.x, v.z) * 180 / Math.PI, up = Math.asin(v.y) * 180 / Math.PI, high = soft(-40, -22, up) * (1 - soft(52, 70, up)); return LAMPS.reduce((t, [a, w, k]) => t + k * high * (1 - soft(w - 3, w + 4, Math.abs((turn - a + 540) % 360 - 180))), 0); };
+  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).normalize(); const b = strips ? .1 + .05 * v.y + real.reduce((t, l) => t + l(), 0) + tall() : .62 + .16 * v.y + lights.reduce((t, l) => t + l(), 0); c.push(b, b, b); }
   g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3));
   const s = new THREE.Scene(); s.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, toneMapped: false }))); return pmrem.fromScene(s, .02).texture;
 }

@@ -1,7 +1,7 @@
-// VERSION v34c
+// VERSION v34l
 // onkeyline.js: opens the page where a picture is placed under the keyline of the open product, and gives back a file that fits.
-import { openPlacer, pressUse, leave } from './place.js';
-export { pressUse, leave };
+import { openPlacer, pressUse, leave, where } from './place.js';
+export { pressUse, leave, where };
 import { keylineSvg } from '../keyline.js';
 import { shapeOf } from '../shapes.js';
 import { PANELS } from '../panels.js';
@@ -40,7 +40,7 @@ export async function placeOnKeyline(product, file, view = {}) {
   const inside = product.shape === 'box' ? PANELS.map(p => 'M' + p.pts.map(q => q.join(' ')).join('L') + 'Z') : product.shape === 'bottle' || product.shape === 'booth' ? cut : [box(area)];
   const at = { x: area.x * k, y: area.y * k, w: area.w * k, h: area.h * k }, most = innerWidth <= 900 ? 15e6 : 40e6, longest = Math.min(Math.max(W, H) * own.scale, Math.sqrt(most * Math.max(W, H) / Math.min(W, H)));
   const image = view.image ||= await pictureOf(file); if (view.gone) return null; view.ready?.();
-  const got = await openPlacer({ home: view.home, at: view.at, image, name: fullName(product), page: { w: W * k, h: H * k }, cut: mm(cut), folds: mm(folds), inside: mm(inside), bleed: at, trim: at, maxPixels: Math.round(longest) });
+  const got = await openPlacer({ home: view.home, at: view.at, full: view.full, round: product.shape === 'bucket' ? at.w : 0, image, name: fullName(product), page: { w: W * k, h: H * k }, cut: mm(cut), folds: mm(folds), inside: mm(inside), bleed: at, trim: at, maxPixels: Math.round(longest) });
   if (!got) return null; view.at = got.raw; const px = Math.round(got.dpi / 25.4 * at.w);
   return { file: got.same ? file : new File([got.blob], 'placed.webp', { type: 'image/webp' }), dpi: got.dpi, px, zoom: got.zoom, x: got.x, y: got.y };
 }

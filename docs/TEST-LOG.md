@@ -41,3 +41,11 @@
 **v34f, 26 Dec 2026:** 16 files broken on purpose, one after the other: the tool opened every time. Client link opened without sign-in on a simulated computer and phone. Not tested: a whole design update, a real phone, the link /new-product.txt.
 
 **v34g, 26 Dec 2026:** only checked for typing errors. Not tested: everything in it. He tests.
+
+**v34h, 26 Dec 2026:** only checked for typing errors. Not tested: everything in it. He tests on his phone.
+
+**v34i, 26 Dec 2026:** only checked for typing errors. Not tested: everything in it, above all a real link in WhatsApp.
+
+**v34l, 28 Dec 2026:** he used the bucket, the move, the sides and the PDF himself on the test page. In the real tool only checked for typing errors; the empty bucket was drawn once for its small picture. Not tested: adding a bucket and variants in the real tool, a client link with a bucket, a phone, the paint drum after the joining, the backup.
+
+**v34m, 28 Dec 2026:** he looked at the bucket in the new light on the test page and approved it. In the real tool only checked for typing errors. Not tested: the can and the paint drum in the new light, a phone, a client link.

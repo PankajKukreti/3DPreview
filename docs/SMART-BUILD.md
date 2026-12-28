@@ -86,3 +86,13 @@ Learned with the paint drum. Do it in this order, and it is right the first time
 4. A change that must be seen needs an example in the test page.
 5. Several opening screens: the first one stays until the last one is ready.
 6. The test page is always built in a new, empty folder.
+
+## 8. Variations: several ideas for one bucket
+1. Add the bucket once with the first picture. Every other idea is a variant of it: + Add variant, with its name, for example Design 2.
+2. Pictures: JPG, 920 x 274 mm with bleed or 914 x 267.5 mm, about 8000 pixels wide. The bleed is cut off by the tool.
+3. Update design: click a design on top, move it left or right. Check the sides. X, and it stands on the main screen.
+4. Open detailed PDF: two pages for each design, the bucket and the full design. Download when it is right.
+5. When the client has chosen one: delete the other variants. With one design left, the button gives the normal detailed PDF.
+6. The same move must be made in the print file: the tool moves only the preview.
+
+**The code:** `bucket.js` (body), `product.js` (one number, any picture), `parts/middle.js` (still sides), `parts/allpdf.js` (PDF for variations), `parts/seepdf.js` (look first).

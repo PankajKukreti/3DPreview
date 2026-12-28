@@ -1,7 +1,7 @@
 # THE RULE BOOK · Real 3D Preview
 **One file. Nothing else to read.** Read all of it before every build. A new decision replaces the old rule here, at once.
 
-**Mistake counter: 565411 · Rating: 0 of 10**
+**Mistake counter: 705450 · Rating: 0 of 10**
 
 ## 0. LOCKED: hardcoded rules. They never change
 
@@ -916,7 +916,7 @@ Everything stays where it is on the live page. Locked.
 50. **One mistake shown = look for it on all screens** and correct all of them together. He should never have to show every screen.
 
 51. **No testing here. LOCKED.** Only the code is checked for typing errors. He gets a short list of what to try and what was not checked. Testing starts only when he writes "test it".
-52. **No update takes longer than 5 minutes. LOCKED.** Bigger work is split. First use his solutions: leave out what is not needed, use what we have, use what the phone or browser can do, give heavy pages to Google AI Studio, open only the file that changes, no testing.
+52. *(Since 28 December 2026: 30 seconds, see rule 70.)* **No update takes longer than 5 minutes.** Bigger work is split. First use his solutions: leave out what is not needed, use what we have, use what the phone or browser can do, give heavy pages to Google AI Studio, open only the file that changes, no testing.
 53. **A new product is made without help here.** Another AI makes one file from the text in `public/new-product.txt`. He gives only the name and photos.
 54. **Short and easy for a person.** No forms, no long lists, no cautions. Say it in a few lines.
 55. **The client never sees how the work was made. LOCKED.** No version number, no count of updates, no earlier design, no list of changes. He sees only the current design. This counts for the client page, the client link, the store page and the PDF.
@@ -936,3 +936,79 @@ Everything stays where it is on the live page. Locked.
 69. **One job has one name everywhere.** Changing a design is "Update design". Old texts are looked for in every update that changes how something works.
 
 **v34e, mistake:** told 5 minutes, needed about 12. The first measurement came at the end and showed that the opening screen still covered the new picture. For speed work, look first at what the person really sees, before building, and plan the time for it.
+
+### Rules 70 to 83, 28 December 2026 (the bucket and the variations)
+
+70. **Every job up to 30 seconds. LOCKED.** This replaces the 5 minutes of rule 52. If it needs more, find a smarter way first: the logic, the theme and the files that are there, then the internet. A job that cannot be that short is said at the start, with its parts.
+71. **Three stages, and each has its own words.** Variation: several ideas, the client chooses one ("Design options", "Crafted by"). Version: the chosen one, corrected until approved ("For approval"). Locked: approved ("Designed by" with full name). First ask which stage it is.
+72. **Moving a design saves one number, never a new picture.** The original stays untouched. A picture is made only for a download.
+73. **The logic belongs to the tool, not to one picture.** It must work with any picture he adds next year.
+74. **What a person sets or adds stays.** After a refresh, after another design, after an update. Until he changes it himself.
+75. **Everything he adjusts, he adjusts many times.** Coming back shows the last state, never the start.
+76. **What he does counts at once.** No locked button between his move and the main screen.
+77. **A new picture takes the place of the old one:** same position, same size.
+78. **His browser does the work.** His graphics card, his positions, his files. Not my computer.
+79. **Something does not work: first find what blocks it.** Then correct only that.
+80. **Look first, download once.** A PDF opens on the screen, with Download on top.
+81. **Preview or print?** A preview is light. But where the client must read text, his original picture goes in at full size.
+82. **Client words only.** No "artwork", "bleed" or "safe area" for a client. Lines are hairlines with a small name and arrow.
+83. **Before the PDF goes out, read every page as the client:** repeated lines, covered text, a logo under the handle, empty boxes without a name.
+
+84. **Light and shine are never made for one product.** They come from the material and the shape, in `materials.js`. Metal: dark studio, few strong lamps (about 6 times the average, measured on a real studio HDR), two shines, thin dark edges. A new metal product only gets `tin: 1`.
+85. **White plastic needs a bright studio.** Measured on a real photo: the darkest white stays at 225 of 255. Metal light makes it look dirty (107). Not built yet.
+86. **A look is compared with a real photo of the same material before it is given to all products.**
+
+### 28 December 2026: every mistake with the bucket and the variations
+
+**Counter: 565411 on 26 December, 600426 on 28 December in the afternoon, 705445 in the evening.**
+
+| What went wrong | Why | How it was solved | Better way next time |
+|---|---|---|---|
+| The height of the new bucket was guessed (330 mm), with white strips | I did not use the keyline first | Same drum, height from the keyline | The keyline gives every size. Read it before saying a number |
+| Too many questions about things the files already answered | I asked instead of looking | Took the numbers from the keyline and photos | Ask only what files and the internet cannot answer |
+| A zig zag cap although his photos show a plain rim | Reused the old lid without comparing | Plain round rim | Compare every part with his photos: rim, handle, knob, ring |
+| Said both handle knobs follow the keyline. One does not | I did not measure both | Measured and told him | Say 'checked' only for what was measured |
+| The metal look was far too strong | A printed tin was made like bare metal | 15% metal, soft light strips | Printed tin: ink with a soft shine. Only rim and handle are metal |
+| Built a new light and planned minutes, although Metal finish existed | Did not look for what exists first | Used the existing material | First question for every wish: does the tool have it already? |
+| Told him to press Front in Edit. There is no Front in Edit | I did not walk his path | Check the sides opens with Front | Walk the path on the real screen before writing the steps |
+| Proposed a new box and button instead of the screen he uses | Drew something new | The same Update design window | Same job, same screen. Nothing new beside it |
+| After Next the keyline was gone. Every small move started again | The step was built for one use only | Flat design always opens on the keyline | Everything a person adjusts is adjusted ten times |
+| A move did not reach the main screen without Update design | Saving was tied to a locked button | Every move counts at once | What he sets is set. No extra button |
+| The position was lost after a refresh | It lived only in the open page | It is kept | Whatever a person sets must survive a refresh |
+| Changing from one design to another jumped to the main screen and back | I closed and opened the window | The window stays, only the design changes | One window for the whole job |
+| 3D turned in the window where he only wanted straight views | Same thing on two screens | Front, Back, sides, Top. Still pictures | One screen, one job. 3D is on the main screen |
+| Front was marked, but the bucket stood at an angle | The space changed while the view was on its way | The view is kept while the space changes | What is marked is what is shown |
+| Changing design took seconds and clicks were ignored | Every move made a new print picture | Only one number is saved | Move = a number. A picture is made only for a download |
+| The design went round only for my five prepared pictures | The logic was put into the pictures | The logic is in the bucket: any picture | Logic belongs to the tool, never to one picture |
+| The design buttons were missing on the check screen | I added them on one screen only | They are on both | Find the family: where else is this needed? |
+| The PDF was made at 300 dpi for a preview | I did not ask what it is for | 110 dpi for the bucket pictures | Ask first: look at it, or print it? |
+| Tried to make the PDF on my computer, which took over 45 seconds and gave nothing | Took his work on myself | His browser makes it | His browser, his graphics card, his positions |
+| Download did not work on the test page, and I looked in the wrong place | Did not ask what blocks it | Connected to the way that page allows | Something does not work: first find what blocks it |
+| Page 2 was first planned with the moved design, not his original | I decided for him | His full original picture | Repeat the wish in one line before building |
+| The lines on page 2 were thick and covered the text | Lines were made for the printer, not the client | Hairlines, two lines, small arrows | The client reads the design. Lines stay in the background |
+| Text on page 2 was not readable | His 8000 pixel picture was made smaller | The original file goes in untouched | Never make his picture smaller where text must be read |
+| The words 'Flat artwork' and 'Bleed' stood in the client PDF | Words for designers | 'Full design', and only cut line and metal ring | Every word: would the client ask what it means? |
+| 'Designed by' and 'For approval' stood on unapproved ideas | One text for all stages | 'Crafted by', 'Design options' | First ask which stage: variation, version or locked |
+| A new picture started again at position 0 | It was treated as a new design | It takes the place of the old one | A new picture replaces only the picture |
+| New pictures disappeared, also each time I updated the page | They lived only in the open page | They are kept | Never lose what a person has added. Do not update the page while he works |
+| He had to download the PDF again and again to look at it | Looking and downloading were one thing | It opens first, Download is on top | Look first, download once |
+| Long explanations when he needed one line | I explained the cause first | Answer first, one line | Question in one line, answer in one line |
+| Times told and not kept, or with extra minutes 'to be safe' | I did not trim before he asked | Every job up to 30 seconds | Trim first, then say the time |
+| The rule book was not opened on 28 December until he asked | It looked like a quick demo | Read, and the whole path checked first | Also a demo starts with the rule book |
+
+**Where the 105019 points of this day come from:** 105000 for things told again (21 times 5000: use what is there, keep the time, same screen, no jumping, lost position, lost picture) and 19 single points.
+
+**The one lesson: walk his whole path once, from the first click to the file he sends, before the first line is built.**
+
+### 28 December 2026, evening: the light
+
+| What went wrong | Why | How it was solved | Better way next time |
+|---|---|---|---|
+| The bucket looked flat, like paper | Light came evenly from all sides | Few strong lamps in a dark room, soft dark edges | Round metal needs light and dark, not only light |
+| The dark edges were too strong on white | The value was not made for white products | About 40% lighter and thinner | Judge an edge on a white design first |
+| The first plan for the light was made for single products | I thought product by product | One rule from material and shape | First ask: is this a rule for all? |
+| The bottle got heavy grey shadows | The metal light was given to plastic too | Plastic keeps its old light. The new one is planned | Compare with a real photo of each material first |
+
+**Counter: 705445 to 705450.** Five single points.
+
+**Open for a future update:** a bright studio for plastic, and the bottle's shape (softer shoulders and base). He sends photos first.

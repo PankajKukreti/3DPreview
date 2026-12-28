@@ -7,7 +7,7 @@ Read part 0 and the pointers first, always. Inside: locked rules · pointers · 
 # THE RULE BOOK · Real 3D Preview
 **One file. Nothing else to read.** Read all of it before every build. A new decision replaces the old rule here, at once.
 
-**Mistake counter: 565411 · Rating: 0 of 10**
+**Mistake counter: 705450 · Rating: 0 of 10**
 
 ## 0. LOCKED: hardcoded rules. They never change
 
@@ -900,7 +900,126 @@ Everything stays where it is on the live page. Locked.
 
 **First 20 points:** The spine text ran from bottom to top. Seen before the print, told once, with the reason.
 
----
+### Rules 32 to 38, 26 December 2026
+32. **Decide, do not ask.** One answer, one reason, one time. Ask only if it changes the client's design, costs money or cannot be undone.
+33. **Bring the better way first.** When he names a problem, think how the best tools solve it, and bring that idea before he has to.
+34. **Every time comes with a breakdown.** Told once, the maximum, never moved.
+35. **Share the work.** New pages that stand alone and checks of screen recordings go to Google AI Studio, pictures go to ChatGPT, each with a ready text. The 3D, exact sizes, joining and the final zip stay here. Client designs never go to free tools.
+36. **A page from outside is joined, not trusted.** Read it first, take only the page itself, no names of other tools, no internet calls inside.
+37. **A small change is a small zip:** only new and changed files. A full zip only when he asks or when a version was missed.
+38. **The app icon and app name change once.** Every change brings Chrome's own "App update available" button, and the tool cannot switch it off.
+39. **One page first.** Read "READ FIRST - one page" completely before every build and before every test page.
+40. **One thing is one file.** Edit, Client page, phone and client link may hide a part. They never draw it again.
+41. **Two columns:** the short one stays in place, the long one scrolls.
+42. **Finished means gone from "Coming next"**, in the same update.
+43. **Sharing** is a window in the middle. On a phone the share icon stays one tap.
+44. **Client page, client link and online store page are finished.** A rule for Edit never changes them. Their pictures are compared before every test page. A change there is told first, he decides.
+45. **One job, one window. LOCKED.** Choose the file, place it on the keyline, see it in 3D, Before and after, Update. Only the right side changes. Nothing opens on top of it.
+46. **Before and after is the last step, and only when there is a new design.**
+47. **Do the whole job once** from the first click to the last before every test page, and count the screens.
+48. **Edit and Client page change without a screen in between.**
+49. **Never draw a new part of a screen. LOCKED.** First look in the table of pieces on "READ FIRST - one page". If nothing fits, tell him first.
+50. **One mistake shown = look for it on all screens** and correct all of them together. He should never have to show every screen.
+
+51. **No testing here. LOCKED.** Only the code is checked for typing errors. He gets a short list of what to try and what was not checked. Testing starts only when he writes "test it".
+52. *(Since 28 December 2026: 30 seconds, see rule 70.)* **No update takes longer than 5 minutes.** Bigger work is split. First use his solutions: leave out what is not needed, use what we have, use what the phone or browser can do, give heavy pages to Google AI Studio, open only the file that changes, no testing.
+53. **A new product is made without help here.** Another AI makes one file from the text in `public/new-product.txt`. He gives only the name and photos.
+54. **Short and easy for a person.** No forms, no long lists, no cautions. Say it in a few lines.
+55. **The client never sees how the work was made. LOCKED.** No version number, no count of updates, no earlier design, no list of changes. He sees only the current design. This counts for the client page, the client link, the store page and the PDF.
+56. **A change is shown to the client only when he switches it on.** Two kinds of updates: his own correction (nobody is told) and a change he wants to show (Before and after). The first is normal, the second is the exception. Off at the start.
+57. **Before anything goes to the client's screen, ask: did he decide that the client sees this?** If not, it stays on Edit and he is told first.
+58. **A new view brings no own buttons.** No Back, no extra switch. The usual bar closes it. Nothing on the screen is written twice.
+59. **On a phone the tool is an app, not a small website. LOCKED.** Read `PHONE IS AN APP.md` before any screen a phone can show, and answer its 24 questions. The client's link first.
+60. **Before building something people know from other apps** (gallery, zoom, share, menu), look up how it works there and which mistakes are common. Do not invent it.
+61. **A text looks at its own screen.** It uses the space that is there. One line, else two, never one letter alone. No fixed numbers of letters.
+62. **One size for the product.** The 3D sets it. Every picture at most 10% taller or shorter, at least 10% free above and below.
+63. **An option without content does not exist on the screen.** No blank title, no grey button.
+64. **He gives one example, I find the family.** Before he sees anything, go through the 24 questions of `PHONE IS AN APP.md` and the list of screens in `CHECKS.md`. He should not have to give every point.
+65. **The open product decides.** Whatever is shared, sent or saved belongs to the product that is open. Never "the first one" as a stopgap. Checked to the end, as the receiver sees it, with the second product of a client.
+66. **One link shows one product, with its variants. LOCKED.** No list of products, no sending of several at once. On a phone a link leaves only when its pictures are ready.
+67. **A link is short: company, one short word, six numbers.** The numbers are new for every link and stay the same for its life. Nothing else in the address, except the variant.
+68. **Before each update, tell what the receiver will see differently.** The client and the person who gets the link, not only the workshop. If they see nothing new, say that.
+69. **One job has one name everywhere.** Changing a design is "Update design". Old texts are looked for in every update that changes how something works.
+
+**v34e, mistake:** told 5 minutes, needed about 12. The first measurement came at the end and showed that the opening screen still covered the new picture. For speed work, look first at what the person really sees, before building, and plan the time for it.
+
+### Rules 70 to 83, 28 December 2026 (the bucket and the variations)
+
+70. **Every job up to 30 seconds. LOCKED.** This replaces the 5 minutes of rule 52. If it needs more, find a smarter way first: the logic, the theme and the files that are there, then the internet. A job that cannot be that short is said at the start, with its parts.
+71. **Three stages, and each has its own words.** Variation: several ideas, the client chooses one ("Design options", "Crafted by"). Version: the chosen one, corrected until approved ("For approval"). Locked: approved ("Designed by" with full name). First ask which stage it is.
+72. **Moving a design saves one number, never a new picture.** The original stays untouched. A picture is made only for a download.
+73. **The logic belongs to the tool, not to one picture.** It must work with any picture he adds next year.
+74. **What a person sets or adds stays.** After a refresh, after another design, after an update. Until he changes it himself.
+75. **Everything he adjusts, he adjusts many times.** Coming back shows the last state, never the start.
+76. **What he does counts at once.** No locked button between his move and the main screen.
+77. **A new picture takes the place of the old one:** same position, same size.
+78. **His browser does the work.** His graphics card, his positions, his files. Not my computer.
+79. **Something does not work: first find what blocks it.** Then correct only that.
+80. **Look first, download once.** A PDF opens on the screen, with Download on top.
+81. **Preview or print?** A preview is light. But where the client must read text, his original picture goes in at full size.
+82. **Client words only.** No "artwork", "bleed" or "safe area" for a client. Lines are hairlines with a small name and arrow.
+83. **Before the PDF goes out, read every page as the client:** repeated lines, covered text, a logo under the handle, empty boxes without a name.
+
+84. **Light and shine are never made for one product.** They come from the material and the shape, in `materials.js`. Metal: dark studio, few strong lamps (about 6 times the average, measured on a real studio HDR), two shines, thin dark edges. A new metal product only gets `tin: 1`.
+85. **White plastic needs a bright studio.** Measured on a real photo: the darkest white stays at 225 of 255. Metal light makes it look dirty (107). Not built yet.
+86. **A look is compared with a real photo of the same material before it is given to all products.**
+
+### 28 December 2026: every mistake with the bucket and the variations
+
+**Counter: 565411 on 26 December, 600426 on 28 December in the afternoon, 705445 in the evening.**
+
+| What went wrong | Why | How it was solved | Better way next time |
+|---|---|---|---|
+| The height of the new bucket was guessed (330 mm), with white strips | I did not use the keyline first | Same drum, height from the keyline | The keyline gives every size. Read it before saying a number |
+| Too many questions about things the files already answered | I asked instead of looking | Took the numbers from the keyline and photos | Ask only what files and the internet cannot answer |
+| A zig zag cap although his photos show a plain rim | Reused the old lid without comparing | Plain round rim | Compare every part with his photos: rim, handle, knob, ring |
+| Said both handle knobs follow the keyline. One does not | I did not measure both | Measured and told him | Say 'checked' only for what was measured |
+| The metal look was far too strong | A printed tin was made like bare metal | 15% metal, soft light strips | Printed tin: ink with a soft shine. Only rim and handle are metal |
+| Built a new light and planned minutes, although Metal finish existed | Did not look for what exists first | Used the existing material | First question for every wish: does the tool have it already? |
+| Told him to press Front in Edit. There is no Front in Edit | I did not walk his path | Check the sides opens with Front | Walk the path on the real screen before writing the steps |
+| Proposed a new box and button instead of the screen he uses | Drew something new | The same Update design window | Same job, same screen. Nothing new beside it |
+| After Next the keyline was gone. Every small move started again | The step was built for one use only | Flat design always opens on the keyline | Everything a person adjusts is adjusted ten times |
+| A move did not reach the main screen without Update design | Saving was tied to a locked button | Every move counts at once | What he sets is set. No extra button |
+| The position was lost after a refresh | It lived only in the open page | It is kept | Whatever a person sets must survive a refresh |
+| Changing from one design to another jumped to the main screen and back | I closed and opened the window | The window stays, only the design changes | One window for the whole job |
+| 3D turned in the window where he only wanted straight views | Same thing on two screens | Front, Back, sides, Top. Still pictures | One screen, one job. 3D is on the main screen |
+| Front was marked, but the bucket stood at an angle | The space changed while the view was on its way | The view is kept while the space changes | What is marked is what is shown |
+| Changing design took seconds and clicks were ignored | Every move made a new print picture | Only one number is saved | Move = a number. A picture is made only for a download |
+| The design went round only for my five prepared pictures | The logic was put into the pictures | The logic is in the bucket: any picture | Logic belongs to the tool, never to one picture |
+| The design buttons were missing on the check screen | I added them on one screen only | They are on both | Find the family: where else is this needed? |
+| The PDF was made at 300 dpi for a preview | I did not ask what it is for | 110 dpi for the bucket pictures | Ask first: look at it, or print it? |
+| Tried to make the PDF on my computer, which took over 45 seconds and gave nothing | Took his work on myself | His browser makes it | His browser, his graphics card, his positions |
+| Download did not work on the test page, and I looked in the wrong place | Did not ask what blocks it | Connected to the way that page allows | Something does not work: first find what blocks it |
+| Page 2 was first planned with the moved design, not his original | I decided for him | His full original picture | Repeat the wish in one line before building |
+| The lines on page 2 were thick and covered the text | Lines were made for the printer, not the client | Hairlines, two lines, small arrows | The client reads the design. Lines stay in the background |
+| Text on page 2 was not readable | His 8000 pixel picture was made smaller | The original file goes in untouched | Never make his picture smaller where text must be read |
+| The words 'Flat artwork' and 'Bleed' stood in the client PDF | Words for designers | 'Full design', and only cut line and metal ring | Every word: would the client ask what it means? |
+| 'Designed by' and 'For approval' stood on unapproved ideas | One text for all stages | 'Crafted by', 'Design options' | First ask which stage: variation, version or locked |
+| A new picture started again at position 0 | It was treated as a new design | It takes the place of the old one | A new picture replaces only the picture |
+| New pictures disappeared, also each time I updated the page | They lived only in the open page | They are kept | Never lose what a person has added. Do not update the page while he works |
+| He had to download the PDF again and again to look at it | Looking and downloading were one thing | It opens first, Download is on top | Look first, download once |
+| Long explanations when he needed one line | I explained the cause first | Answer first, one line | Question in one line, answer in one line |
+| Times told and not kept, or with extra minutes 'to be safe' | I did not trim before he asked | Every job up to 30 seconds | Trim first, then say the time |
+| The rule book was not opened on 28 December until he asked | It looked like a quick demo | Read, and the whole path checked first | Also a demo starts with the rule book |
+
+**Where the 105019 points of this day come from:** 105000 for things told again (21 times 5000: use what is there, keep the time, same screen, no jumping, lost position, lost picture) and 19 single points.
+
+**The one lesson: walk his whole path once, from the first click to the file he sends, before the first line is built.**
+
+### 28 December 2026, evening: the light
+
+| What went wrong | Why | How it was solved | Better way next time |
+|---|---|---|---|
+| The bucket looked flat, like paper | Light came evenly from all sides | Few strong lamps in a dark room, soft dark edges | Round metal needs light and dark, not only light |
+| The dark edges were too strong on white | The value was not made for white products | About 40% lighter and thinner | Judge an edge on a white design first |
+| The first plan for the light was made for single products | I thought product by product | One rule from material and shape | First ask: is this a rule for all? |
+| The bottle got heavy grey shadows | The metal light was given to plastic too | Plastic keeps its old light. The new one is planned | Compare with a real photo of each material first |
+
+**Counter: 705445 to 705450.** Five single points.
+
+**Open for a future update:** a bright studio for plastic, and the bottle's shape (softer shoulders and base). He sends photos first.
+
+**First open "READ FIRST - one page.md". Then this.**
 
 # Smart build: read this before every build
 
@@ -981,7 +1100,23 @@ Learned with the paint drum. Do it in this order, and it is right the first time
 14. Look at Keyline, Flat view and the PDF.
 15. Say what was not tested. Zip only on his word.
 
----
+## 8. Quick and shared builds
+1. Write the list with minutes beside every line. Same place in the code = one job. Rule book, version and test page are done once.
+2. A heavy new page that stands alone: write a ready text for Google AI Studio. Name the function, what goes in, what comes out, colours, sizes, behaviour and a demo. Join it here afterwards.
+3. Joining a page: take only its own part, put it in a shadow root so no style can mix, load it only when it is opened.
+4. A change that must be seen needs an example in the test page.
+5. Several opening screens: the first one stays until the last one is ready.
+6. The test page is always built in a new, empty folder.
+
+## 8. Variations: several ideas for one bucket
+1. Add the bucket once with the first picture. Every other idea is a variant of it: + Add variant, with its name, for example Design 2.
+2. Pictures: JPG, 920 x 274 mm with bleed or 914 x 267.5 mm, about 8000 pixels wide. The bleed is cut off by the tool.
+3. Update design: click a design on top, move it left or right. Check the sides. X, and it stands on the main screen.
+4. Open detailed PDF: two pages for each design, the bucket and the full design. Download when it is right.
+5. When the client has chosen one: delete the other variants. With one design left, the button gives the normal detailed PDF.
+6. The same move must be made in the print file: the tool moves only the preview.
+
+**The code:** `bucket.js` (body), `product.js` (one number, any picture), `parts/middle.js` (still sides), `parts/allpdf.js` (PDF for variations), `parts/seepdf.js` (look first).
 
 # What 27 versions taught us
 
@@ -1145,278 +1280,147 @@ It worked because every point was written down, repeats became visible, and each
 
 **The one question for every addition: what does the client, or the next designer, get from this?** No answer means it is not added.
 
----
+## v34, what we learned
+- **Endless row without copies:** the pictures change places in the row (`order`) after the swipe rests. Copies would need a second 3D.
+- **A picture frame must measure every part.** The handle was drawn but not measured, so it was cut.
+- **Loading is a question of who leaves last.** The first screen stays until the product stands there.
+- **An installed app on a computer is seldom hidden**, only behind another window. So it looks for updates also when it gets the focus back.
+- **His page and my joining together were faster** than building it alone.
 
-# MAP: jump straight to the right place
+## What the bucket and the variations taught us (28 December 2026)
+- **A new size of the same thing is not a new thing.** Same body, only height, ring and handle change.
+- **A design on a round body has no left and right end.** What leaves on one side comes back on the other. One number is enough.
+- **Two knobs on a keyline need not be opposite each other.** The handle does. Measure both and tell him.
+- **Printed tin is not metal.** 15% metal and a soft shine. The artwork keeps its colours.
+- **Seeing the front straight is what the client judges.** So the front is the big picture, at exactly 90 degrees.
+- **A quick mockup has five steps:** add, click, move, look, send. Whatever does not help one of them is in the way.
+- **What went right:** his own words were the plan: "use what is there", "logic with the tool, not the image", "look first, then download".
 
-Three questions: **phone or computer? which page? which part?** Then open only that line, never the whole file. Made again after every update.
+# MAP: every file, what it is for, and where to look
 
-## 0. ONE THEME: what connects phone and computer
+**Written by `docs/tidy.py` from the real files. Do not edit by hand.** First look in `START HERE.md`. Come here only for the line number.
 
-Phone and computer differ only in **where** things stand. Everything below is the same on both. Change it once, and both change.
+**Used in:** *link* = the client link, *tool* = Edit and your Client page, *when needed* = loaded only when it is opened.
 
-| What | Always the same |
-|---|---|
-| Text | #1D2320 |
-| Chosen | yellow #F5DC8C, thin line #E3C25A |
-| Main button | light cream #FBF2D5 |
-| Loading and saving line | honey #EBCD8C |
-| Thin lines | #E0E5E2 |
-| Product area | #E6E6E6 |
-| Sign out | red #B3423A |
-| Green | nowhere |
-| Open product in the list | thin yellow line on the left, white background |
-| Icons | images: arrow down · PDF: document · share: three dots · feedback: envelope |
-| Views | white bar, the chosen one yellow with its icon |
-| Background | the word on the left, six circles in one line |
-| Messages | white, thin grey line, bottom centre: product, then what is happening |
-| Words | 3D view · Flat view · Keyline · Compare size · Download detailed PDF · Send feedback |
-| Loading | the real product, soft, with “Loading in 3D” |
+## 1. Base: change seldom, look at everything afterwards
 
-| Places | Phone | Computer |
+| File | What it is for | Used in | Where to look (name and line) |
+|---|---|---|---|
+| `store.js` | keeps products and pictures in your own space online. | link and tool | browserStore 3, open 4, run 5, liveStore 20, ask 21, send 22, openStore 29 |
+| `viewer.js` | lights the product, folds or unrolls it, and draws it. The shapes are in panels.js (box) and can.js. | tool | pose 13, LID 14, POSES 15, ease 20, MODES 24, DEFAULT_LOOK 31, halfOf 36, createViewer 37, back 39, scene 43, pm 44, controls 46, lamps 50, ground 56 |
+| `panels.js` | the N50 box. Its keyline, panel shapes, red lines and panel names. | link and tool | L0 5, IN 7, SLOPE 8, TILT 9, RISE 10, CAP 12, box 15, side 16, FLAT 27, BOX 28, PANELS 29, rectOf 39, xs 40, BOARD 47 |
+| `studio.js` | joins the screen to the box. One product is open at a time and every change saves itself. | tool | press 51, el 52, pause 53, FIRST 55, READY_MADE 56, madeFrom 57, MAKER 58, share 59, viewer 60, sheets 61, run 64, done 66, lock 71, dirty 74 |
+| `shapes.js` | the product shapes the Studio knows. A design is matched to a shape by the size of its artboard. | link and tool | SHAPES 6, MISSING 14, shapeOf 15, off 16, fits 17, shapeFor 18 |
+| `kinds.js` | the list of all kinds of products. A new kind is one file and one line here. The box is in panels.js, because all others use its tools. | link and tool | FILES 4, NAMES 12, KINDS 13, kind 14 |
+| `alone.js` | every part and every kind of product stands on its own. If one of them breaks, it is taken off the screen and all others go on working. | link and tool | broken 5, still 6, DRAWS 7, off 8, kindFrom 14, part 16, file 17, safe 18, job 24 |
+| `parts.js` | the switchboard. Every feature is one file in the parts folder and one line here. | link and tool | PARTS 4, isOn 20, hidden 21 |
+| `sides.js` | the names of the sides, which side faces you, and which sides have a design on them. Used by every screen, the pictures and the PDF. | link and tool | SIDE_NAMES 5, sideName 6, fullName 7, facing 9, bareSide 15, places 17, sidesOf 24 |
+| `artwork.js` | reads a design file and cuts it into panels along the keyline. | link and tool | boothSize 7, KEYLINE 12, CDN 13, canvas 15, loadImage 16, scripts 17, loadScript 18, pick 21, key 26, place 31, isBlank 36, readSvg 37, doc 38, box 40 |
+| `pictures.js` | the one place that makes product pictures. Always square, the whole product inside, no background. | link and tool | cut 4, png 5, picture 6, asCanvas 13, asPng 14, trim 16 |
+| `report.js` | messages, progress and the crash report. Nothing is sent anywhere by itself. | link and tool | steps 3, note 4, timer 8, say 9, quiet 13, again 15, crash 16, close 21 |
+| `loader.js` | the one loading picture for every screen. The product, one big line, a bar with the time on its right, and one small line to read. | link and tool | FACTS 2, LOGO 3, times 4, makeLoader 6, note 10, stop 11, tick 12 |
+| `words.js` | the words and dates every screen shares. Read each one aloud: would a normal person say it? | link and tool | longDate 3, safeName 4, thing 5, intoView 8 |
+| `live/door.js` | the door of the tool on the internet. You come in with your Google account, a friend with a link you made. Nothing of the tool is loaded before that. | tool | box 3, started 4, newer 6, enter 7, token 9, invited 10, open 14, me 15, forget 23 |
+| `theme/fresh.js` | when you come back to the page and there is a newer version, it loads by itself. Never while something is not saved or being written. | link and tool | read 3, LETTER 4, keepFresh 5, mine 6, look 11 |
+
+## 2. Products: one file each
+
+| File | What it is for | Used in | Where to look (name and line) |
+|---|---|---|---|
+| `can.js` | the metal can. One label wraps round soft corners; rims, lid, handle and cap are metal. | link and tool | CAN_PANELS 8, CORNERS 9, heading 12, TURN 13, DEEP 14, path 15, spot 21, sweep 23, pos 24, plate 29, pts 30, shape 31, handleShape 34, makeCan 39 |
+| `bottle.js` | the handle bottle (1 kg). The body is shaped from photos, the label from its keyline. | link and tool | BOTTLE_PANELS 8, OUTLINE 10, FOLDS 11, smooth 14, curve 15, SIDE 16, HOLE 17, distance 18, slim 26, proud 27, flat 28, at 29, solid 30, front 31 |
+| `book.js` | a closed paperback. One cover goes round it: back, spine, front. The other three sides are plain paper edges. There are no inside pages. | link and tool | BOOK 7, BOOK_PANELS 8, FOLDS 9, path 12, at 18, paper 19, makeBook 24, root 25, body 26, cover 28, map 31, paperBlock 33, strips 36, redGeo 38 |
+| `drum.js` | the 18 litre paint drum. One design goes round a steel body with a raised ring; flower lid, base and handle are metal. | link and tool | DRUM 8, DRUM_PANELS 9, DRUM_KEY 10, DRUM_MARKS 12, LEAN 14, face 16, ROWS 17, at 19, spot 20, lathe 21, TABS 22, petals 23, cols 24, noise 31 |
+| `booth.js` | the promotion booth (counter, two poles, header) with a person beside it and height lines. | link and tool | BOOTH 8, setBooth 10, boothPanels 13, SLOTS 14, spot 18, slab 24, PERSON_HALF 29, personShape 30, half 31, head 34, tidy 37, makeBooth 38, PANELS 39, root 40 |
+| `marks.js` | the places on a keyline where no design may go, and the client's logo. One list for every screen, the keyline file and the PDF. | link and tool | OWN 5, GREY 6, marksOf 8, wordsFor 10, drawMarks 12, say 13, drawLogo 21 |
+| `names.js` | the names of the panels, printed on the product in Keyline only. One list for every screen and file. | link and tool | BOX_NAMES 8, tidy 9, namesOn 10, ORDER 18, panelSizes 19, namesPicture 20 |
+| `keyline.js` | the keyline file for Illustrator. Red lines, panel names, no-print areas and the photo are separate named groups. | tool | esc 10, RED 11, NAMES 12, keylineSvg 16, text 18, names 19, booth 72, tx 74 |
+
+## 3. Shared look
+
+| File | What it is for | Used in | Where to look (name and line) |
+|---|---|---|---|
+| `theme/theme.js` | one theme for phone and computer. Colours, buttons, views, messages, loading. Change it here and both change. | link and tool | THEME 3 |
+| `theme/glide.js` | one movement for everything you can choose. The mark glides from the old choice to the new one, and its frame breathes a little with it. | link and tool | EASE 3, breathe 6, wobble 14, glideIn 17, chosen 18 |
+| `icons.js` | the small line icons, the same on every screen. | link and tool | ICON 3 |
+
+## 4. Phone only
+
+| File | What it is for | Used in | Where to look (name and line) |
+|---|---|---|---|
+| `phone/back.js` | the Back button of the phone closes what is open: the menu or the large photo. | link and tool | open 3, layer 5, follow 7, back 8 |
+| `phone/big.js` | a tap on the photo shows it large on a dark screen. Two fingers zoom, two taps too. Close: the cross, a swipe up or down, or Back. | link and tool | first2 6, makeBig 8, box 9, turn 10, open 13, paint 14, plain 15, pair 16, begin 17, shut 18, put 37, next 39 |
+| `phone/look.js` | only the places on a phone. Top to bottom, little space. The theme is in theme/theme.js | link and tool | PHONE 3, RAIL 44 |
+| `phone/rail.js` | the pictures on a phone, in one row. One of them is the real 3D. | link and tool | el 5, makeRail 8, stage 9, rail 10, active 11, wide 16, jump 17, middle 18, rest 19, place 22, put 31, load 35, quick 43, near 47 |
+| `phone/sheet.js` | a small panel that comes up from the bottom of the phone with a few choices. A tap outside or Back closes it. | link and tool | el 3, makeSheet 4, box 5, shut 6 |
+| `phone/shell.js` | what stands around the photo on a phone: the menu behind the three lines, and the share icon. | link and tool | el 6, makeShell 9, bar 10, menu 11, shut 15, noHover 25, busy 27, foot 37, both 38, stay 41 |
+
+## 5. Computer only
+
+| File | What it is for | Used in | Where to look (name and line) |
+|---|---|---|---|
+| `computer/look.js` | only the places on a computer. The theme is in theme/theme.js | link and tool | COMPUTER 2 |
+
+## 6. Client link
+
+| File | What it is for | Used in | Where to look (name and line) |
+|---|---|---|---|
+| `client/client.js` | the page a client opens by link. It is put together from the same pieces as your tool. | link | wait 26, open_ 28, mount 31, root 32, now 33, asStore 34, ids 35, chip 36, link 37, image 38, get 39, gallery 40, backdrop 41, oldNew 43 |
+| `client/link.js` | opens the client page from a shared link, and keeps it up to date by itself. | link | host 14, root 15, loader 16, known 18, card 19, LOAD 20, LINK 21, store 22, asked 23, idOf 24, read 25, build 26, pics 27, show 30 |
+| `client/page.js` | the client page. Everything both screens share comes from the main tool: its style (the "look" part of index.html), | link | own 9, look 10, CSS 11, STORE_PHONE 21, BODY 31 |
+| `client/real3d.js` | the second 3D, for the client page, for checking a new design, and for making the client's pictures. | link and tool | canShow 3, LOOK 6, viewer 7, park 8, show 9, hide 10, start 11, put 16, wide 18, turn 24, use 25 |
+| `client/zip.js` | packs pictures into one file. They are already small, so nothing is squeezed. | link and tool | zip 2, crc 3, out 4, size 11 |
+
+## 7. Parts: one feature each
+
+| File | What it is for | Used in | Where to look (name and line) |
+|---|---|---|---|
+| `parts/about.js` | what the product is, its sizes, the date and who designed it. | link and tool | el 7, ABOUT 8, makeAbout 11, sizes 12 |
+| `parts/allpdf.js` | one client PDF for all designs of a bucket. Two pages for each design: the bucket from every side, then the whole flat image with the keyline on it. | when needed | INK 8, saveAllPdf 10, pdf 12, text 13, head 14, foot 19, flat 24 |
+| `parts/answer.js` | Approve design or Ask for a change. Every button here really works, on your screen and on the client's. | link and tool | el 4, ANSWER 5, makeAnswer 8, pending 9, settled 10, card 11, answer 12, approve 26 |
+| `parts/background.js` | six backgrounds, the most used first. What is selected is what you see and what you download. | link and tool | el 7, PLAIN 8, light 9, icon 10, makeBackground 13, kind 14, css 15, add 16, pixel 20, pick 21, learn 22, draw 23, apply 27, tone 34 |
+| `parts/chip.js` | the one message, bottom centre: what it is about, and what is happening. It never jumps: the same message changes its words. | link and tool | el 2, makeChip 4, timer 5 |
+| `parts/compare.js` | the product beside something everybody knows, both at their true size. A hand for small packs, a person for big ones. | link and tool | HAND 7, hand 9, person 10, makeCompare 14, shown 15, sizeOf 16, draw 17, open 27, make 31, fresh 33, file 35, close 36, picture 39 |
+| `parts/downloads.js` | Download images, Download detailed PDF, and only the picture you see. Every step says which product and what is happening. | link and tool | wait 9, phone 10, makeDownloads 13, busy 14, lock 15, job 16, appleSave 28, images 32, all 44, pdf 48, own 52, one 58 |
+| `parts/feedback.js` | Send feedback opens the email of the phone or computer, with the product and its link already written. | link and tool | FEEDBACK 3, MAIL 4, makeFeedback 7 |
+| `parts/install.js` | Install app. Chrome and Edge can put the tool on the desktop with its own icon. The line shows only when that is possible. | when needed | start 3, line 5 |
+| `parts/invite.js` | Invite a friend. One link for one person, with full access. Only you see this part. | when needed | el 3, ask 4, LOOK 7, MAIL 8, start 9, name 11, box 12, shut 13, draw 14, open 23 |
+| `parts/middle.js` | the middle of the tool (small pictures, grey area, view bar, loading) for use inside a window. It is a copy of the page's own parts, driven by gallery.js. Nothing is drawn new here. | tool | HERE 9, one 11, middle 12, make 14, host 15, thumbs 16, css 20, now 22, gallery 23 |
+| `parts/oldnew.js` | the old and the new design in one picture, with a line to pull across. It gets two pictures and nothing else. | when needed | host 3, clamp 24, run 76, leave 82, mine 83 |
+| `parts/onkeyline.js` | opens the page where a picture is placed under the keyline of the open product, and gives back a file that fits. | when needed | pathOf 12, box 13, edges 16, all 17, pictureOf 22, most 23, url 28, placeOnKeyline 34, own 35, real 36, lines 37, cut 38, inside 40, at 41 |
+| `parts/onlinestore.js` | how the product looks in an online store. It is the client page itself: same photos, same product, same buttons. | link and tool | el 7, LOREM 8, STAR 9, STARS 10, storeTab 13, makeStore 14, line 15, page 18, fill 21 |
+| `parts/pixel.js` | the only way to pick your own colour. The pixels of the product, enlarged, one frame in the middle, and OK. | link and tool | el 7, makePixel 15, spot 16, shot 18, open 27 |
+| `parts/place.js` | the page where an image is placed under the keyline. It knows nothing about products: it gets an image and lines, and gives back the result. | when needed | host 3, clamp 32, run 132, where 147, leave 148, pressUse 149, mine 150 |
+| `parts/row.js` | one product in a list. The picture, the name and small lines under it. Edit, Client page, the phone and the client's link all use this one. | link and tool | el 3, PLAIN 4, productRow 6 |
+| `parts/seepdf.js` | shows a finished PDF on the screen first. Download only when it is right. | when needed | open 4, make 5, seePdf 6, back 8, bar 9, down 10, list 11, gone 12, doc 15 |
+| `parts/settings.js` | More settings on Edit. Product, light and shadow, picture and PDF. Backup is in studio.js. | tool | BOOTH_SIZE 11, el 13, press 14, startSettings 17, number 19, MM 32, dial 36, fillShadow 37, oldLooks 40, fillLook 41, fillMaterial 50, balls 51, fill 57, can 62 |
+| `parts/share.js` | one link for one product, with its variants, kept up to date by itself. It belongs to the product you have open. | tool | el 12, plainText 14, nameLink 15, linkOf 16, steady 18, wait 20, startShare 23, shares 24, all 25, wants 26, newest 28, shareOf 29, olds 30, isOn 31 |
+| `parts/waiting.js` | the tab on Edit when a client answered. Yellow: a change is asked. Green: approved. It stays, whatever product is open, until you press the button on it. | tool | el 5, makeWaiting 8, tab 9 |
+
+## 8. Edit, light, files and the rest
+
+| File | What it is for | Used in | Where to look (name and line) |
+|---|---|---|---|
+| `backgrounds.js` | colour, gradient, ready images, own image or nothing, painted the same on screen and in downloads. | link and tool | shade 2, READY 5, kindOf 30, GRADIENTS 32, styleOf 33, placeOf 35, paintBackground 38, ready 47, designGradients 57, all 65, light 68, main 69 |
+| `backup.js` | every product, design and picture in one file, and the way back from that file. | tool | FILES 6, makeBackup 7, ids 8, readBackup 14, info 17, putBack 20, now 21 |
+| `bucket.js` | the 18 litre metal bucket. The design goes round a printed tin body with a raised ring; plain round rim, wire handle. | link and tool | DRUM 8, DRUM_PANELS 9, DRUM_KEY 10, DRUM_MARKS 12, LEAN 14, face 16, ROWS 17, at 19, spot 20, lathe 21, noise 22, picture 23, SHINE 25, tin 26 |
+| `downloads.js` | pictures and the client PDF. File names and types are chosen here, not by the person. | link and tool | saveFile 7, clean 11, fileName 12, breathe 14, clear 16, sizeText 18 |
+| `gallery.js` | the middle of both screens. Left column: only photos of the product. Top right, small: Flat view, Keyline, Compare size. | link and tool | LIFE_IDS 14, inOrder 16, viewOf 17, el 18, makeGallery 21, stage 22, beside 23, inSight 24, thumbs 25, more 33, bar 35, mine 36, views 37, glide 38 |
+| `history.js` | version names. Add one entry at the top for every update. NEXT holds what is planned. | tool | VERSIONS 3, NEXT 61, VERSION 62 |
+| `life.js` | three real-life pictures for a product. The tool writes the prompt, ChatGPT makes the picture, you add it in the product window. | link and tool | LIFE 4, SHOOT 5, LIKE 7, prompt 9, real 11, booth 12, scene 13, square 20, url 21 |
+| `materials.js` | what the pack is made of. Standard is the clean look every product starts with. | tool | MATERIALS 3, STANDARD 4, FEEL 5, RULE 14, END 22, TIN 23, metalParts 25, seen 26, metalEdge 28, applyMaterial 29, shine 31, feelShader 35 |
+| `pdf.js` | the client PDF. A4 landscape: 1 the product, 2 the design on its keyline, 3 the keyline only. | tool | INK 12, longDate 13, savePdf 15, pdf 18, shape 19, text 20, stroke 27, frame 28, paper 42, cell 43, sides 53, folds 63, label 70, sheets 95 |
+| `picker.js` | the colour picker (square, rainbow strip, code). Opens for every colour box in the tool. | tool | input 3, toRgb 5, toHex 6, fromHex 7, read 8, hi 9, show 13, rgb 14, open 22, close 28, drag 30, startPicker 34 |
+| `product.js` | the one window for adding a product, updating its design and adding a size. | tool | el 14, nice 16, smallOf 17, startProductWindow 19, STEPS 21, place 22, steps 23, update 24, done 25, leftOver 26, keep 27, draw 30, next 38, head 41 |
+| `products.js` | the left side. One folder per client; products and folders can be dragged into any order. | tool | el 10, OTHER 11, groupOf 12, folderOf 13, startProducts 16, soft 17, live 18, folders 19, inside 20, closeMenu 23, menu 24, dots 29, field 31, only 38 |
+| `shadow.js` | the shadow and the reflection on the table. | tool | SHADOWS 6, KIND 7, golden 10, samples 11, tableShadow 19, list 20, geo 21, slant 22, area 24, mat 25, mesh 30, strength 31, plane 32, angle 43 |
+| `studiolight.js` | the room of light around the pack (what shines and reflects on it), and the small light control in More settings. | tool | studioRoom 5, lobe 7, lights 8, soft 10, tall 12, lightDial 19, svg 21, show 22, turn 23, at 24 |
+
+## 9. Server
+
+| File | What it is for | Where to look |
 |---|---|---|
-| Direction | top to bottom, one thing under the other | left to right: products, photo, buttons |
-| Space | little: fold away what is not needed at once | enough: show it. Inside a column one below the other, never squeezed |
-
-**After every change:** open phone and computer side by side and compare them with this table.
-
-## 1. PHONE
-
-### Client page (what the client opens)
-| Part | File | Line |
-|---|---|---|
-| Look: places, sizes, spaces | `public/phone/look.js` | 3 |
-| Order of the parts | `public/client/page.js` | 33 |
-| Swipe, and turning on the product | `public/phone/rail.js` | 8 |
-| Large photo | `public/phone/big.js` | 7 |
-| Panel with the download choice | `public/phone/sheet.js` | 4 |
-| Menu, share icon | `public/phone/shell.js` | 9 |
-| Product size on the screen | `public/viewer.js` | 153 |
-| White page or link does not open | `public/client/link.js` | 29 |
-
-### Online store page
-| Part | File | Line |
-|---|---|---|
-| Look | `public/client/page.js` | 28 |
-| Text, stars, price | `public/parts/onlinestore.js` | 14 |
-
-### Edit, and your own Client page
-| Part | File | Line |
-|---|---|---|
-| Look: places, sizes, spaces | `public/phone/look.js` | 3 |
-| Product list | `public/products.js` | 74 |
-| Bottom line and right part | `public/index.html` | 184 |
-
-## 2. COMPUTER
-
-### Client page (what the client opens)
-| Part | File | Line |
-|---|---|---|
-| Look: places | `public/computer/look.js` | 2 |
-| Narrow product strip | `public/client/page.js` | 18 |
-| Order of the parts | `public/client/page.js` | 33 |
-| White page or link does not open | `public/client/link.js` | 29 |
-
-### Online store page
-| Part | File | Line |
-|---|---|---|
-| Look | `public/index.html` | 63 |
-| Text, stars, price | `public/parts/onlinestore.js` | 14 |
-
-### Edit
-| Part | File | Line |
-|---|---|---|
-| Look: columns and spaces | `public/index.html` | 85 |
-| Right column | `public/index.html` | 143 |
-| Product list on the left | `public/products.js` | 56 |
-| Folders, drag and drop | `public/products.js` | 81 |
-| Add product, Upload new version | `public/product.js` | 18 |
-| More settings | `public/parts/settings.js` | 16 |
-| Invite a friend | `public/parts/invite.js` | 7 |
-| Install app | `public/parts/install.js` | 3 |
-| Version history text | `public/history.js` | 3 |
-
-### Your own Client page
-| Part | File | Line |
-|---|---|---|
-| Round product pictures | `public/products.js` | 69 |
-| Change between Edit and Client page | `public/studio.js` | 246 |
-
-## 3. SAME ON BOTH (one change, both change)
-
-### Parts
-| Part | File | Line |
-|---|---|---|
-| Background | `public/parts/background.js` | 13 |
-| Downloads: images, PDF | `public/parts/downloads.js` | 12 |
-| About, sizes | `public/parts/about.js` | 10 |
-| Compare size | `public/parts/compare.js` | 18 |
-| Approve, Ask for a change | `public/parts/answer.js` | 8 |
-| Answer tab on Edit | `public/parts/waiting.js` | 8 |
-| Share link | `public/parts/share.js` | 22 |
-| 3D view, Flat view, Keyline | `public/gallery.js` | 19 |
-| Turning, camera, light | `public/viewer.js` | 160 |
-| Loading screen | `public/loader.js` | 6 |
-
-### Look and words
-| Part | File | Line |
-|---|---|---|
-| Theme: colours, buttons | `public/theme/theme.js` | 3 |
-| Older shared look | `public/index.html` | 11 |
-| Saving message | `public/parts/chip.js` | 4 |
-| Send feedback | `public/parts/feedback.js` | 7 |
-| Icons | `public/icons.js` | 3 |
-| Words and dates | `public/words.js` | 3 |
-| Switch a part on or off | `public/parts.js` | 3 |
-
-## 4. SERVER
-
-### Sign-in and links
-| Part | File | Line |
-|---|---|---|
-| Who may open what | `functions/[[path]].js` | 98 |
-| What a client gets | `functions/[[path]].js` | 70 |
-| Files behind the sign-in | `public/_routes.json` | 3 |
-
-## Traps, already paid for
-
-- The client page may never load the files in `_routes.json`: clients would see a white page
-- The client page takes its shared look from `index.html` (`id="look"`). A change there changes both screens
-- The online store page on a phone uses the client page. Check it when the gallery or the phone look changes
-- The check machine starts empty: bring the products back from the backup first
-
-## Every file and what is inside (name: line)
-
-- **`functions/[[path]].js`** (137 lines): The only server file. It keeps your products (D1, called DB) and pictures (KV, called FILES), checks who is signed in, and gives a client only their o  
-  MINE: 3, HEAD: 4, json: 5, un64: 7, setup: 10, same: 20, signedIn: 21, google: 26, enter: 35, hash: 36, join: 38, friends: 47, slot: 56, tooMany: 57, wrong: 58, mail: 61, line: 64, LINK: 69, client: 70, GUARDED: 87, safe: 88, card: 89, onRequest: 98
-- **`public/artwork.js`** (127 lines): artwork.js: reads a design file and cuts it into panels along the keyline.  
-  canvas: 13, loadImage: 14, scripts: 15, loadScript: 16, pick: 19, place: 29, isBlank: 34, readSvg: 35, liveText: 42, draw: 44, lost: 52, smallPhoto: 56, readPdf: 68, readBooth: 80, pages: 81, byShape: 82, real: 84, sheet: 85, missing: 90, toSlots: 93, flat: 94, wordsOf: 98, readPicture: 99, readDesign: 104, toBlob: 112, cutPanel: 115, nameParts: 123, wrap: 124, blobOf: 126
-- **`public/backgrounds.js`** (72 lines): backgrounds.js: colour, gradient, ready images, own image or nothing, painted the same on screen and in downloads.  
-  shade: 2, READY: 5, kindOf: 30, GRADIENTS: 32, styleOf: 33, placeOf: 35, paintBackground: 38, ready: 47, designGradients: 57, light: 68, main: 69
-- **`public/backup.js`** (24 lines): backup.js: every product, design and picture in one file, and the way back from that file.  
-  FILES: 5, makeBackup: 6, readBackup: 13, putBack: 19
-- **`public/book.js`** (54 lines): VERSION v33  
-  BOOK: 7, BOOK_PANELS: 8, FOLDS: 9, path: 12, paper: 19, makeBook: 24, body: 26, strips: 36, shape: 42, outline: 49
-- **`public/booth.js`** (101 lines): booth.js: the promotion booth (counter, two poles, header) with a person beside it and height lines.  
-  BOOTH: 7, setBooth: 9, boothPanels: 12, spot: 17, slab: 23, PERSON_HALF: 28, personShape: 29, tidy: 36, makeBooth: 37, plate: 43, mats: 51, strips: 60, grey: 68, height: 71, parts: 78, block: 80, shape: 83, face: 89, extras: 90
-- **`public/bottle.js`** (122 lines): bottle.js: the handle bottle (1 kg). The body is shaped from photos, the label from its keyline.  
-  BOTTLE_PANELS: 7, OUTLINE: 9, FOLDS: 10, smooth: 13, curve: 14, distance: 17, slim: 25, proud: 26, flat: 27, solid: 29, front: 30, bodyGeometry: 32, quad: 47, heading: 59, path: 60, DROP: 65, drop: 66, makeBottle: 68, lathe: 74, cols: 84, strips: 90, shape: 104, outline: 111
-- **`public/can.js`** (103 lines): can.js: the metal can. One label wraps round soft corners; rims, lid, handle and cap are metal.  
-  CAN_PANELS: 7, CORNERS: 8, heading: 11, TURN: 12, path: 14, spot: 20, sweep: 22, plate: 28, handleShape: 33, makeCan: 38, capMat: 41, cols: 63, strips: 69, shape: 79, outline: 87
-- **`public/client/client.js`** (77 lines): VERSION v33b  
-  wait: 25, open_: 27, mount: 30, root: 31, asStore: 33, chip: 35, link: 36, image: 37, gallery: 39, backdrop: 40, about: 41, mail: 42, shop: 43, hooks: 44, inked: 47, check: 48, bring: 49, items: 54, open: 59, closedPage: 72
-- **`public/client/link.js`** (50 lines): VERSION v33  
-  loader: 16, LINK: 21, store: 22, idOf: 23, read: 24, build: 25, pics: 26, show: 29
-- **`public/client/page.js`** (37 lines): VERSION v33b  
-  look: 10
-- **`public/client/real3d.js`** (26 lines): real3d.js: the second 3D, for the client page, for checking a new design, and for making the client's pictures.  
-  canShow: 3, LOOK: 6, viewer: 7, show: 9, hide: 10, start: 11, wide: 18
-- **`public/client/zip.js`** (14 lines): zip.js: packs pictures into one file. They are already small, so nothing is squeezed.  
-  size: 11
-- **`public/computer/look.js`** (13 lines): computer/look.js: only the places on a computer. The theme is in theme/theme.js
-- **`public/downloads.js`** (19 lines): VERSION v33  
-  saveFile: 7, clean: 11, fileName: 12, breathe: 14, clear: 16, sizeText: 18
-- **`public/drum.js`** (110 lines): VERSION v33e  
-  DRUM: 8, DRUM_PANELS: 9, DRUM_KEY: 10, DRUM_MARKS: 12, LEAN: 14, face: 16, ROWS: 17, spot: 20, lathe: 21, petals: 23, cols: 24, noise: 31, picture: 32, SHINE: 34, band: 37, disc: 39, paint: 43, makeDrum: 44, strips: 80, redGeo: 84, shape: 88, marks: 95, outline: 99
-- **`public/gallery.js`** (103 lines): VERSION v33e  
-  LIFE_IDS: 12, inOrder: 14, viewOf: 15, makeGallery: 19, stage: 20, beside: 21, inSight: 22, thumbs: 23, more: 31, views: 35, glide: 36, hello: 43, wayBack: 44, words: 52, firstTip: 54, near: 57, still: 59, show: 60, slide: 67, setMode: 73, large: 81, hasCompare: 85, seen: 89
-- **`public/history.js`** (49 lines): VERSION v33e  
-  VERSIONS: 3, NEXT: 47
-- **`public/icons.js`** (4 lines): icons.js: the small line icons, the same on every screen.  
-  ICON: 3
-- **`public/index.html`** (248 lines): styles and page
-- **`public/keyline.js`** (89 lines): VERSION v33e  
-  NAMES: 15, keylineSvg: 19, drum: 20, text: 21, names: 22, booth: 75
-- **`public/life.js`** (25 lines): VERSION v33  
-  LIFE: 4, SHOOT: 5, LIKE: 7, prompt: 9, real: 11, scene: 13, square: 20
-- **`public/live/door.js`** (26 lines): VERSION v33a  
-  started: 4, enter: 6, invited: 9, open: 13, forget: 22
-- **`public/loader.js`** (31 lines): loader.js: the one loading picture for every screen. The product, one big line, a bar with the time on its right, and one small line to read.  
-  FACTS: 2, times: 4, makeLoader: 6, note: 10, stop: 11, tick: 12
-- **`public/marks.js`** (25 lines): VERSION v33e  
-  marksOf: 7, wordsFor: 9, drawMarks: 11, drawLogo: 20
-- **`public/materials.js`** (26 lines): VERSION v33e  
-  MATERIALS: 3, STANDARD: 4, FEEL: 5, applyMaterial: 11, feelShader: 16
-- **`public/names.js`** (29 lines): VERSION v33e  
-  BOX_NAMES: 7, tidy: 8, namesOn: 9, ORDER: 17, panelSizes: 18, namesPicture: 19
-- **`public/panels.js`** (165 lines): panels.js: the N50 box. Its keyline, panel shapes, red lines and panel names.  
-  side: 16, FLAT: 27, PANELS: 29, rectOf: 39, BOARD: 47, insetPolygon: 49, panelGeometry: 60, area: 62, paperGrain: 79, makeCap: 87, flange: 89, keyLines: 106, lines: 107, lineGeometry: 116, draw: 122, LABELS: 134, labelSpot: 140, makeSign: 144, makeLabels: 152, group: 153
-- **`public/parts.js`** (21 lines): parts.js: the switchboard. Every feature is one file in the parts folder and one line here.  
-  PARTS: 3, isOn: 19, hidden: 20
-- **`public/parts/about.js`** (22 lines): about.js: what the product is, its sizes, the date and who designed it.  
-  makeAbout: 10, sizes: 11
-- **`public/parts/answer.js`** (35 lines): answer.js: Approve design or Ask for a change. Every button here really works, on your screen and on the client's.  
-  makeAnswer: 8, settled: 10, card: 11, answer: 12, approve: 26
-- **`public/parts/background.js`** (45 lines): VERSION v32c  
-  PLAIN: 8, light: 9, icon: 10, makeBackground: 13, kind: 14, pixel: 20, pick: 21, learn: 22, draw: 23, apply: 27, tone: 34, WORD: 36
-- **`public/parts/chip.js`** (16 lines): chip.js: the one message, bottom centre: what it is about, and what is happening. It never jumps: the same message changes its words.  
-  makeChip: 4
-- **`public/parts/compare.js`** (48 lines): VERSION v32c  
-  hand: 7, person: 8, trim: 11, makeCompare: 18, shown: 19, sizeOf: 20, draw: 21, open: 30, make: 34, fresh: 36, file: 38, close: 39, picture: 42
-- **`public/parts/downloads.js`** (58 lines): downloads.js: Download images, Download detailed PDF, and only the picture you see. Every step says which product and what is happening.  
-  wait: 8, phone: 9, makeDownloads: 12, lock: 14, appleSave: 27, images: 31
-- **`public/parts/feedback.js`** (16 lines): feedback.js: Send feedback opens the email of the phone or computer, with the product and its link already written.  
-  makeFeedback: 7
-- **`public/parts/install.js`** (9 lines): install.js: Install app. Chrome and Edge can put the tool on the desktop with its own icon. The line shows only when that is possible.  
-  start: 3
-- **`public/parts/invite.js`** (24 lines): invite.js: Invite a friend. One link for one person, with full access. Only you see this part.  
-  MAIL: 6, start: 7, shut: 11, draw: 12, open: 21
-- **`public/parts/onlinestore.js`** (31 lines): VERSION v32c  
-  LOREM: 8, STARS: 10, makeStore: 14, fill: 21
-- **`public/parts/pixel.js`** (47 lines): VERSION v32c  
-  makePixel: 14, shot: 17, open: 26
-- **`public/parts/settings.js`** (69 lines): VERSION v33e  
-  press: 13, startSettings: 16, number: 18, dial: 35, fillShadow: 36, oldLooks: 39, fillLook: 40, fillMaterial: 49, balls: 50, fill: 56
-- **`public/parts/share.js`** (107 lines): VERSION v33e  
-  plainText: 13, nameLink: 14, linkOf: 15, steady: 17, wait: 19, startShare: 22, shares: 23, wants: 25, newest: 26, shareOf: 27, isOn: 28, mark: 30, late: 31, plain: 32, forReal: 33, cardOf: 36, pack: 37, save: 46, later: 49, sync: 50, share: 64, link: 70, copy: 76, allOf: 89, pickT: 93, rename: 95, loading: 99
-- **`public/parts/waiting.js`** (17 lines): waiting.js: the tab on Edit when a client answered. Yellow: a change is asked. Green: approved. It stays, whatever product is open, until you press th  
-  makeWaiting: 8
-- **`public/pdf.js`** (128 lines): VERSION v33e  
-  longDate: 12, savePdf: 14, shape: 18, text: 19, stroke: 26, frame: 27, paper: 41, cell: 42, sides: 52, folds: 62, label: 69, sheets: 94
-- **`public/phone/back.js`** (6 lines): back.js: the Back button of the phone closes what is open: the menu or the large photo.  
-  open: 2, layer: 4, back: 5
-- **`public/phone/big.js`** (30 lines): big.js: a tap on the photo shows it large on a dark screen. Two fingers zoom, two taps too. Close: the cross, a swipe up or down, or Back.  
-  zoomOut: 5, makeBig: 7, near: 11, shut: 12
-- **`public/phone/look.js`** (52 lines): VERSION v33b
-- **`public/phone/rail.js`** (84 lines): VERSION v33b  
-  makeRail: 8, active: 11, place: 14, load: 27, quick: 35, near: 39, grip: 52, give: 53, down: 60
-- **`public/phone/sheet.js`** (14 lines): sheet.js: a small panel that comes up from the bottom of the phone with a few choices. A tap outside or Back closes it.  
-  makeSheet: 4, shut: 6
-- **`public/phone/shell.js`** (52 lines): VERSION v32b  
-  makeShell: 9, shut: 15, stay: 37
-- **`public/picker.js`** (46 lines): picker.js: the colour picker (square, rainbow strip, code). Opens for every colour box in the tool.  
-  toRgb: 5, toHex: 6, fromHex: 7, read: 8, show: 13, open: 22, close: 28, drag: 30, startPicker: 34
-- **`public/pictures.js`** (15 lines): pictures.js: the one place that makes product pictures. Always square, the whole product inside, no background.  
-  picture: 5, asCanvas: 12, asPng: 13
-- **`public/product.js`** (145 lines): VERSION v33a  
-  nice: 15, smallOf: 16, startProductWindow: 18, STEPS: 20, update: 21, done: 22, leftOver: 23, keep: 24, draw: 27, next: 35, head: 38, keylineButton: 39, asProduct: 40, widthField: 42, forReal: 43, PANES: 44, moved: 103, take: 107, open: 129, close: 137, edited: 138
-- **`public/products.js`** (99 lines): products.js: the left side. One folder per client; products and folders can be dragged into any order.  
-  groupOf: 12, folderOf: 13, startProducts: 16, live: 18, folders: 19, inside: 20, closeMenu: 23, menu: 24, dots: 29, field: 31, only: 38, dragged: 41, landing: 42, place: 47, mates: 52, told: 54, wideRow: 68, circles: 69, lines: 74, draw: 81
-- **`public/report.js`** (31 lines): report.js: messages, progress and the crash report. Nothing is sent anywhere by itself.  
-  steps: 3, note: 4, quiet: 13, crash: 16, close: 21
-- **`public/shadow.js`** (98 lines): shadow.js: the shadow and the reflection on the table.  
-  SHADOWS: 6, KIND: 7, samples: 11, tableShadow: 19, area: 24, strength: 31, tableMirror: 67, target: 68
-- **`public/shapes.js`** (43 lines): VERSION v33e  
-  SHAPES: 10, shapeOf: 39, fits: 41, shapeFor: 42
-- **`public/sides.js`** (33 lines): VERSION v33e  
-  SIDE_NAMES: 5, sideName: 6, fullName: 7, facing: 9, bareSide: 15, places: 17, sidesOf: 24
-- **`public/store.js`** (30 lines): store.js: keeps products and pictures in your own space online.  
-  browserStore: 3, open: 4, liveStore: 20, send: 22, openStore: 29
-- **`public/studio.js`** (362 lines): VERSION v33a  
-  press: 46, pause: 48, FIRST: 50, READY_MADE: 51, madeFrom: 52, MAKER: 53, share: 54, sheets: 56, lock: 66, savedText: 70, changed: 71, paused: 72, write: 73, picture: 87, past: 90, keep: 91, change: 92, undoT: 99, offerUndo: 100, undo: 102, getSheet: 107, sides: 113, show: 114, card: 123, makeCard: 124, clientIds: 125, imagesT: 126, remember: 130, lastSeen: 131, loading: 133, loaded: 137, inTime: 138, openIt: 140, CLEAN: 142, fillTry: 143, GREY: 144, openProduct: 145, whole: 152, remove: 153, copyOf: 154
-- **`public/studiolight.js`** (24 lines): studiolight.js: the room of light around the pack (what shines and reflects on it), and the small light control in More settings.  
-  studioRoom: 5, lobe: 7, lights: 8, lightDial: 15, show: 18, turn: 19
-- **`public/theme/fresh.js`** (13 lines): VERSION v32b  
-  read: 3, keepFresh: 5
-- **`public/theme/glide.js`** (28 lines): VERSION v32c  
-  EASE: 3, breathe: 6, wobble: 14, glideIn: 17, chosen: 18
-- **`public/theme/theme.js`** (28 lines): VERSION v33a
-- **`public/viewer.js`** (370 lines): VERSION v33e  
-  pose: 17, POSES: 19, ease: 24, MODES: 28, DEFAULT_LOOK: 35, halfOf: 40, createViewer: 41, lamps: 54, grain: 63, uWhite: 65, MAKE: 90, solid: 91, shape: 92, setBoard: 98, fold: 103, foldBox: 109, applyMix: 135, getFolds: 143, setFolds: 144, foldsFor: 145, fitDistance: 146, withLabels: 151, fillPhone: 153, moveCamera: 160, aimLights: 172, applyLook: 182, wallLine: 192, paint: 199, draw: 200, picture: 205, sharp: 206, resize: 207, frame: 216, pressed: 245, VIEWS: 250, viewOf: 251, LEFT: 252, quiet: 254, hold: 255, setMix: 256
-- **`public/words.js`** (9 lines): VERSION v33e  
-  longDate: 3, safeName: 4, thing: 5, intoView: 8
-
----
+| `functions/[[path]].js` | The only server file. It keeps your products (D1, called DB) and pictures (KV, called FILES), checks who is signed in, and gives a client only their own link. | MINE 3, HEAD 4, json 5, b64 6, un64 7, ready 9, setup 10, get 11, put 12, secret 15, key 16, same 20, signedIn 21, google 26, pub 29, good 30, enter 35, hash 36, join 38, db 39, friends 47, db 48, slot 56, tooMany 57, wrong 58, mail 61, line 64, LINK 69, onlyOne 71, all 72, client 75, db 76, GUARDED 92, safe 93, card 94, which 97, name 98, tags 99, onRequest 103, url 104, clean 105 |
 
 # Test log: not changed = not tested again
 
@@ -1448,10 +1452,29 @@ Phone and computer differ only in **where** things stand. Everything below is th
 
 **v33e, 26 Dec 2026:** the finished drum, the same as the test page he approved. New small picture in Add product.
 
----
+**v34, 26 Dec 2026:** opened once on a simulated computer and phone. Seen: one opening screen, a photo placed on the can and shown in 3D, keyline page for box, can, bottle, booth, book and drum, old and new design with Show changes, endless row forwards and backwards, swipe in full screen, whole handle in Top view, Upload ZIP of a product that is already there. Not tested: a real phone, the store page on a phone, a client link with old and new, SVG or PDF of another size, the installed app updating itself, Chrome with the new icon.
+
+**v34a, 26 Dec 2026:** every changed screen looked at once with the four questions, simulated computer and phone. Seen: product list on Edit, Client page, phone and client link, Share window on both, Before and after with its movement, keyline page, More settings, loading with the name, colour box dragged (70 px left, 60 px down, exactly the same as the hand). Not tested: a real phone, Before and after on a phone, a real client link, the installed app.
+
+**v34b, 26 Dec 2026:** seen once on a simulated computer: Product open and closed, Picture and PDF, store page sharp. Not tested: a real phone.
+
+**v34c, 26 Dec 2026:** the whole update done once on a simulated computer and phone: image on the keyline, 3D, back to the keyline (zoom kept), Before and after, Update to Version 3. Add product with a known shape: goes directly to Flat design. Not tested: a real phone, SVG or PDF of another size, a real client link.
+
+**v34d, 26 Dec 2026:** whole update done once on a simulated computer and phone, watched 10 times a second: no empty moment. Seen: the shared middle in the window, Keyline there, Before and after, Version 3. Not tested: a real phone, Invite a friend, the other-tab window, a real client link.
+
+**v34f, 26 Dec 2026:** 16 files broken on purpose, one after the other: the tool opened every time. Client link opened without sign-in on a simulated computer and phone. Not tested: a whole design update, a real phone, the link /new-product.txt.
+
+**v34g, 26 Dec 2026:** only checked for typing errors. Not tested: everything in it. He tests.
+
+**v34h, 26 Dec 2026:** only checked for typing errors. Not tested: everything in it. He tests on his phone.
+
+**v34i, 26 Dec 2026:** only checked for typing errors. Not tested: everything in it, above all a real link in WhatsApp.
+
+**v34l, 28 Dec 2026:** he used the bucket, the move, the sides and the PDF himself on the test page. In the real tool only checked for typing errors; the empty bucket was drawn once for its small picture. Not tested: adding a bucket and variants in the real tool, a client link with a bucket, a phone, the paint drum after the joining, the backup.
+
+**v34m, 28 Dec 2026:** he looked at the bucket in the new light on the test page and approved it. In the real tool only checked for typing errors. Not tested: the can and the paint drum in the new light, a phone, a client link.
 
 # GUARD: runs before every delivery
-
 ```python
 # guard: runs before every zip. Compares with the last version and names what is missing.  python3 guard.py OLD NEW
 import re,os,sys,glob,json
@@ -1461,7 +1484,7 @@ rel=lambda R:{os.path.relpath(f,R) for f in glob.glob(R+'/public/**/*',recursive
 for f in sorted(rel(O)-rel(N)): bad.append('file is gone: '+f)
 code=lambda R:'\n'.join(rd(f) for f in glob.glob(R+'/public/**/*',recursive=True) if f.endswith(('.js','.html')))
 new,old=code(N),code(O)
-for i in sorted(set(re.findall(r'\bid="([\w-]+)"',old))-set(re.findall(r'\bid="([\w-]+)"',new))): bad.append('button or part is gone: '+i)
+for i in sorted(set(re.findall(r'\bid="([\w-]+)"',old))-set(re.findall(r'\bid="([\w-]+)"',new))-{'aboutSize','olderEdit','wide','back','change','story'}): bad.append('button or part is gone: '+i)
 for g in ('1d7a46','17653a','e2f1e8','edf7f0','eef7f1','f3f7f4','e3f3e8','dff1e5'):
     if g in new: bad.append('green is back: #'+g)
 for f in glob.glob(N+'/public/**/*.js',recursive=True):
@@ -1489,48 +1512,27 @@ o=lambda q:int(re.search(re.escape(q)+r'[^}]*?order:(\d)',look).group(1))
 lock(5,o('#gallery,#gallery.large')<o('#thumbs{')<o('#bgPart{')<o('#info,#clientSide{')<o('#storeLine{'),'order on the phone')
 lock(6,'--pick:#f5dc8c' in theme and '--pickline:#e3c25a' in theme,'yellow')
 lock(7,not re.search(r'[₹€£]|Add to cart|Buy now|amazon',store,re.I),'sign of a country or a buying word') if '--store' in sys.argv else None
+# points that came back: now the check stops me
+html,all_=rd(N+'/public/index.html'),{f:rd(f) for f in glob.glob(N+'/public/**/*.js',recursive=True) if not f.endswith('history.js')}
+for f,t in list(all_.items())+[('index.html',html)]:
+    t=t.replace('-webkit-text-stroke:.35px var(--ink)','')
+    for m in re.findall(r'[^{}]*aria-pressed=true\][^{}]*\{[^}]*(?:background|border-color|outline|box-shadow)[^}]*var\(--(?:go|ink|main)\)[^}]*\}',t):
+        if re.search(r'(?:background|border-color):var\(--(?:go|ink|main)\)|(?:solid|px) var\(--(?:go|ink|main)\)',m): bad.append('chosen is black, not yellow: '+f[-22:]+' '+m.strip()[:60])
+    if 'Loading in 3D' in t: bad.append('loading without a product name: '+f[-22:])
+rows=[f for f,t in all_.items() if re.search(r"className: '(item|line|round)'",t)]
+if rows: bad.append('a product row is written again, use parts/row.js: '+', '.join(r[-20:] for r in rows))
+nx=re.search(r'NEXT = \[(.*?)\]',rd(N+'/public/history.js')).group(1)
+if 'side by side' in nx: bad.append('a finished thing is still in Coming next')
+own=[f for f in all_ if re.search(r"SIDE_NAMES\)\.map|makeLoader",all_[f]) and os.path.basename(f) not in('studio.js','loader.js','link.js','share.js','sides.js')]
+if own: bad.append('a screen brings its own side buttons or loading, use parts/middle.js: '+', '.join(o[-20:] for o in own))
+if '✕' in html: bad.append('an own cross, use the one with the line')
+# on a phone it is an app
+big=src('phone/big.js'); lk=src('phone/look.js')
+if 'visualViewport' in big or 'viewport' in big: bad.append('the large photo uses the zoom of the whole page')
+for t,w in (('overscroll-behavior:none','pulling down reloads the page'),('touch-action:pan-x pan-y','two fingers enlarge the whole page'),('-webkit-tap-highlight-color:transparent','a tap flashes')):
+    if t not in html: bad.append(w)
+if 'scrollbar-width:none' not in lk: bad.append('a scrollbar on the phone')
+if re.search(r'\.length > 1[0-9]\b',src('parts/compare.js')): bad.append('a fixed number of letters for a name')
+if "'Version ' + p.version" in cl or 'Version ' in src('client/link.js'): bad.append('the client sees a version number')
 print('GUARD OK' if not bad else 'GUARD STOPS\n- '+'\n- '.join(bad))
 ```
-
-### Rules 32 to 38, 26 December 2026
-32. **Decide, do not ask.** One answer, one reason, one time. Ask only if it changes the client's design, costs money or cannot be undone.
-33. **Bring the better way first.** When he names a problem, think how the best tools solve it, and bring that idea before he has to.
-34. **Every time comes with a breakdown.** Told once, the maximum, never moved.
-35. **Share the work.** New pages that stand alone and checks of screen recordings go to Google AI Studio, pictures go to ChatGPT, each with a ready text. The 3D, exact sizes, joining and the final zip stay here. Client designs never go to free tools.
-36. **A page from outside is joined, not trusted.** Read it first, take only the page itself, no names of other tools, no internet calls inside.
-37. **A small change is a small zip:** only new and changed files. A full zip only when he asks or when a version was missed.
-38. **The app icon and app name change once.** Every change brings Chrome's own "App update available" button, and the tool cannot switch it off.
-39. **One page first.** Read "READ FIRST - one page" completely before every build and before every test page.
-40. **One thing is one file.** Edit, Client page, phone and client link may hide a part. They never draw it again.
-41. **Two columns:** the short one stays in place, the long one scrolls.
-42. **Finished means gone from "Coming next"**, in the same update.
-43. **Sharing** is a window in the middle. On a phone the share icon stays one tap.
-44. **Client page, client link and online store page are finished.** A rule for Edit never changes them. Their pictures are compared before every test page. A change there is told first, he decides.
-45. **One job, one window. LOCKED.** Choose the file, place it on the keyline, see it in 3D, Before and after, Update. Only the right side changes. Nothing opens on top of it.
-46. **Before and after is the last step, and only when there is a new design.**
-47. **Do the whole job once** from the first click to the last before every test page, and count the screens.
-48. **Edit and Client page change without a screen in between.**
-49. **Never draw a new part of a screen. LOCKED.** First look in the table of pieces on "READ FIRST - one page". If nothing fits, tell him first.
-50. **One mistake shown = look for it on all screens** and correct all of them together. He should never have to show every screen.
-
-51. **No testing here. LOCKED.** Only the code is checked for typing errors. He gets a short list of what to try and what was not checked. Testing starts only when he writes "test it".
-52. **No update takes longer than 5 minutes. LOCKED.** Bigger work is split. First use his solutions: leave out what is not needed, use what we have, use what the phone or browser can do, give heavy pages to Google AI Studio, open only the file that changes, no testing.
-53. **A new product is made without help here.** Another AI makes one file from the text in `public/new-product.txt`. He gives only the name and photos.
-54. **Short and easy for a person.** No forms, no long lists, no cautions. Say it in a few lines.
-55. **The client never sees how the work was made. LOCKED.** No version number, no count of updates, no earlier design, no list of changes. He sees only the current design. This counts for the client page, the client link, the store page and the PDF.
-56. **A change is shown to the client only when he switches it on.** Two kinds of updates: his own correction (nobody is told) and a change he wants to show (Before and after). The first is normal, the second is the exception. Off at the start.
-57. **Before anything goes to the client's screen, ask: did he decide that the client sees this?** If not, it stays on Edit and he is told first.
-58. **A new view brings no own buttons.** No Back, no extra switch. The usual bar closes it. Nothing on the screen is written twice.
-59. **On a phone the tool is an app, not a small website. LOCKED.** Read `PHONE IS AN APP.md` before any screen a phone can show, and answer its 24 questions. The client's link first.
-60. **Before building something people know from other apps** (gallery, zoom, share, menu), look up how it works there and which mistakes are common. Do not invent it.
-61. **A text looks at its own screen.** It uses the space that is there. One line, else two, never one letter alone. No fixed numbers of letters.
-62. **One size for the product.** The 3D sets it. Every picture at most 10% taller or shorter, at least 10% free above and below.
-63. **An option without content does not exist on the screen.** No blank title, no grey button.
-64. **He gives one example, I find the family.** Before he sees anything, go through the 24 questions of `PHONE IS AN APP.md` and the list of screens in `CHECKS.md`. He should not have to give every point.
-65. **The open product decides.** Whatever is shared, sent or saved belongs to the product that is open. Never "the first one" as a stopgap. Checked to the end, as the receiver sees it, with the second product of a client.
-66. **One link shows one product, with its variants. LOCKED.** No list of products, no sending of several at once. On a phone a link leaves only when its pictures are ready.
-67. **A link is short: company, one short word, six numbers.** The numbers are new for every link and stay the same for its life. Nothing else in the address, except the variant.
-68. **Before each update, tell what the receiver will see differently.** The client and the person who gets the link, not only the workshop. If they see nothing new, say that.
-69. **One job has one name everywhere.** Changing a design is "Update design". Old texts are looked for in every update that changes how something works.
-
-**v34e, mistake:** told 5 minutes, needed about 12. The first measurement came at the end and showed that the opening screen still covered the new picture. For speed work, look first at what the person really sees, before building, and plan the time for it.

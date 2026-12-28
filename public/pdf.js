@@ -1,4 +1,4 @@
-// VERSION v34g
+// VERSION v34l
 // pdf.js: the client PDF. A4 landscape: 1 the product, 2 the design on its keyline, 3 the keyline only.
 import { marksOf, wordsFor, drawLogo } from './marks.js';
 import { PANELS, FLAT, BOX, LABELS, labelSpot, keyLines, rectOf } from './panels.js';
@@ -60,7 +60,7 @@ export async function savePdf(viewer, product, sheet, maker, progress) {
   if (shape.flat) sheets(101, 46, 176, false); else if (shape.label) label(12, 178, 106, false); else box(96, 36, 146, false);
   cell('angle', 'Lines on the product', '', 200, 46, 85, 104, { mode: 'keyline', background: { colour: '#f3f5f4' }, kind: 'none' });
   // what the lines mean, under the picture of the lines, one below the other
-  const folds = product.shape !== 'can' && product.shape !== 'book' && product.shape !== 'drum' && !shape.flat, key = [[shape.label || shape.flat ? 'Edge of the panel' : 'Edge or fold between panels', y => { stroke(LINE, .35); pdf.line(200, y, 212, y); }]];
+  const folds = product.shape !== 'can' && product.shape !== 'book' && !['drum', 'bucket'].includes(product.shape) && !shape.flat, key = [[shape.label || shape.flat ? 'Edge of the panel' : 'Edge or fold between panels', y => { stroke(LINE, .35); pdf.line(200, y, 212, y); }]];
   if (folds) key.push([shape.label ? 'Turns the corner' : 'Folds inside', y => { stroke(LINE, .35); pdf.setLineDashPattern([1.2, .9], 0); pdf.line(200, y, 212, y); pdf.setLineDashPattern([], 0); }], [shape.label ? 'Price and batch' : 'No print', y => { pdf.setFillColor(GREY); pdf.rect(200, y - 1.8, 12, 3.6, 'F'); }]);
   key.forEach(([name, mark], i) => { const y = 160 + i * 7; mark(y); text(name, 216, y + 1.1, 10, { align: 'left', colour: SOFT }); });
   if (maker.blob) return pdf.output('blob');
@@ -85,7 +85,7 @@ export async function savePdf(viewer, product, sheet, maker, progress) {
         if (m.logo) { const c = canvas(2400, 2400 * m.logo.box[3] / m.logo.box[2]); drawLogo(c.getContext('2d'), m.logo, 0, 0, c.width, true); const lw = 46; pdf.addImage(c.toDataURL('image/png'), 'PNG', X + W / 2 - lw / 2, 42, lw, lw * c.height / c.width, undefined, 'FAST'); } }
     }
     for (const [name, at, w, size] of L.panels) {
-      const x = X + at * s, mid = x + w * s / 2, full = size || /panel/.test(name) ? name : name + ' panel', y = art ? Y - 3.5 : Y + H * (product.shape === 'drum' ? .09 : .5);
+      const x = X + at * s, mid = x + w * s / 2, full = size || /panel/.test(name) ? name : name + ' panel', y = art ? Y - 3.5 : Y + H * (['drum', 'bucket'].includes(product.shape) ? .09 : .5);
       if (at) { if (curved) pdf.setLineDashPattern([1.2, .9], 0); pdf.line(x, Y, x, Y + H); pdf.setLineDashPattern([], 0); }
       if (!art && w * s < 34 && !size) full.split(' panel')[0].split(' ').forEach((t, i, all) => text(t, mid, y - (all.length - i) * 5, 12, { bold: true })), text('panel', mid, y, 12, { bold: true }); else text(full, mid, y, 13, { bold: true });
       text(size && w * s < 34 ? size.split(' × ')[0] + ' in' : size || mm(w, L.h), mid, art ? Y + H + 6 : y + 6, 10, { colour: SOFT });

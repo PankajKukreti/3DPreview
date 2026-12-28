@@ -11,6 +11,8 @@
 | The handle bottle | `MAP.md` | `bottle.js` | The bottle |
 | The book | `MAP.md` | `book.js` | The book |
 | The paint drum | `MAP.md` | `drum.js` | The drum |
+| The metal bucket | `MAP.md` | `bucket.js` | The bucket |
+| Several ideas for one bucket (variations) | `SMART-BUILD.md`, part 8 | `product.js`, `parts/allpdf.js` | One move and the PDF |
 | The booth | `MAP.md` | `booth.js` | The booth |
 | Add a new kind of product | `products/new.md` | `public/new-product.txt` | The new product and one old one |
 | Edit | `MAP.md` | `studio.js`, `products.js` | Edit |
@@ -38,6 +40,7 @@
 | `OWNER.md` | How the owner thinks, what he cares about, his taste, his way of working |
 | `HELPERS.md` | Which work goes to another tool, and the ready texts for it |
 | `RULEBOOK.md` | All locked rules and the mistake counter with every point |
+| `ALL MISTAKES.md` | Every mistake since version 1 in one list, up to 28 December 2026 |
 
 ## 3. The order for every change
 
