@@ -2674,4 +2674,8 @@ See the table "Where each part stands" in 3.6.
 | Two bottles mixed in the answers | One product until it is finished |
 | Prompt written for an old chat | Every prompt stands on its own |
 
-**Counter: 945528 to 1010533.**
+| Only one of two products delivered | Both, or say at once what is missing |
+| Two named errors parked under later | Solve them before the delivery |
+| Old, approved products tested again | Look in `TEST-LOG.md`, leave them alone |
+
+**Counter: 945528 to 1025534.**

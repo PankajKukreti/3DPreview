@@ -1,4 +1,4 @@
-// VERSION v34b
+// VERSION v36
 // products.js: the left side. One folder per client; products and folders can be dragged into any order.
 import { shapeOf } from './shapes.js';
 import { sizeText } from './downloads.js';
@@ -16,7 +16,7 @@ export const folderOf = p => p.company?.trim() || OTHER;
 export function startProducts(ask) {
   let soft = false, opened = null, renaming = null, dragging = null;
   const live = () => ask.products().filter(p => !p.deleted).sort((a, b) => a.order - b.order);
-  const folders = () => { const have = [...new Set(live().map(folderOf))], saved = ask.order().filter(f => have.includes(f)); return [...saved, ...have.filter(f => !saved.includes(f))]; };
+  const folders = () => { const have = [...new Set(live().map(folderOf))], saved = ask.order().filter(f => have.includes(f)); return [...new Set([...saved, ...have])]; };          // every name only once
   const inside = f => live().filter(p => folderOf(p) === f);
 
   // ---------- the small menu behind the three dots ----------
@@ -39,15 +39,18 @@ export function startProducts(ask) {
 
   // ---------- drag and drop ----------
   function dragged(e, what) { e.draggable = true; e.ondragstart = v => { dragging = what; v.dataTransfer.effectAllowed = 'move'; v.dataTransfer.setData('text/plain', ''); v.stopPropagation(); setTimeout(() => e.classList.add('lifted')); }; e.ondragend = () => { dragging = null; draw(); }; }
-  function landing(e, fits, drop) {
-    const half = v => { const r = e.getBoundingClientRect(); return v.clientY > r.top + r.height / 2; }, clear = () => e.classList.remove('above', 'below', 'into');
-    e.ondragover = v => { if (!dragging || !fits(dragging)) return; v.preventDefault(); v.stopPropagation(); clear(); e.classList.add(half(v) ? 'below' : 'above'); }; e.ondragleave = clear;
-    e.ondrop = v => { if (!dragging || !fits(dragging)) return; v.preventDefault(); v.stopPropagation(); const d = dragging, below = half(v); dragging = null; drop(d, below); draw(); };
+  function landing(e, fits, drop, into) {                     // into: a product may also be dropped ON this, not only above or below it
+    const onto = () => !!into?.fits(dragging), half = v => { const r = e.getBoundingClientRect(); return v.clientY > r.top + r.height / 2; }, clear = () => e.classList.remove('above', 'below', 'into');
+    e.ondragover = v => { if (!dragging || !onto() && !fits(dragging)) return; v.preventDefault(); v.stopPropagation(); clear(); e.classList.add(onto() ? 'into' : half(v) ? 'below' : 'above'); }; e.ondragleave = clear;
+    e.ondrop = v => { if (!dragging || !onto() && !fits(dragging)) return; v.preventDefault(); v.stopPropagation(); const d = dragging, below = half(v), put = onto(); dragging = null; put ? into.drop(d) : drop(d, below); draw(); };
   }
   function place(p, target, below) {                              // put p just before or after another product
     if (p === target) return; const list = inside(folderOf(target)).filter(q => mates(q)[0] === q && q !== p && groupOf(q) === groupOf(p)); list.splice(list.indexOf(target) + (below ? 1 : 0), 0, p);
     list.forEach((q, i) => { for (const m of mates(q)) if (m.order !== i + 1) ask.edit(m, () => { m.order = i + 1; }); });
   }
+
+  // products go into another folder, at its end, always with all their variants. The same name in big or small letters is the same folder
+  function moveTo(list, f) { let n = Math.max(0, ...inside(f).map(p => p.order)); for (const p of list) for (const [i, q] of mates(p).entries()) { if (!i) n++; ask.edit(q, () => { q.company = f === OTHER ? '' : f; q.order = n; }); } opened = f; }
 
   const mates = p => live().filter(q => (q.group || q.id) === (p.group || p.id)).sort((a, b) => (a.sizeAt || 0) - (b.sizeAt || 0)), leads = items => items.filter(p => mates(p)[0] === p);
   // the client's answer: only the colour of the card. Light green when approved, light yellow when a change is asked
@@ -76,11 +79,11 @@ export function startProducts(ask) {
     if (dragging || !ask.now()) return; if (innerWidth <= 900) return lines(); const all = folders(), gone = ask.products().filter(p => p.deleted); opened ??= folderOf(ask.now());
     $('list').replaceChildren(...all.map(f => {
       const items = inside(f), open = f === opened, box = el('li', { className: 'folder' + (open ? ' open' : told(items) === ' no' ? ' no' : '') });
-      if (renaming === f) box.append(field(f, 'Folder name', v => { const list = all.map(q => q === f ? v : q); items.forEach(p => ask.edit(p, () => { p.company = v; })); opened = v; ask.setOrder(list); }));
+      if (renaming === f) box.append(field(f, 'Folder name', v => { const same = all.find(q => q !== f && q.toLowerCase() === v.toLowerCase()); if (same) { moveTo(leads(items), same); return ask.setOrder(all.filter(q => q !== f)); } const list = all.map(q => q === f ? v : q); items.forEach(p => ask.edit(p, () => { p.company = v; })); opened = v; ask.setOrder(list); }));
       else {
         const head = el('div', { className: 'head' }), b = el('button', { className: 'fold', onclick: () => { opened = open ? '' : f; soft = !open; draw(); soft = false; }, ondblclick: () => f !== OTHER && rename(f) }, el('span', { className: 'arrow' }), el('b', { textContent: f }), el('small', { textContent: leads(items).length })); b.setAttribute('aria-expanded', open); head.dataset.f = f;
         head.append(b); if (f !== OTHER && !only()) head.append(dots(f, () => [['Rename folder', () => { renaming = f; draw(); }]]));
-        if (!only()) dragged(head, { folder: f }); landing(head, x => x.folder && x.folder !== f, (x, below) => { { const list = all.filter(q => q !== x.folder); list.splice(list.indexOf(f) + (below ? 1 : 0), 0, x.folder); ask.setOrder(list); } });
+        if (!only()) dragged(head, { folder: f }); landing(head, x => x.folder && x.folder !== f, (x, below) => { { const list = all.filter(q => q !== x.folder); list.splice(list.indexOf(f) + (below ? 1 : 0), 0, x.folder); ask.setOrder(list); } }, { fits: x => !!x.id && folderOf(x) !== f, drop: p => moveTo([p], f) });
         box.append(head);
       }
       if (open) { const groups = ['Products', 'Booths'].map(g => [g, leads(items).filter(p => groupOf(p) === g)]).filter(g => g[1].length), named = groups.some(g => g[0] === 'Booths'); box.append(el('ul', { className: soft ? 'soft' : '' }, ...groups.flatMap(([g, list]) => [...(named ? [el('li', { className: 'group', textContent: g })] : []), ...list.flatMap(row)]))); } return box;

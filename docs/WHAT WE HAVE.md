@@ -29,7 +29,9 @@
 | PDF with the sides beside each other | upright, page 2 | `pdf.js` filmSides | pouch |
 | Cap in the colour of the design | cap, main colour | `parts/maincolour.js`, card: capFrom | bottle 880 |
 | Two labels with their own cut line | label, sticker, front, back | card: cuts, `keyline.js`, `pdf.js` | bottle 880 |
-| One shape in several sizes | family, size | `product.js` sizes, card: family, choice, under | ready, not used yet |
+| One shape in several sizes | family, size | `product.js` sizes, card: family, choice, under | pouch |
+| Move a product into another folder | drag, client, yellow | `products.js` landing, moveTo | all |
+| Join two folders | rename folder, same name | `products.js` moveTo | all |
 | A new product | card, shape | `NEW PRODUCT.md`, `pouch.js` | pouch |
 
 **Three questions before any plan:** Is it in this table? Then copy it. Is it not? Then the four questions in `NEW PRODUCT.md`. Was something new made? Then add one line here.

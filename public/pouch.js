@@ -1,4 +1,4 @@
-// VERSION v35
+// VERSION v36
 // pouch.js: a stand-up zipper pouch. One film: front, base, back. All numbers are millimetres from its keyline: 620 x 220 mm.
 // On the keyline it lies on its side: the top of the front is on the left, the top of the back on the right.
 import * as THREE from 'three';
@@ -135,7 +135,7 @@ const arc = (x, y, r, a, b, n = 12) => Array.from({ length: n + 1 }, (_, i) => {
 const HOLE = [...arc(13, HALF + 13, 4, 0, Math.PI), ...arc(10, HALF, 4.6, WIDE, 2 * Math.PI - WIDE), ...arc(13, HALF - 13, 4, Math.PI, 4 * Q4)];
 // THE PRODUCT CARD: everything the tool needs to know. See NEW PRODUCT.md
 export const SHAPE = {
-  name: 'Zipper pouch', noun: 'Pouch', word: 'pouch', scale: 4.55,
+  name: 'Zipper pouch', family: 'Pouch', choice: '220 × 260 mm, zipper', noun: 'Pouch', word: 'pouch', scale: 4.55,
   page: { w: 1842.52, h: 765.354 }, area: { x: 57.461, y: 128.38, w: 1757.48, h: 623.622 },                     // the keyline page and the film on it, in points
   panels: [{ id: 'wrap', pts: [[57.461, 128.38], [1814.941, 128.38], [1814.941, 752.002], [57.461, 752.002]], art: 1 }],
   label: { w: LONG, h: W, panels: [['Front panel', 0, BASE0, '220 × 260 mm', -90], ['Bottom', BASE0, 95, '220 × 90 mm', -90], ['Back panel', BASE1, BASE0, '220 × 260 mm', 90]] },      // name, from the left, width, size, which way it is turned

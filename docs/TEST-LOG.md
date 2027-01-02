@@ -52,4 +52,15 @@
 
 **v35, 2 Jan 2027:** he tested the pouch in the test tool and approved it. Looked at there: update window, placing, settings, client page, and adding a bucket, a can and a box. In the real tool only checked for typing errors, and guard.py is OK. Not tested: the real tool after the move, the PDF with several designs, a client link with a pouch, a phone, a restored backup.
 
-**v36, 2 Jan 2027:** he looked at the bottle 880 ml in the test tool and approved it. It was put beside the photos of the real bottle from four angles, with a real label. In the real tool only checked for typing errors, and guard.py is OK. Not tested: the real tool after the move, adding a bottle with its two labels there, its PDF and keyline, a client link with a bottle, a phone, a restored backup.
+## What works and is approved: never test it again
+
+He checked these himself and did not complain. **Look here first. Only what is new in an update may be looked at, and only when he asks for it.**
+
+| Approved | Since |
+|---|---|
+| Box, can, 1 kg bottle, booth, book, paint drum | v34 |
+| Metal bucket 18 L, its designs side by side, its light | v34m |
+| Zipper pouch 220 × 260 mm: placing, settings, client page, PDF | v35 |
+| Bottle 880 ml, its shape and its two labels | v36 |
+
+**v36, 2 Jan 2027:** he approved the bottle 880 ml in the test tool. Checked for typing errors, guard.py is OK. The live version was opened once here with sample products: it opens, v36 is shown, no error. Not seen: dragging a product onto another folder, joining two folders, the pouch 185 × 215 mm and both product files in the live tool.

@@ -1038,6 +1038,8 @@ All mistakes with their lessons: `POUCH.md`, part 4.
 - **Two products are never mixed** in one answer. First one is finished, then the other.
 - **Do not turn a mistake into its opposite.** Fold, then flat; box, then egg. First find the cause.
 - **A prompt for another tool stands on its own:** it may be a new account. What we want back, real page, right, wrong with the reason, mistakes, what is not final.
-- **A product not approved stays in the test tool,** even if it is ready.
+- **Work on two products means both are delivered.** If one is held back, say it at once.
+- **Errors he named come before the delivery.** They are never moved quietly to "later". Read the open list before packing.
+- **What works is not tested again.** Look in `TEST-LOG.md` first.
 
 All mistakes with their lessons: `BOTTLE 880.md`, part 4.

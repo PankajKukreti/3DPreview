@@ -84,3 +84,7 @@ Gusset 45 is half of the 90 of the bottom. It is **not** how deep the filled pou
 9. Something is wrong: Cloudflare, Workers & Pages, the project, Deployments, three dots at the last good one, Rollback. The products are not touched by this.
 
 **Test tool and live tool have the same files.** Only these differ: `index.html` (title, LIVE line), `store.js` (test product), `downloads.js` (one line), `studio.js` (one line, the store page).
+
+## The second size: 185 × 215 mm, no zipper (v36)
+
+`pouch185.js`, made as a copy of `pouch.js` with other numbers. Film 530 × 185, gusset 45 (the bottom is 90 on the film), seals 10, no zipper, no hole. Filled it is 65 mm thick, so it does not look blown up. On the screen: choose Pouch, then the size.
