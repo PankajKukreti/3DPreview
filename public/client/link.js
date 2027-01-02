@@ -1,4 +1,4 @@
-// VERSION v34g
+// VERSION v34i
 // link.js: opens the client page from a shared link, and keeps it up to date by itself.
 import { keepFresh } from '../theme/fresh.js';
 import { ALL_LIFE } from '../life.js';
@@ -20,8 +20,9 @@ const card = document.querySelector('meta[property="og:image"]')?.content; if (c
 const LOAD = known ? { src: known.src, title: 'Loading ' + known.name, key: 'link', usual: 4 } : card ? { src: card, title: 'Loading ' + document.title, key: 'link', usual: 4 } : { title: 'Loading your designs', key: 'link', usual: 4 }; loader.start(LOAD);
 let LINK = window.CLIENT_LINK; const key = 'client-' + LINK; let mine = {}; try { mine = JSON.parse(localStorage.getItem(key)) || {}; } catch { }
 let store = null, page = null, shown = '', sheets = {};
+const asked = new URLSearchParams(location.search), WHICH = asked.get('p') || asked.get('store');                  // one link shows one product
 const idOf = p => p.id + '-v' + p.version, isOff = d => !d || d.off || d.on === false;
-const read = async () => { store ??= await openStore(); return store.get('shares/' + LINK); };
+const read = async () => { store ??= await openStore(); return store.get('shares/' + LINK + (WHICH ? '?p=' + encodeURIComponent(WHICH) : '')); };
 const build = d => Promise.all(d.products.map(async p => {
   const pics = {}, life = {}; for (const k in p.pics) (LIFE.includes(k) ? life : pics)[k] = await store.fileUrl(p.pics[k]); if (pics.angle && !p.sides) pics['3d'] = pics.front || pics['3d']; const design = await store.fileUrl(p.design), pdf = p.pdf;
   return { ...p, date: p.date || p.sent, sides: p.sides || ['back', 'left', 'right', 'top'], thumbs: { ...p.thumbs }, old: p.old ? { shown: p.old.shown, pic: await store.fileUrl(p.old.pic) } : null, pics, life, sheet: () => sheets[design] ??= picture(design), pdf: pdf ? async () => (await fetch(await store.fileUrl(pdf))).blob() : null };
@@ -33,7 +34,7 @@ async function show(d) {
   if (shown !== d.made) {
     const list = await build(d); document.title = d.client + ' · Real 3D Preview';
     if (page) { page.renew(list, d.client); }
-    else page = mount(host, { client: d.client, first: storeTab || sessionStorage.getItem('open-' + LINK) || new URLSearchParams(location.search).get('p'), designer: d.designer, maker: d.maker, products: list, answer: p => mine[idOf(p)] || (p.status === 'approved' ? { is: 'approved', at: p.approvedOn || p.date } : null), send: async (p, a) => { if (!navigator.onLine) throw new Error('offline'); await store.set(`answers/${LINK}_${idOf(p)}`, { link: LINK, product: p.id, version: p.version, name: p.name, client: d.client, ...a }); mine = { ...mine, [idOf(p)]: a }; try { localStorage.setItem(key, JSON.stringify(mine)); } catch { } } });
+    else page = mount(host, { client: d.client, first: storeTab || asked.get('p') || sessionStorage.getItem('open-' + LINK), designer: d.designer, maker: d.maker, products: list, answer: p => mine[idOf(p)] || (p.status === 'approved' ? { is: 'approved', at: p.approvedOn || p.date } : null), send: async (p, a) => { if (!navigator.onLine) throw new Error('offline'); await store.set(`answers/${LINK}_${idOf(p)}`, { link: LINK, product: p.id, version: p.version, name: p.name, client: d.client, ...a }); mine = { ...mine, [idOf(p)]: a }; try { localStorage.setItem(key, JSON.stringify(mine)); } catch { } } });
     shown = d.made;
   }
   closedPage(closed, false); if (loader.on()) await loader.done(); cover.className = 'gone';

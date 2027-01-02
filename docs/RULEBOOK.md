@@ -31,7 +31,7 @@
 | 1a | The online store page shows only still pictures, one by one. No 3D view, Flat view, Keyline or Compare size there. The client page keeps all of them, that is the difference |
 | 21 | He tests look and feel. One check here: it opens, and the other products are the same |
 | 22 | **New product: understand first.** Before "code" he gets a table with bleed, trim (die cut), safety and real product size, and one line on what I see in his pictures. He says right or corrects it |
-| 23 | **Real size before shape.** Keyline, picture and real products on the internet must agree. If they do not, solve it before building and say which size is assumed |
+| 23 | **Real size before shape.** Keyline, picture and real products on the internet must agree. If they do not, solve it before building. Still not known = not shown in the tool or the PDF, and said to him in the reply |
 | 24 | **Client artwork is never stretched, moved or resized.** 100 percent, on the trim area. Only plain background may continue, and he is told how many millimetres |
 | 25 | **Measure, do not only calculate.** A QR code must be a square and a round logo round: in the file, on the product, on the screen. He gets the numbers |
 | 26 | **No line where the design meets itself.** The two edges must have the same colours |
@@ -1012,3 +1012,19 @@ Everything stays where it is on the live page. Locked.
 **Counter: 705445 to 705450.** Five single points.
 
 **Open for a future update:** a bright studio for plastic, and the bottle's shape (softer shoulders and base). He sends photos first.
+
+
+### 2 January 2027: the pouch (v35)
+
+- **Test first, then production. LOCKED.** No product goes directly into the live tool. It is checked against the version before. Only when a person has said it is good, it is moved. Steps: `POUCH.md`, part 5.
+- **What works is not changed. LOCKED.** Something new may bring new words and a new look to old products, never another behaviour.
+- **No job over 5 minutes.** If it needs more: look for a ready solution online, or ask him. First the time, then the reason.
+- **Search first.** Every plan begins with "Looked at:" and links.
+- **Nothing extra.** What he did not ask for is not built.
+- **No hidden mouse actions.** Scroll moves the page. Zoom has buttons.
+- **One coloured button on a screen.** Small things are links.
+- **Messages are a few words,** and only when there is a problem.
+- **The PDF, the client page and the downloads** are asked about with every change on the screen.
+- **Every version is kept whole** under its number, so he can always go back.
+
+All mistakes with their lessons: `POUCH.md`, part 4.

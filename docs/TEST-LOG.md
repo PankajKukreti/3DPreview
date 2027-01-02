@@ -49,3 +49,5 @@
 **v34l, 28 Dec 2026:** he used the bucket, the move, the sides and the PDF himself on the test page. In the real tool only checked for typing errors; the empty bucket was drawn once for its small picture. Not tested: adding a bucket and variants in the real tool, a client link with a bucket, a phone, the paint drum after the joining, the backup.
 
 **v34m, 28 Dec 2026:** he looked at the bucket in the new light on the test page and approved it. In the real tool only checked for typing errors. Not tested: the can and the paint drum in the new light, a phone, a client link.
+
+**v35, 2 Jan 2027:** he tested the pouch in the test tool and approved it. Looked at there: update window, placing, settings, client page, and adding a bucket, a can and a box. In the real tool only checked for typing errors, and guard.py is OK. Not tested: the real tool after the move, the PDF with several designs, a client link with a pouch, a phone, a restored backup.

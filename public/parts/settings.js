@@ -1,4 +1,4 @@
-// VERSION v34l
+// VERSION v35
 // settings.js: More settings on Edit. Product, light and shadow, picture and PDF. Backup is in studio.js.
 import { wrap, nameParts } from '../artwork.js';
 import { sizeText } from '../downloads.js';
@@ -57,9 +57,11 @@ balls('materials', id => { change(() => { on.now().look.material = id; on.viewer
   function fill() {
     const p = on.now(), l = p.look; oldLooks = null;
   for (const id of ['light', 'shadow', 'base', 'capColour', 'board']) $(id).value = l[id];
-  $('cap').checked = l.cap; $('cap').nextSibling.data = ['drum', 'bucket'].includes(p.shape) ? 'Show handle' : 'Show cap'; $('opens').checked = l.opens; for (const id of ['dx', 'dy', 'scale']) $(id).value = id === 'scale' ? p.adjust[id] : Math.round(p.adjust[id] * MM * 10) / 10; $('foldBox').classList.toggle('hide', !l.opens);
+  $('moreSet').classList.toggle('isFilm', !!shapeOf(p).feel?.film);          // a pouch is film: no card, and each side is moved on its own
+  $('cap').checked = l.cap; $('cap').nextSibling.data = ['drum', 'bucket'].includes(p.shape) ? 'Show handle' : shapeOf(p).option || 'Show cap'; $('opens').checked = l.opens; for (const id of ['dx', 'dy', 'scale']) $(id).value = id === 'scale' ? p.adjust[id] : Math.round(p.adjust[id] * MM * 10) / 10; $('foldBox').classList.toggle('hide', !l.opens);
   if (!$('size').value) $('size').value = 4000;
   const can = (p.shape || 'box') !== 'box'; for (const e of document.querySelectorAll('.only-box')) e.classList.toggle('hide', can); const booth = p.shape === 'booth';
+  $('capColour').closest('label').style.display = shapeOf(p).option ? 'none' : '';
   for (const e of document.querySelectorAll('.only-booth')) e.classList.toggle('hide', !booth); for (const e of document.querySelectorAll('.no-booth')) e.classList.toggle('hide', booth); $('person').checked = l.person !== false; const size = { ...BOOTH_SIZE, ...p.booth }; for (const k of ['w', 'd', 'h', 'c']) $('booth_' + k).value = size[k];
   $('sizeNote').textContent = can ? shapeOf(p).noun + ' size: ' + sizeText(p) + (p.shape === 'bottle' ? ', measured from photos.' : p.shape === 'booth' ? '. Change it below.' : ', from the keyline.') : p.width ? 'Box size: ' + sizeText(p) + ', worked out from the keyline.' : 'If you know the box width, type it here. It is not needed.';
   $('maker').value = maker().name; $('site').value = maker().site; dial(l.lightAngle); fillMaterial(); fillShadow(); fillTry(); fillLook();

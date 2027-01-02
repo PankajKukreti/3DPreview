@@ -1,4 +1,4 @@
-// VERSION v34l
+// VERSION v35
 // compare.js: the product beside something everybody knows, both at their true size. A hand for small packs, a person for big ones.
 import { kind } from '../kinds.js';
 import { trim } from '../pictures.js';
@@ -13,7 +13,7 @@ const person = () => { const h = PERSON_HALF, all = [...h, ...[...h].reverse().m
 // on = { product(), size() in words, front() the picture from the front, person() true when a person is already in that picture, say(text) }
 export function makeCompare($, on) {
   let shown = null, turn = 0; const box = $('compare'); box.onclick = () => { if (!on.phone?.()) close(); }; box.title = 'Click to go back to 3D view';
-  const sizeOf = () => { const t = on.size() || '', n = (t.match(/[\d.]+/g) || []).map(Number), inch = /in$/.test(t), k = inch ? 25.4 : 1; return n.length === 3 && { w: n[0] * k, h: n[2] * k, say: inch ? `${n[2]} in, ${Math.round(n[2] * 2.54)} cm` : `${n[2]} mm`, inch }; };
+  const sizeOf = () => { const t = on.size() || '', n = (t.match(/[\d.]+/g) || []).map(Number), inch = /in$/.test(t), k = inch ? 25.4 : 1, high = n[t[0] === 'W' ? 1 : 2]; return n.length === 3 && { w: n[0] * k, h: high * k, say: inch ? `${high} in, ${Math.round(high * 2.54)} cm` : `${high} mm`, inch }; };          // a link made before v35 still says width, depth, height
   function draw(W = box.clientWidth, H = box.clientHeight) {
     if (!shown) return; const { pic, src, z, name, alone } = shown, big = z.h > 600, other = big ? { w: 640, h: PERSON, say: '170 cm', name: 'Person', art: person() } : { w: 150, h: HAND, say: '190 mm', name: 'Adult hand', art: hand() };
     if (alone) { const k = Math.min((W - 40) / pic.width, (H - 150) / pic.height); box.querySelector('svg').outerHTML = `<svg width="${W}" height="${H}"><image href="${src}" x="${(W - pic.width * k) / 2}" y="${(H - pic.height * k) / 2}" width="${pic.width * k}" height="${pic.height * k}"/></svg>`; return; }

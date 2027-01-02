@@ -670,6 +670,29 @@ Made on 27 December 2026 for the state v34k, continued on 28 December 2026 for v
 | 586 | The first plan for the light was made for single products | I thought product by product | One rule from material and shape | First ask: is this a rule for all? | yes |
 | 587 | The bottle got heavy grey shadows | The metal light was given to plastic too | Plastic keeps its old light. The new one is planned | Compare with a real photo of each material first | the bottle has its old light back; new light planned |
 
+### v35: the pouch, 1 and 2 January 2027
+| No. | What went wrong | Better way next time | Solved |
+|---|---|---|---|
+| 588 | 70 × 260 mm stood under sides that do not exist | Only what is real gets a name and a size | yes |
+| 589 | The bottom was folded like an empty pouch | Look at real photos, filled, also from below | yes |
+| 590 | The pouch looked grey and flat | Film needs strong lamps and deep colours. Put it beside a real photo | yes |
+| 591 | White film light made dark designs grey | Shine makes the colour lighter. It never lays white over it | yes |
+| 592 | The dots of the seals turned into lines at an angle | A pattern needs about 3 pixels on the screen also when turned. His idea: 2 pixels more | yes |
+| 593 | The client had to turn his head | Everything that is read stands upright: screen, client page, PDF | yes |
+| 594 | The PDF was forgotten | Every change on the screen is asked again for the PDF, the client page and the downloads | yes |
+| 595 | Curve and lines were missing in one view | One list of lines for all views | yes |
+| 596 | Two screens for one job, jumping | One job, one screen | yes |
+| 597 | Scrolling the page changed the picture | No hidden mouse actions. Zoom has buttons | yes |
+| 598 | "Bleed is missing on the left, 12.7 mm …" | A message is a few words, and comes only when there is a problem | yes |
+| 599 | "Left" under a side was read as the left side | Read every word aloud. Can it mean something else? | yes |
+| 600 | Many buttons that look the same | One coloured button on a screen. Small things are links | yes |
+| 601 | A tick although two sides were empty | A tick means really finished | yes |
+| 602 | Extra things nobody asked for (a 3D view beside the placing) | Only what he asked | yes |
+| 603 | Time told, then changed | The time told is the most it may take | yes |
+| 604 | Two files had not arrived on GitHub since v34i | Before a new zip, compare with what is really online | yes |
+| 605 | The backup did not know the pictures of each side | Something new is saved? Then the backup must know it too | yes |
+| 606 | Sizes changed their order. Old client links still have the old one | A change in saved text must still understand the old text | yes |
+
 ## The short table from the rule book: where and when
 The same mistakes again, sorted by device. They are not counted a second time.
 

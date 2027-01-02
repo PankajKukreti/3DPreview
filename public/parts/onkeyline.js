@@ -1,11 +1,11 @@
-// VERSION v34l
+// VERSION v35
 // onkeyline.js: opens the page where a picture is placed under the keyline of the open product, and gives back a file that fits.
 import { openPlacer, pressUse, leave, where } from './place.js';
 export { pressUse, leave, where };
-import { keylineSvg } from '../keyline.js';
+import { keylineSvg, onSide } from '../keyline.js';
 import { shapeOf } from '../shapes.js';
 import { PANELS } from '../panels.js';
-import { loadImage, canvas } from '../artwork.js';
+import { loadImage, loadScript, canvas, KEYLINE } from '../artwork.js';
 import { fullName } from '../sides.js';
 
 const n = (e, k) => +e.getAttribute(k) || 0;
@@ -19,12 +19,15 @@ function edges() {
 }
 
 // SVG and PDF are drawn once as a picture. JPEG, PNG and WebP stay as they are
-async function pictureOf(file) {
+export async function pictureOf(file) {
   const most = innerWidth <= 900 ? 4000 : 7000;
   if (/\.(pdf|ai)$/i.test(file.name)) {
+    await loadScript('pdfjs-dist@3.11.174/legacy/build/pdf.min.js'); await loadScript('pdfjs-dist@3.11.174/legacy/build/pdf.worker.min.js');
     const doc = await window.pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise, page = await doc.getPage(1), v = page.getViewport({ scale: 1 }), s = most / Math.max(v.width, v.height), c = canvas(v.width * s, v.height * s);
-    await page.render({ canvasContext: c.getContext('2d'), viewport: page.getViewport({ scale: s }) }).promise; return c;
+    const layers = await doc.getOptionalContentConfig(), all = Object.entries(layers.getGroups() || {}); if (all.length > 1) for (const [id, g] of all) if (KEYLINE.test(g.name)) layers.setVisibility(id, false);          // the lines never print
+    await page.render({ canvasContext: c.getContext('2d'), viewport: page.getViewport({ scale: s }), optionalContentConfigPromise: Promise.resolve(layers) }).promise; return c;
   }
+  if (/\.svg$/i.test(file.name)) { const svg = new DOMParser().parseFromString(await file.text(), 'image/svg+xml'); for (const g of svg.querySelectorAll('g[id]')) if (KEYLINE.test(g.getAttribute('data-name') || g.id)) g.remove(); file = new File([new XMLSerializer().serializeToString(svg)], file.name, { type: 'image/svg+xml' }); }
   const url = URL.createObjectURL(file);
   try { const i = await loadImage(url); if (!/\.svg$/i.test(file.name)) return i; const s = most / Math.max(i.naturalWidth, i.naturalHeight), c = canvas(i.naturalWidth * s, i.naturalHeight * s); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); return c; } finally { URL.revokeObjectURL(url); }
 }
@@ -43,4 +46,22 @@ export async function placeOnKeyline(product, file, view = {}) {
   const got = await openPlacer({ home: view.home, at: view.at, full: view.full, round: product.shape === 'bucket' ? at.w : 0, image, name: fullName(product), page: { w: W * k, h: H * k }, cut: mm(cut), folds: mm(folds), inside: mm(inside), bleed: at, trim: at, maxPixels: Math.round(longest) });
   if (!got) return null; view.at = got.raw; const px = Math.round(got.dpi / 25.4 * at.w);
   return { file: got.same ? file : new File([got.blob], 'placed.webp', { type: 'image/webp' }), dpi: got.dpi, px, zoom: got.zoom, x: got.x, y: got.y };
+}
+
+// one side of a product with a card (front, back or bottom): it stands upright, whatever way it lies on the keyline
+export async function placeOnSide(product, file, view) {
+  const own = shapeOf(product), L = own.label, p = L.panels[view.part], { w, h, grey, guides, hole } = onSide(own, view.part, product.look?.cap), path = d => new Path2D(d), at = { x: 0, y: 0, w, h };
+  if (hole) grey.push(`M${hole[0]} ${hole[1]}h${hole[2]}v${hole[3]}h${-hole[2]}Z`);
+  const image = view.image ||= await pictureOf(file); if (view.gone) return null; view.ready?.();
+  const got = await openPlacer({ home: view.home, at: view.at, full: view.full, round: 0, whole: true, image, name: fullName(product) + ', ' + p[0], page: { w, h }, cut: [path(`M0 0h${w}v${h}h${-w}Z`)], folds: [...grey, ...guides.filter(g => g.oval || /^Bottom/.test(p[0])).map(g => g.d)].map(path), inside: [path(`M0 0h${w}v${h}h${-w}Z`)], bleed: at, trim: at, maxPixels: Math.round(Math.max(w, h) * own.area.w * own.scale / L.w) });
+  if (!got) return null; view.at = got.raw; return { file: got.same ? file : new File([got.blob], 'placed.webp', { type: 'image/webp' }), dpi: got.dpi, px: Math.round(got.dpi / 25.4 * L.w), zoom: got.zoom, x: got.x, y: got.y };
+}
+// puts that side into the one big picture of the product. The other sides stay as they are. sheet = the picture it has now, or nothing
+export function intoSheet(shape, part, image, sheet, wide0) {
+  const L = shape.label, [, from, wide, , lean] = L.panels[part], W = wide0 || Math.round(shape.area.w * shape.scale), k = W / L.w, c = canvas(W, L.h * k), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; if (sheet) g.drawImage(sheet, 0, 0, c.width, c.height);
+  g.clearRect(from * k, 0, wide * k, c.height); lean > 0 ? g.setTransform(0, k, -k, 0, (from + wide) * k, 0) : g.setTransform(0, -k, k, 0, from * k, L.h * k); g.drawImage(image, 0, 0, L.h, wide); return c;
+}
+export function outOfSheet(shape, part, sheet, high) {            // the same side as a small upright picture
+  const L = shape.label, [, from, wide, , lean] = L.panels[part], k = high / wide, c = canvas(L.h * k, high), g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+  lean > 0 ? g.setTransform(0, -k, k, 0, 0, (from + wide) * k) : g.setTransform(0, k, -k, 0, L.h * k, -from * k); g.drawImage(sheet, 0, 0, L.w, L.h); return c;
 }

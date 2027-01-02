@@ -1,5 +1,6 @@
-// VERSION v34l
+// VERSION v35
 // middle.js: the middle of the tool (small pictures, grey area, view bar, loading) for use inside a window. It is a copy of the page's own parts, driven by gallery.js. Nothing is drawn new here.
+import { shapeOf } from '../shapes.js';
 import { makeGallery, viewOf } from '../gallery.js';
 import { cut } from '../pictures.js';
 import { bareSide } from '../sides.js';
@@ -28,7 +29,7 @@ function make(say) {
     ready() { gallery.here(); },
     // the design on the product, with every side
     async show(p, sides, same) {                     // same: another design, seen from the side you were looking at
-      const mine = turn; if (p.shape === 'bucket') sides = ['back', 'left', 'right', 'top']; return real.use(async () => {
+      const mine = turn; if (p.shape === 'bucket') sides = ['back', 'left', 'right', 'top']; if (shapeOf(p).sides) sides = ['back', ...shapeOf(p).sides]; return real.use(async () => {
         if (mine !== turn) return false; real.show($('stage'), { onMove: () => gallery.turned() }); viewer = await real.start(); if (mine !== turn || !await real.put(p) || mine !== turn) return false;
         now = { ...now, ...p, life: {}, pics: null, thumbs: {}, sides }; live = true; box.className = ''; gallery.reset(); gallery.here(); fixed = Object.create(viewer, { setView: { value: n => { viewer.setView(n, true); $('stage').animate([{ opacity: .2 }, { opacity: 1 }], 220); } } }); const at = same && sides.includes(side) ? side : '3d'; gallery.show(at); viewer.setView(viewOf(at), true);
         for (const id of ['3d', ...sides]) { await new Promise(r => setTimeout(r, 0)); while (viewer.moving()) await new Promise(r => setTimeout(r, 80)); if (mine !== turn) return true; now.thumbs[id] = cut(viewer, 180, viewOf(id)).toDataURL('image/webp', .85); gallery.thumbs(); }

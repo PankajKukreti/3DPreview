@@ -1,4 +1,4 @@
-// VERSION v34l
+// VERSION v35
 // gallery.js: the middle of both screens. Left column: only photos of the product. Top right, small: Flat view, Keyline, Compare size.
 // Your tool and the client page use this same piece, so they cannot differ. Nothing here changes unless you click it.
 import { ALL_LIFE } from './life.js';
@@ -20,7 +20,7 @@ const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.crea
 // on = { product(), ids(), viewer(), live(), setMode(mode, direction), one(name, id, free), bare(side), size(), front(), say(text) }
 export function makeGallery($, on) {
   const stage = $('gstage'), got = {}; let rail = null; const phone = () => !!rail?.on(); let showing = 'angle', free = false, turn = 0, mode = 'design', tipT, compare = null;
-  const beside = () => !phone() && !!compare?.on(), life = id => LIFE_IDS.includes(id), in3d = id => on.live() && !life(id);
+  const beside = () => !phone() && !!compare?.on(), life = id => LIFE_IDS.includes(id), in3d = id => on.live() && !life(id), round = () => mode === 'design' && (free || showing === 'angle' || showing === '3d');          // the round mouse only where you turn it. A still side has the normal arrow
   const inSight = () => { if (innerWidth <= 900 && stage.getBoundingClientRect().top < 40) stage.scrollIntoView({ behavior: 'smooth', block: 'start' }); };          // on a phone the small pictures are below: go up, so the change is seen
   function thumbs() {
     const p = on.product(); if (!p) return; const all = on.ids(); rail?.fill(); setTimeout(more); $('thumbs').style.setProperty('--n', all.length);
@@ -47,9 +47,12 @@ export function makeGallery($, on) {
   function lit() {
     const now = life(showing) ? showing : mode !== 'design' ? '' : free ? 'angle' : showing;                    // 3D view on the right and the photo on the left always agree
     for (const b of $('thumbs').children) b.setAttribute('aria-pressed', !beside() && b.dataset.id === now);
-    $('mode').hidden = !on.live(); for (const b of views()) { if (b.dataset.m === 'compare') { b.hidden = !on.size() || !isOn('compare'); b.setAttribute('aria-pressed', beside()); } else b.setAttribute('aria-pressed', !beside() && !life(showing) && b.dataset.m === mode); } stage.classList.toggle('flat', mode === 'flat' && !life(showing)); stage.classList.toggle('is3d', in3d(showing)); if (phone()) { for (const b of views()) b.setAttribute('aria-pressed', showing === 'angle' && b.dataset.m === mode); for (const b of $('thumbs').children) { const on2 = b.dataset.id === showing; b.setAttribute('aria-pressed', on2); if (on2 && $('thumbs').scrollWidth > $('thumbs').clientWidth) $('thumbs').scrollTo({ left: b.offsetLeft - $('thumbs').clientWidth / 2 + 24, behavior: 'smooth' }); } } for (const b of views()) b.classList.toggle('back', b.dataset.m === 'design' && !views().some(q => !q.hidden && q.getAttribute('aria-pressed') === 'true')); glide(); wayBack();          // back = a photo is open, and this button brings the 3D again
+    $('mode').hidden = !on.live(); for (const b of views()) { if (b.dataset.m === 'compare') { b.hidden = !on.size() || !isOn('compare'); b.setAttribute('aria-pressed', beside()); } else b.setAttribute('aria-pressed', !beside() && !life(showing) && b.dataset.m === mode); } stage.classList.toggle('flat', mode === 'flat' && !life(showing)); stage.classList.toggle('is3d', in3d(showing)); stage.classList.toggle('calm', in3d(showing) && !round()); back2(); if (phone()) { for (const b of views()) b.setAttribute('aria-pressed', showing === 'angle' && b.dataset.m === mode); for (const b of $('thumbs').children) { const on2 = b.dataset.id === showing; b.setAttribute('aria-pressed', on2); if (on2 && $('thumbs').scrollWidth > $('thumbs').clientWidth) $('thumbs').scrollTo({ left: b.offsetLeft - $('thumbs').clientWidth / 2 + 24, behavior: 'smooth' }); } } for (const b of views()) b.classList.toggle('back', b.dataset.m === 'design' && !views().some(q => !q.hidden && q.getAttribute('aria-pressed') === 'true')); glide(); wayBack();          // back = a photo is open, and this button brings the 3D again
     const name = beside() || mode !== 'design' && !life(showing) ? '' : NAME[now]; if (name) $('sideName').textContent = name; $('sideName').classList.toggle('on', !!name);              // the name of the side you see, top left
   }
+  // Flat view of a film that stands on its head at the back: one button turns it round
+  const over = el('button', { id: 'readBack', hidden: true, onclick: () => { const v = on.viewer(); v.turnFilm(!v.turned()); back2(); } }); $('readBack')?.remove(); stage.append(over);
+  function back2() { const v = on.live() && on.viewer(); over.hidden = !(v && mode === 'flat' && !life(showing) && !beside() && v.canTurn?.()); if (!over.hidden) over.textContent = v.turned() ? 'Read the front' : 'Read the back'; }
   // help for moving the product: only the first time, never again
   const words = () => `Drag to ${mode === 'flat' ? 'move' : 'turn'}, ${matchMedia('(pointer:coarse)').matches ? 'pinch' : 'scroll'} to zoom`;
   const tip = (t, stay = 4500) => { clearTimeout(tipT); if (t) $('tip').textContent = t; $('tip').classList.toggle('on', !!t); if (t) tipT = setTimeout(() => $('tip').classList.remove('on'), stay); };

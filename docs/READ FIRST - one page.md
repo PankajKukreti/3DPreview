@@ -1,5 +1,9 @@
 # READ FIRST. One page, before every build and before every test page
 
+**LOCKED: test tool first, then production.** Nothing new goes directly into the live tool (`POUCH.md`, part 5).
+
+**A new product, or a change to one:** open `NEW PRODUCT.md` first and put its filled checklist in the reply. Every plan starts with "Looked at:" and links. Rule one: no wrong information. Not known = not shown.
+
 All points in the mistake list say one of these fourteen things. If one answer is no, correct it before he sees it.
 
 | | Question | Seen how often |

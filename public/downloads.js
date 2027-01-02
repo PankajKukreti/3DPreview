@@ -1,4 +1,4 @@
-// VERSION v33
+// VERSION v35
 // downloads.js: pictures and the client PDF. File names and types are chosen here, not by the person.
 import { shapeOf } from './shapes.js';
 import { fullName } from './sides.js';
@@ -15,4 +15,4 @@ export const breathe = () => new Promise(r => setTimeout(r, 40));        // lets
 // the soft grey is only for the screen: the picture has no background, unless you chose one yourself
 export const clear = p => p.look.background.none || p.look.background.colour?.toLowerCase() === '#e6e6e6';
 
-export const sizeText = p => { const s = shapeOf(p).size(p.width, p); return s ? [s.w, s.d, s.h].map(n => p.shape === 'book' ? n : Math.round(n)).join(' × ') + ' ' + (shapeOf(p).unit || 'mm') : ''; };
+export const sizeText = p => { const s = shapeOf(p).size(p.width, p); return s ? [['W', s.w], ['H', s.h], [shapeOf(p).third || 'D', s.d]].map(([k, n]) => k + '\u00a0' + (p.shape === 'book' ? n : Math.round(n))).join(' × ') + '\u00a0' + (shapeOf(p).unit || 'mm') : ''; };

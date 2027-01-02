@@ -1,9 +1,10 @@
-// VERSION v34m
-// allpdf.js: one client PDF for all designs of a bucket. Two pages for each design: the bucket from every side, then the whole flat image with the keyline on it.
+// VERSION v35
+// allpdf.js: one client PDF for all designs of a bucket or a pouch. Two pages for each design: the product from every side, then the flat design with its lines.
 import { loadScript, loadImage, canvas } from '../artwork.js';
 import { shapeOf } from '../shapes.js';
 import { sideName } from '../sides.js';
-import { longDate } from '../pdf.js';
+import { longDate, filmSides } from '../pdf.js';
+import { sizeText } from '../downloads.js';
 import * as real from '../client/real3d.js';
 const INK = '#1d2320', SOFT = '#59625d', PAPER = { colour: '#e6e6e6' }, DOTS = 110 / 25.4;      // a preview for the screen, not for print
 
@@ -14,7 +15,7 @@ export async function saveAllPdf(items, maker, tell) {
   function head(p, what) {
     const S = shapeOf(p).size(p.width, p) || {}; text('Design options', 12, 15, 11, { bold: true, align: 'left' }); text(longDate(Date.now()), 285, 15, 10, { align: 'right', colour: SOFT });
     text([p.name, p.variant].filter(Boolean).join('  ·  '), 148.5, 16, 20, { bold: true });
-    text([p.company, what, what === 'Metal bucket' && S.w && `about ${Math.round(S.w)} mm wide × ${Math.round(S.h)} mm high`].filter(Boolean).join('  ·  '), 148.5, 24, 11, { colour: SOFT });
+    text([p.company, what, what === 'Metal bucket' && S.w && `about ${Math.round(S.w)} mm wide × ${Math.round(S.h)} mm high`, what === shapeOf(p).name && sizeText(p)].filter(Boolean).join('  ·  '), 148.5, 24, 11, { colour: SOFT });
   }
   function foot(n) {
     pdf.setDrawColor('#c9cfcb'); pdf.setLineWidth(.15); pdf.line(12, 193, 285, 193); text(maker.name && 'Crafted by ' + maker.name.split(' ')[0], 12, 199, 9, { align: 'left', colour: SOFT });
@@ -35,14 +36,14 @@ export async function saveAllPdf(items, maker, tell) {
   await real.use(async () => {
     for (const [i, p] of items.entries()) {
       tell?.(`Making design ${i + 1} of ${items.length}…`); if (i) pdf.addPage(); await real.put(p); const v = await real.start();
-      head(p, 'Metal bucket');
+      const film = !!shapeOf(p).guides; head(p, film ? shapeOf(p).name : 'Metal bucket');
       const cell = (view, x, y, w, h, pt) => {
         text(view === 'front' ? 'Front' : sideName(p, view), x + w / 2, y - 2.8, pt, { bold: true });
         const c = v.draw(Math.round(w * DOTS), Math.round(h * DOTS), { view, background: PAPER, person: false, kind: 'soft' });
         pdf.addImage(c.toDataURL('image/jpeg', .88), 'JPEG', x, y, w, h, undefined, 'NONE');
       };
-      cell('front', 12, 39, 166, 148, 14); cell('back', 183, 39, 49, 70, 11); cell('top', 236, 39, 49, 70, 11); cell('left', 183, 117, 49, 70, 11); cell('right', 236, 117, 49, 70, 11);
-      foot(i * 2 + 1); pdf.addPage(); head(p, 'Full design'); await flat(p); foot(i * 2 + 2);
+      cell('front', 12, 39, 166, 148, 14); cell('back', 183, 39, 49, 70, 11); cell(shapeOf(p).sides?.includes('bottom') ? 'bottom' : 'top', 236, 39, 49, 70, 11); cell('left', 183, 117, 49, 70, 11); cell('right', 236, 117, 49, 70, 11);
+      foot(i * 2 + 1); pdf.addPage(); head(p, film ? 'Design, every side' : 'Full design'); if (film) filmSides(pdf, text, p, await p.sheet(), 50); else await flat(p); foot(i * 2 + 2);
       await new Promise(r => setTimeout(r, 0));
     }
   });

@@ -175,3 +175,12 @@ It worked because every point was written down, repeats became visible, and each
 - **Seeing the front straight is what the client judges.** So the front is the big picture, at exactly 90 degrees.
 - **A quick mockup has five steps:** add, click, move, look, send. Whatever does not help one of them is in the way.
 - **What went right:** his own words were the plan: "use what is there", "logic with the tool, not the image", "look first, then download".
+
+
+## What the pouch taught us (2 January 2027)
+- **A pouch has three pictures, a bucket has one.** Look first how many pictures a product really has. The screen follows from that.
+- **Whoever reads does not turn his head.** Upright on the screen, on the client page and in the PDF.
+- **Search before telling a time.** The shine went from 4 minutes to 1 after one search.
+- **His own ideas are often the shortest way.** "Two pixels more" solved the seals.
+- **New things must not disturb old ones.** Compare first, then move.
+- The whole list and how to make another size: `POUCH.md`.

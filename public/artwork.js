@@ -1,4 +1,4 @@
-// VERSION v34l
+// VERSION v35
 // artwork.js: reads a design file and cuts it into panels along the keyline.
 import { rectOf } from './panels.js';
 import { SHAPES, shapeFor, fits } from './shapes.js';
@@ -9,7 +9,7 @@ import { Friendly } from './report.js';
 import { namesPicture } from './names.js';
 import { marksOf } from './marks.js';
 
-const KEYLINE = /key|die|cut|crease|fold|guide|measure|extra|photo|no[ _]?print|^names|^layer[ _]2$/i;   // layer names that never print
+export const KEYLINE = /key|die|cut|crease|fold|guide|measure|extra|photo|no[ _]?print|^names|^layer[ _]2$/i;   // layer names that never print
 const CDN = 'https://cdn.jsdelivr.net/npm/';
 
 export function canvas(w, h) { const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); return c; }

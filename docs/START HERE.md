@@ -12,6 +12,7 @@
 | The book | `MAP.md` | `book.js` | The book |
 | The paint drum | `MAP.md` | `drum.js` | The drum |
 | The metal bucket | `MAP.md` | `bucket.js` | The bucket |
+| The zipper pouch, or the same in another size | `POUCH.md` | `pouch.js`, `parts/eachside.js` | The pouch |
 | Several ideas for one bucket (variations) | `SMART-BUILD.md`, part 8 | `product.js`, `parts/allpdf.js` | One move and the PDF |
 | The booth | `MAP.md` | `booth.js` | The booth |
 | Add a new kind of product | `products/new.md` | `public/new-product.txt` | The new product and one old one |

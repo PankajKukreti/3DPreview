@@ -1,3 +1,4 @@
+// VERSION v35
 // report.js: messages, progress and the crash report. Nothing is sent anywhere by itself.
 const $ = id => document.getElementById(id);
 const steps = [];
@@ -27,4 +28,5 @@ if ($('crashCopy')) $('crashCopy').onclick = async () => {
   $('crashCopy').textContent = 'Copied. Paste it in the chat';
 };
 addEventListener('error', e => { if (e.error) crash(e.error); });
-addEventListener('unhandledrejection', e => crash(e.reason));
+export const cancelled = e => e?.name === 'AbortError' || e?.code === 'declined';          // you closed the save window: nothing is wrong
+addEventListener('unhandledrejection', e => { if (!cancelled(e.reason)) crash(e.reason); });

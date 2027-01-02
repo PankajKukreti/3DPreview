@@ -27,7 +27,21 @@
 | Compare size | yes | yes | yes | |
 | More settings, Upload new version, Add product | yes | | | |
 | Share | yes | yes | only the phone's own share | |
-| Product list | yes | round pictures | yes | |
+| Product list | yes | round pictures | no, one link is one product | |
+
+## Walk through these screens in the code, before he sees them
+For each one: phone app, phone browser, tablet, computer. With a **short and a very long name**, with **one and many products**, with the option **on and off**.
+
+1. Opening and loading · 2. Edit · 3. Client page · 4. Client link · 5. Store page · 6. 3D, Flat view, Keyline · 7. Every small picture, Compare size, Before and after · 8. Large photo · 9. Menu · 10. About, More settings · 11. Share · 12. Update window, every step · 13. Invite, Version history, Sign out · 14. Downloads, PDF, messages
+
+**He points at one fault:** find the reason, search all files for the same reason, correct all in one go, and tell him what else was found.
+
+## What leaves the tool: walk it to the end
+Link, WhatsApp picture, email, download, PDF, copied text. For each one, with the **second** product of a client open, never only the first:
+1. Is it the product that was open? In the picture, the name and the page that opens?
+2. Do all buttons for the same job give the same result?
+3. If something is not ready yet: nothing or a neutral name, never another product.
+4. What does the receiver see that he should not see?
 
 ## Every time, whatever changed
 1. `docs/tidy.py` and `docs/guard.py`. They take a second.

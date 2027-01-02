@@ -48,4 +48,12 @@ if 'side by side' in nx: bad.append('a finished thing is still in Coming next')
 own=[f for f in all_ if re.search(r"SIDE_NAMES\)\.map|makeLoader",all_[f]) and os.path.basename(f) not in('studio.js','loader.js','link.js','share.js','sides.js')]
 if own: bad.append('a screen brings its own side buttons or loading, use parts/middle.js: '+', '.join(o[-20:] for o in own))
 if '✕' in html: bad.append('an own cross, use the one with the line')
+# on a phone it is an app
+big=src('phone/big.js'); lk=src('phone/look.js')
+if 'visualViewport' in big or 'viewport' in big: bad.append('the large photo uses the zoom of the whole page')
+for t,w in (('overscroll-behavior:none','pulling down reloads the page'),('touch-action:pan-x pan-y','two fingers enlarge the whole page'),('-webkit-tap-highlight-color:transparent','a tap flashes')):
+    if t not in html: bad.append(w)
+if 'scrollbar-width:none' not in lk: bad.append('a scrollbar on the phone')
+if re.search(r'\.length > 1[0-9]\b',src('parts/compare.js')): bad.append('a fixed number of letters for a name')
+if "'Version ' + p.version" in cl or 'Version ' in src('client/link.js'): bad.append('the client sees a version number')
 print('GUARD OK' if not bad else 'GUARD STOPS\n- '+'\n- '.join(bad))
