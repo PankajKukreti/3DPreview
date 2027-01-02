@@ -1,4 +1,4 @@
-// VERSION v35
+// VERSION v36
 // eachside.js: one screen for a product with sides. The sides are small at the top, the chosen one is large below.
 // It knows no product: the product brings its list of sides (label.panels in its card). A change here is a change for every product with sides.
 import { placeOnSide, pictureOf, intoSheet, outOfSheet, leave, where } from './onkeyline.js';
@@ -12,7 +12,7 @@ const kept = new Map();                                          // the pictures
 // give = { shape, sides [[number, name, needed]], start, product() for the lines, sheet() the big picture or null, parts { side: { art, at } },
 //          upload(blob), fileUrl(id), choose() opens the file window, save(sheet, parts) keeps it, picked(side), state(left) }
 export function eachSide(give) {
-  const S = give.shape, L = S.label, size = i => [L.h, L.panels[i][2]], name = i => give.sides.find(q => q[0] === i)[1];
+  const S = give.shape, L = S.label, size = i => L.panels[i][4] === 0 ? [L.panels[i][2], L.h] : [L.h, L.panels[i][2]], name = i => give.sides.find(q => q[0] === i)[1];
   let now = give.start, parts = { ...give.parts }, sheet = null, open = true, turn = 0, image = null, at = null, changed = false, timer = 0, saving = Promise.resolve(), begun = null; const mem = new Map();          // mem: what you did on this screen, also before it is saved
   const row = el('div', { className: 'sideRow' }), home = el('div', { className: 'room line' }), host = el('div', { className: 'sideStage' }, home);
   const cards = new Map(give.sides.map(([i, word, need]) => {

@@ -1028,3 +1028,16 @@ Everything stays where it is on the live page. Locked.
 - **Every version is kept whole** under its number, so he can always go back.
 
 All mistakes with their lessons: `POUCH.md`, part 4.
+
+
+### 2 January 2027, evening: the bottle 880 ml (v36)
+
+- **Look before sending.** A new shape is put beside the real photo from the same angles. Numbers alone are not enough.
+- **Only the real product is the reference.** Another bottle of the same kind is not a reference, not even for one detail.
+- **One step at a time.** When he asks for references, he gets references. No emails, no plans, no next steps.
+- **Two products are never mixed** in one answer. First one is finished, then the other.
+- **Do not turn a mistake into its opposite.** Fold, then flat; box, then egg. First find the cause.
+- **A prompt for another tool stands on its own:** it may be a new account. What we want back, real page, right, wrong with the reason, mistakes, what is not final.
+- **A product not approved stays in the test tool,** even if it is ready.
+
+All mistakes with their lessons: `BOTTLE 880.md`, part 4.

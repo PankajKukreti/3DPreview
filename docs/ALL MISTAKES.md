@@ -2646,3 +2646,32 @@ See the table "Where each part stands" in 3.6.
   3. The last part of 26 December, from the planning of v34k on, I had completely
   4. Screenshots and photos in the chat were not looked at again
   5. A few lines of the diary count mistakes without naming them. They stand in the table as "the diary does not name"
+
+## 2 January 2027, evening: salt pouch and 880 ml bottle
+
+| What went wrong | Do this |
+|---|---|
+| Time given as one big number (17 minutes) | Split it. No job over 5 minutes, and the number never grows |
+| Only the client's own site was searched | Company site, other shops and vendors, before the first answer |
+| Heavy work was not handed over to a free tool at once | Offer it first: live company link, context, what is right and wrong, let it judge |
+| Extra pictures were prepared that nobody asked for | The live link is enough |
+| The old bottle was taken for the new one | Compare quantity and label shape (880 ml, 95 × 140 mm) with the photo first |
+| A folder name was invented | Products stand under the client name he uses |
+| A left-over number of the first pouch in the copy (44 dashes for 220 mm) | After copying a product, search for every old number |
+| The smaller pouch kept the thickness of the big one (42% of the width, not 35%) and looked blown up | Thickness follows the size and what is inside. Never copy it from another product. Work out if the weight really fits |
+| The level strip was a second layer on the bottle: zigzag and white gaps | What is part of the plastic is painted into the surface |
+| Long tests in a browser after "no testing" | Only check for typing errors, then send the link. He tests |
+
+### The same evening, until v36 (all lessons: `BOTTLE 880.md`, part 4)
+
+| What went wrong | Better way |
+|---|---|
+| Started before he had said so | Time first, then wait |
+| Box, then egg | Find the cause, do not do the opposite |
+| Sent without looking at it | Beside the real photo, same angles, before the link |
+| Other makers' bottles as a reference, three times | Only the real product |
+| Email and next steps nobody asked for | Only the step he asked for |
+| Two bottles mixed in the answers | One product until it is finished |
+| Prompt written for an old chat | Every prompt stands on its own |
+
+**Counter: 945528 to 1010533.**

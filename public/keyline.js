@@ -1,4 +1,4 @@
-// VERSION v35
+// VERSION v36
 // keyline.js: the keyline file for Illustrator. Red lines, panel names, no-print areas and the photo are separate named groups.
 // Every group here is left out again when the finished design is imported.
 import { PANELS, CAP, keyLines, rectOf } from './panels.js';
@@ -36,11 +36,11 @@ export function keylineSvg(product, photo, facts) {
     for (const [name, s, W, size] of DRUM_PANELS) { const m = x + (s + W / 2) * 72 / 25.4; names.push(text(name, m, y + h * .088 - 4, 24, { bold: true }), text(size, m, y + h * .088 + 32, 14, { colour: SOFT })); }
   } else if (turned) {                                            // a product with a card: names stand the way the design must be turned
     const q = own.area, L = own.label, mm = 72 / 25.4, X = v => (q.x + v * mm).toFixed(2), Y = v => (q.y + v * mm).toFixed(2);
-    lines.push(`<rect x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}"/>`, ...own.folds.map(f => `<line x1="${X(f)}" y1="${q.y}" x2="${X(f)}" y2="${Y(L.h)}" stroke-dasharray="8 6"/>`));
-    lines.push(...own.guides.map(({ pts }, n) => `<path d="M${pts.map(([a, b]) => X(a) + ' ' + Y(b)).join('L')}${n ? '' : 'Z'}" stroke-dasharray="4 4" stroke-width=".6"${n ? '' : ` stroke="${INK}"`}/>`)); areas.push(text(own.guideWord, +X(own.guideAt[0]), +Y(own.guideAt[1]), 9, { colour: SOFT, turn: -90 }));
+    lines.push(...(own.cuts ? own.cuts.map(c => `<path d="M${c.map(([a, b]) => X(a) + ' ' + Y(b)).join('L')}Z"/>`) : [`<rect x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}"/>`]), ...own.folds.map(f => `<line x1="${X(f)}" y1="${q.y}" x2="${X(f)}" y2="${Y(L.h)}" stroke-dasharray="8 6"/>`));
+    lines.push(...own.guides.map(({ pts }, n) => `<path d="M${pts.map(([a, b]) => X(a) + ' ' + Y(b)).join('L')}${n ? '' : 'Z'}" stroke-dasharray="4 4" stroke-width=".6"${n ? '' : ` stroke="${INK}"`}/>`)); if (own.guideWord) areas.push(text(own.guideWord, +X(own.guideAt[0]), +Y(own.guideAt[1]), 9, { colour: SOFT, turn: -90 }));
     for (const [a, b, w, h] of own.grey) areas.push(`<rect x="${X(a)}" y="${Y(b)}" width="${(w * mm).toFixed(2)}" height="${(h * mm).toFixed(2)}" fill="#dfe3e0"/>`);
     for (const [a, b, t, turn] of own.words || []) areas.push(text(t, +X(a) + (turn ? turn > 0 ? -3 : 3 : 0), +Y(b) + (turn ? 0 : 3), 9, { colour: SOFT, turn }));
-    for (const [name, s, w, size, turn] of L.panels) { const x = +X(s + w / 2), y = +Y(L.h / 2); names.push(text(own.trade?.[name] || name, x, y, 24, { bold: true, turn }), text(size, x + (turn > 0 ? -26 : 26), y, 14, { colour: SOFT, turn })); }
+    L.panels.forEach(([name, s, w, size, turn], i) => { const x = +X(s + w * (own.nameAt?.[i] ?? .5)), y = +Y(L.h / 2); if (turn === 0) return names.push(text(name, x, y, 20, { bold: true }), text(size, x, y + 22, 13, { colour: SOFT })); names.push(text(own.trade?.[name] || name, x, y, 24, { bold: true, turn }), text(size, x + (turn > 0 ? -26 : 26), y, 14, { colour: SOFT, turn })); });
   } else if (bottle) {
     const X = 67.1, Y = 47.56, mm = 72 / 25.4, at = (s, y) => `${(X + s * mm).toFixed(2)} ${(Y + y * mm).toFixed(2)}`, H = 368.5;
     const right = OUTLINE.map(([y, h]) => at(125.7 + h, y)), left = OUTLINE.map(([y, h]) => at(125.3 - h, y)).reverse();
@@ -76,7 +76,7 @@ export function keylineSvg(product, photo, facts) {
   }
 
   // top right: small photo with the product's name
-  const booth = product.shape === 'booth', size = bottle ? 40 : can ? 106 : drum ? 150 : booth ? 560 : 1450, px = page.w - size - (bottle ? 6 : can ? 24 : drum ? 150 : booth ? 330 : 190), py = bottle ? 3 : can ? 10 : product.shape === 'bucket' ? 626 : drum ? 912 : booth ? 60 : 190, info = [];
+  const booth = product.shape === 'booth', size = bottle ? 40 : can ? 106 : drum ? 150 : booth ? 560 : 1450, px = own.photo ? own.photo[0] : page.w - size - (bottle ? 6 : can ? 24 : drum ? 150 : booth ? 330 : 190), py = own.photo ? own.photo[1] : bottle ? 3 : can ? 10 : product.shape === 'bucket' ? 626 : drum ? 912 : booth ? 60 : 190, info = [];
   if (product.shape !== 'book') info.push(`<image x="${px}" y="${py}" width="${size}" height="${size}" xlink:href="${photo}"/>`);
   const tx = can ? px - (bottle ? 8 : 14) : drum ? px - 20 : px + size / 2, ty = bottle ? 15 : drum ? py + 60 : can ? py + 30 : booth ? py + size + 95 : py + size + 34 * u, anchor = can || drum ? 'end' : 'middle', step = bottle ? 10 : can ? 20 : 26 * u;
   if (product.shape !== 'book') info.push(text(product.name, tx, ty, can ? 20 : booth ? 17 : 24, { bold: true, anchor }), ...(bottle ? [facts.filter(Boolean).join('  ·  ')] : facts.filter(Boolean)).map((f, i) => text(f, tx, ty + step * (i + 1), 13, { colour: SOFT, anchor })));
@@ -93,23 +93,24 @@ ${logo}<g id="Names">${names.join('')}</g>
 
 // ---------- one side alone, upright, in real millimetres ----------
 // a point of the keyline -> the same point on the upright side
-export const upright = ([, from, wide, , lean], W) => lean > 0 ? (a, b) => [b, from + wide - a] : (a, b) => [W - b, a - from];
+export const upright = ([, from, wide, , lean], W) => lean === 0 ? (a, b) => [a - from, b] : lean > 0 ? (a, b) => [b, from + wide - a] : (a, b) => [W - b, a - from];
 // everything that stands on this side: places to keep free and helper lines
 export function onSide(own, part, hole) {
   const L = own.label, p = L.panels[part], [, from, wide] = p, to = upright(p, L.h), inside = s => s >= from - .01 && s <= from + wide + .01, r = v => v.toFixed(2);
   const grey = own.grey.map(([x, y, W, H]) => [Math.max(x, from), y, Math.min(x + W, from + wide), y + H]).filter(q => q[2] - q[0] > .1).map(([x0, y0, x1, y1]) => { const a = to(x0, y0), b = to(x1, y1); return `M${r(Math.min(a[0], b[0]))} ${r(Math.min(a[1], b[1]))}h${r(Math.abs(a[0] - b[0]))}v${r(Math.abs(a[1] - b[1]))}h${r(-Math.abs(a[0] - b[0]))}Z`; });
   const guides = own.guides.map(({ pts }, n) => { const q = pts.map(([a, b]) => [Math.min(from + wide, Math.max(from, a)), b, inside(a)]); return q.some(v => v[2]) || pts.length === 2 && pts[0][0] < from && pts[1][0] > from ? { oval: !n, d: 'M' + q.map(v => to(v[0], v[1]).map(r).join(' ')).join('L') + (n ? '' : 'Z') } : null; }).filter(Boolean);
-  return { w: L.h, h: wide, grey, guides, hole: hole && own.hole && !/^Bottom/.test(p[0]) ? own.hole : null };
+  const [w, h] = p[4] === 0 ? [wide, L.h] : [L.h, wide], cut = own.cuts ? 'M' + own.cuts[part].map(([a, b]) => to(a, b).map(r).join(' ')).join('L') + 'Z' : `M0 0h${w}v${h}h${-w}Z`;
+  return { w, h, cut, grey, guides, hole: hole && own.hole && !/^Bottom/.test(p[0]) ? own.hole : null };
 }
 export function sideKeylineSvg(product, part) {
   const own = shapeOf(product), p = own.label.panels[part], S = onSide(own, part, product.look?.cap), to = upright(p, S.w), r = v => v.toFixed(2);
   const word = (t, x, y, z, turn, bold) => `<text x="${r(x)}" y="${r(y)}" font-family="Arial, Helvetica, sans-serif" font-size="${z}"${bold ? ' font-weight="700"' : ''} fill="${bold ? INK : SOFT}" text-anchor="middle"${turn ? ` transform="rotate(${turn} ${r(x)} ${r(y)})"` : ''}>${esc(t)}</text>`;
-  const words = own.words.filter(([a]) => a >= p[1] && a <= p[1] + p[2]).map(([a, b, t, turn]) => { const [x, y] = to(a, b); return word(t, x + (turn ? 0 : 1.2), y + (turn ? 1.2 : 0), 3.4, turn ? 0 : -90); }), name = own.trade?.[p[0]] || p[0], bottom = /^Bottom/.test(p[0]);
+  const words = own.words.filter(([a]) => a >= p[1] && a <= p[1] + p[2]).map(([a, b, t, turn]) => { const [x, y] = to(a, b); return word(t, x + (turn ? 0 : 1.2), y + (turn ? 1.2 : 0), 3.4, turn ? 0 : -90); }), name = own.trade?.[p[0]] || p[0], mid = S.w * (own.nameAt?.[part] ?? .5), bottom = /^Bottom/.test(p[0]);
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S.w} ${S.h}" width="${S.w}mm" height="${S.h}mm">
 <title>${esc(product.name)}, ${esc(name)}</title>
 <g id="No_print_area" fill="#dfe3e0">${S.grey.map(d => `<path d="${d}"/>`).join('')}${words.join('')}</g>
-<g id="Names">${word(name, S.w / 2, S.h / 2 - (bottom ? 6 : 0), 9, 0, 1)}${word(p[3], S.w / 2, S.h / 2 + (bottom ? 9 : 8), 5)}${bottom ? word(own.guideWord + ': inside the oval', S.w / 2, S.h / 2 + 19, 3.6) : ''}</g>
-<g id="Keyline" fill="none" stroke="${RED}" stroke-width=".35"><path d="M0 0h${S.w}v${S.h}h${-S.w}Z"/>${S.guides.map(g => `<path d="${g.d}" stroke-dasharray="1.4 1.2" stroke-width=".2"${g.oval ? ` stroke="${INK}"` : ''}/>`).join('')}${S.hole ? `<rect x="${S.hole[0]}" y="${S.hole[1]}" width="${S.hole[2]}" height="${S.hole[3]}" rx="${S.hole[3] / 2}"/>` : ''}</g>
+<g id="Names">${word(name, mid, S.h / 2 - (bottom ? 6 : 0), own.cuts ? 7 : 9, 0, 1)}${word(p[3], mid, S.h / 2 + (bottom ? 9 : 8), 5)}${bottom ? word(own.guideWord + ': inside the oval', S.w / 2, S.h / 2 + 19, 3.6) : ''}</g>
+<g id="Keyline" fill="none" stroke="${RED}" stroke-width=".35"><path d="${S.cut}"/>${S.guides.map(g => `<path d="${g.d}" stroke-dasharray="1.4 1.2" stroke-width=".2"${g.oval ? ` stroke="${INK}"` : ''}/>`).join('')}${S.hole ? `<rect x="${S.hole[0]}" y="${S.hole[1]}" width="${S.hole[2]}" height="${S.hole[3]}" rx="${S.hole[3] / 2}"/>` : ''}</g>
 </svg>`;
 }

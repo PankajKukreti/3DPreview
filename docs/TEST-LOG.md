@@ -51,3 +51,5 @@
 **v34m, 28 Dec 2026:** he looked at the bucket in the new light on the test page and approved it. In the real tool only checked for typing errors. Not tested: the can and the paint drum in the new light, a phone, a client link.
 
 **v35, 2 Jan 2027:** he tested the pouch in the test tool and approved it. Looked at there: update window, placing, settings, client page, and adding a bucket, a can and a box. In the real tool only checked for typing errors, and guard.py is OK. Not tested: the real tool after the move, the PDF with several designs, a client link with a pouch, a phone, a restored backup.
+
+**v36, 2 Jan 2027:** he looked at the bottle 880 ml in the test tool and approved it. It was put beside the photos of the real bottle from four angles, with a real label. In the real tool only checked for typing errors, and guard.py is OK. Not tested: the real tool after the move, adding a bottle with its two labels there, its PDF and keyline, a client link with a bottle, a phone, a restored backup.

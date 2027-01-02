@@ -1,4 +1,4 @@
-// VERSION v35
+// VERSION v36
 // product.js: the one window for adding a product, updating its design and adding a size.
 // Left: a checklist that ticks itself and says what is left. Right: only the step you are on.
 import { thing } from './words.js';
@@ -12,6 +12,7 @@ import * as real from './client/real3d.js';
 import { fullName, sidesOf } from './sides.js';
 import { middle } from './parts/middle.js';
 import { cut, png } from './pictures.js';
+import { mainColour } from './parts/maincolour.js';
 import { eachSide, blank } from './parts/eachside.js';
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const $ = id => document.getElementById(id), copy = o => structuredClone(o), DESIGN = /\.(svg|pdf|ai)$/i, PIC = /\.(png|jpe?g|webp)$/i;
@@ -39,7 +40,7 @@ export function startProductWindow(ask) {
   // ---------- left: the checklist ----------
   function draw() {
     const none = lack(), rest = leftOver(), n = LIFE.filter(q => d.life[q.id]).length, bad = !working && ( d.d?.checks?.some(c => !c[0]) || (wrong && !d.d));
-    const bare = false, small = { shape: bare ? 'Box · Size missing' : SHAPES[d.shape]?.name || 'Choose one', name: d.kind === 'size' ? d.variant || 'Type the variant' : [d.name, d.company].filter(Boolean).join(' · ') || 'Type both', both: d.show ? 'Your client sees it' : 'Only you see it', design: working || (none ? 'No image yet: ' + none : '') || (place && !d.d ? 'Move it, zoom it, then Next' : '') || (wrong && !d.d ? 'This file did not fit' : d.d ? bad ? 'Works, but look at the red points' : d.d.file : update() ? 'The design you have now' : 'SVG, PDF or JPEG'), check: d.seen ? 'Checked' : update() && !d.d && stays(d.shape) ? d.shape === 'bucket' ? 'Front, back, sides and top' : 'Front, back, sides and bottom' : update() && !d.d && !place ? 'Nothing new to check' : 'After the design', life: n ? `${n} of 3 added` : 'Optional' };
+    const bare = false, small = { shape: bare ? 'Box · Size missing' : SHAPES[d.shape]?.name || 'Choose one', name: d.kind === 'size' ? d.variant || 'Type the variant' : [d.name, d.company].filter(Boolean).join(' · ') || 'Type both', both: d.show ? 'Your client sees it' : 'Only you see it', design: working || (none ? 'No image yet: ' + none : '') || (place && !d.d ? 'Move it, zoom it, then Next' : '') || (wrong && !d.d ? 'This file did not fit' : d.d ? bad ? 'Works, but look at the red points' : d.d.file : update() ? 'The design you have now' : 'SVG, PDF or JPEG'), check: d.seen ? 'Checked' : update() && !d.d && stays(d.shape) ? d.shape === 'bucket' ? 'Front, back, sides and top' : SHAPES[d.shape].below ? 'Front, back, sides and bottom' : 'Front, back and sides' : update() && !d.d && !place ? 'Nothing new to check' : 'After the design', life: n ? `${n} of 3 added` : 'Optional' };
     left.replaceChildren(...steps().map(([id, name]) => { const ok = done[id]() && !(id === 'design' && none) && !(id === 'shape' && bare), red = id === 'design' && bad; return el('li', {}, Object.assign(el('button', { className: 'stepRow' + (id === step ? ' on' : '') + (ok ? ' ok' : '') + (red ? ' bad' : ''), onclick: () => go(id) }, el('i', { innerHTML: red ? '!' : ok ? ICON.tick : '' }), el('span', {}, el('b', { textContent: id === 'name' && d.kind === 'size' ? 'Variant name' : name }), el('small', { textContent: small[id] }))))); }), ...(d.kind === 'new' ? [el('li', { className: 'zipIn' }, el('button', { className: 'stepRow', onclick: () => ask.zip() }, el('i', { innerHTML: ICON.zip }), el('span', {}, el('b', { textContent: 'Upload ZIP' }), el('small', { textContent: 'A finished product, ready to use' }))))] : []));
     const empty = update() ? lack() : ''; $('stepLeft').textContent = working || (empty ? (empty[0].toUpperCase() + empty.slice(1)).replace(',', ' and') + ': no image yet' : '') || (rest.length ? `${rest.length} thing${rest.length > 1 ? 's' : ''} left` : update() ? d.d ? 'Ready to update' : bare ? 'Size missing' : 'Everything is up to date' : bare ? 'Ready. Size can be added later' : 'Everything needed is ready');
     const last = $('stepEnd'); last.textContent = update() ? d.d || (place && !place.own) ? 'Update design' : 'Done' : d.kind === 'size' ? 'Add variant' : 'Add product'; last.disabled = !!rest.length || !!working; last.className = rest.length || (update() && !d.d) ? '' : 'dark'; $('stepEnd').hidden = step === 'both' || ends || sided(d.shape) && last.textContent === 'Done'; $('stepAgain').hidden = !(d.kind === 'new' && (d.d || d.name || d.shape));
@@ -55,6 +56,8 @@ export function startProductWindow(ask) {
   // the box has no fixed size, so it asks for its width. The other shapes know their own size
   const widthField = () => d.shape !== 'box' ? '' : el('label', { className: 'narrow', textContent: 'Box width in mm. The other sizes follow by themselves' }, el('input', { type: 'number', min: 10, max: 3000, value: d.width || '', oninput: e => { d.width = Math.max(0, Math.min(3000, +e.target.value || 0)); keep(); draw(); } }));
   const forReal = () => ({ ...asProduct(), px: d.d ? d.d.px : base?.px, adjust: (d.d ? d.d.adjust : base?.adjust) || { dx: 0, dy: 0, scale: 100 }, look: update() ? base.look : ask.look(d.shape), sheet: () => d.d ? ask.sheet(d.d.art, d.shape) : ask.sheetOf(base) });
+  // one shape in more than one size: one picture, and the sizes under it
+  const familyOf = k => SHAPES[k]?.under || k, sizes = pick => { const f = familyOf(d.shape), all = Object.keys(SHAPES).filter(k => familyOf(k) === f); if (all.length < 2) return []; const row = el('div', { className: 'chips' }, ...all.map(k => { const b = el('button', { textContent: SHAPES[k].choice, onclick: () => pick(k) }); b.setAttribute('aria-pressed', d.shape === k); return b; })); setTimeout(() => row.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60); return [el('h3', { textContent: 'Which size?' }), row]; };
   const PANES = {
     shape() {
       if (d.shape === 'other') {
@@ -67,7 +70,7 @@ export function startProductWindow(ask) {
       }
       if (update()) { next('Next', 'design'); return right.replaceChildren(...head('Shape', 'The shape of a product stays the same.'), el('div', { className: 'shapeOne' }, el('img', { src: `shape-${d.shape}.jpg`, alt: '' }), el('div', {}, el('b', { textContent: SHAPES[d.shape].name }), widthField(), keylineButton()))); }
       const pick = k => { if (d.shape !== k) { d.shape = k; d.d = null; place = null; d.seen = false; wrong = null; const c = ask.clientOf(k); if (c) d.company = c; } keep(); go('shape'); };
-      right.replaceChildren(...head('Which shape is it?'), el('div', { className: 'shapeAll' }, ...Object.keys(SHAPES).map(k => { const b = el('button', { onclick: () => pick(k) }, el('img', { src: `shape-${k}.jpg`, alt: '' }), el('b', { textContent: SHAPES[k].name })); b.setAttribute('aria-pressed', d.shape === k); return b; })), widthField(), el('button', { className: 'plain', textContent: 'My shape is not here', onclick: () => { d.shape = 'other'; go('shape'); } }));
+      right.replaceChildren(...head('Which shape is it?'), el('div', { className: 'shapeAll' }, ...Object.keys(SHAPES).filter(k => !SHAPES[k].under).map(k => { const b = el('button', { onclick: () => pick(k) }, el('img', { src: `shape-${k}.jpg`, alt: '' }), el('b', { textContent: SHAPES[k].family || SHAPES[k].name })); b.setAttribute('aria-pressed', familyOf(d.shape) === k); return b; })), ...sizes(pick), widthField(), el('button', { className: 'plain', textContent: 'My shape is not here', onclick: () => { d.shape = 'other'; go('shape'); } }));
       next('Next', done.name() || (d.kind === 'new' && ask.clientOf(d.shape) === d.company && d.company) ? 'design' : 'name', !!d.shape, 'Choose a shape first.');
     },
     name() {
@@ -191,7 +194,8 @@ export function startProductWindow(ask) {
     if (d.d && update() && stays(d.shape)) { ask.fresh(base, d.d); touched = true; d.d = null; place = null; working = ''; keep(); return true; }      // a new picture on a bucket: stored once, then only its number changes
     working = ''; keep(); return !!d.d && !wrong;
   }
-  function fits(r, file) { d.shape = r.shape; d.d = { art: r.art, px: r.px, words: r.words || [], booth: r.booth || null, file: file.name, soft: r.tip || '', checks: r.checks, small: smallOf(r.sheet)}; d.seen = false; d.both = false; if (!d.name) d.name = nice(file.name); if (!d.company) d.company = ask.clientOf(d.shape) || ''; if (update()) d.life = {}; }
+  const capOf = r => { const s = SHAPES[r.shape], f = s?.capFrom; return f ? mainColour(r.sheet, f[0] / s.label.w, f[1] / s.label.w) : ''; };          // a cap in the colour of the design
+  function fits(r, file) { d.shape = r.shape; d.d = { art: r.art, px: r.px, words: r.words || [], booth: r.booth || null, file: file.name, soft: r.tip || '', checks: r.checks, small: smallOf(r.sheet), cap: capOf(r) }; d.seen = false; d.both = false; if (!d.name) d.name = nice(file.name); if (!d.company) d.company = ask.clientOf(d.shape) || ''; if (update()) d.life = {}; }
   let slot = null;
   // a picture stands under the keyline first, so it can be moved and zoomed. An SVG or PDF only when its size does not fit. null = it stands there now
   // a new picture for a bucket of the right size: it takes the place of the old one, at the same number. Bleed is cut off, nothing is stretched

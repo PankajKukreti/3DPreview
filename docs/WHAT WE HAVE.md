@@ -27,6 +27,9 @@
 | Keyline of one side, helper lines | keyline, oval, guide | `keyline.js` sideKeylineSvg, onSide, `guides` in the card | pouch |
 | Read the back in Flat view | turn film, upright | `viewer.js` turnFilm, `gallery.js` readBack | pouch |
 | PDF with the sides beside each other | upright, page 2 | `pdf.js` filmSides | pouch |
+| Cap in the colour of the design | cap, main colour | `parts/maincolour.js`, card: capFrom | bottle 880 |
+| Two labels with their own cut line | label, sticker, front, back | card: cuts, `keyline.js`, `pdf.js` | bottle 880 |
+| One shape in several sizes | family, size | `product.js` sizes, card: family, choice, under | ready, not used yet |
 | A new product | card, shape | `NEW PRODUCT.md`, `pouch.js` | pouch |
 
 **Three questions before any plan:** Is it in this table? Then copy it. Is it not? Then the four questions in `NEW PRODUCT.md`. Was something new made? Then add one line here.

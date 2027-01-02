@@ -1,4 +1,4 @@
-// VERSION v35
+// VERSION v36
 // onkeyline.js: opens the page where a picture is placed under the keyline of the open product, and gives back a file that fits.
 import { openPlacer, pressUse, leave, where } from './place.js';
 export { pressUse, leave, where };
@@ -50,18 +50,19 @@ export async function placeOnKeyline(product, file, view = {}) {
 
 // one side of a product with a card (front, back or bottom): it stands upright, whatever way it lies on the keyline
 export async function placeOnSide(product, file, view) {
-  const own = shapeOf(product), L = own.label, p = L.panels[view.part], { w, h, grey, guides, hole } = onSide(own, view.part, product.look?.cap), path = d => new Path2D(d), at = { x: 0, y: 0, w, h };
+  const own = shapeOf(product), L = own.label, p = L.panels[view.part], { w, h, grey, guides, hole, cut } = onSide(own, view.part, product.look?.cap), path = d => new Path2D(d), at = { x: 0, y: 0, w, h };
   if (hole) grey.push(`M${hole[0]} ${hole[1]}h${hole[2]}v${hole[3]}h${-hole[2]}Z`);
   const image = view.image ||= await pictureOf(file); if (view.gone) return null; view.ready?.();
-  const got = await openPlacer({ home: view.home, at: view.at, full: view.full, round: 0, whole: true, image, name: fullName(product) + ', ' + p[0], page: { w, h }, cut: [path(`M0 0h${w}v${h}h${-w}Z`)], folds: [...grey, ...guides.filter(g => g.oval || /^Bottom/.test(p[0])).map(g => g.d)].map(path), inside: [path(`M0 0h${w}v${h}h${-w}Z`)], bleed: at, trim: at, maxPixels: Math.round(Math.max(w, h) * own.area.w * own.scale / L.w) });
+  const got = await openPlacer({ home: view.home, at: view.at, full: view.full, round: 0, whole: true, image, name: fullName(product) + ', ' + p[0], page: { w, h }, cut: [path(cut)], folds: [...grey, ...guides.filter(g => g.oval || /^Bottom/.test(p[0])).map(g => g.d)].map(path), inside: [path(cut)], bleed: at, trim: at, maxPixels: Math.round(Math.max(w, h) * own.area.w * own.scale / L.w) });
   if (!got) return null; view.at = got.raw; return { file: got.same ? file : new File([got.blob], 'placed.webp', { type: 'image/webp' }), dpi: got.dpi, px: Math.round(got.dpi / 25.4 * L.w), zoom: got.zoom, x: got.x, y: got.y };
 }
 // puts that side into the one big picture of the product. The other sides stay as they are. sheet = the picture it has now, or nothing
 export function intoSheet(shape, part, image, sheet, wide0) {
   const L = shape.label, [, from, wide, , lean] = L.panels[part], W = wide0 || Math.round(shape.area.w * shape.scale), k = W / L.w, c = canvas(W, L.h * k), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; if (sheet) g.drawImage(sheet, 0, 0, c.width, c.height);
-  g.clearRect(from * k, 0, wide * k, c.height); lean > 0 ? g.setTransform(0, k, -k, 0, (from + wide) * k, 0) : g.setTransform(0, -k, k, 0, from * k, L.h * k); g.drawImage(image, 0, 0, L.h, wide); return c;
+  g.clearRect(from * k, 0, wide * k, c.height); if (lean === 0) { g.drawImage(image, from * k, 0, wide * k, L.h * k); return c; } lean > 0 ? g.setTransform(0, k, -k, 0, (from + wide) * k, 0) : g.setTransform(0, -k, k, 0, from * k, L.h * k); g.drawImage(image, 0, 0, L.h, wide); return c;
 }
 export function outOfSheet(shape, part, sheet, high) {            // the same side as a small upright picture
-  const L = shape.label, [, from, wide, , lean] = L.panels[part], k = high / wide, c = canvas(L.h * k, high), g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+  const L = shape.label, [, from, wide, , lean] = L.panels[part]; if (lean === 0) { const k = high / L.h, c = canvas(wide * k, high), g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = 'high'; g.drawImage(sheet, -from * k, 0, L.w * k, L.h * k); return c; }
+  const k = high / wide, c = canvas(L.h * k, high), g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
   lean > 0 ? g.setTransform(0, -k, k, 0, 0, (from + wide) * k) : g.setTransform(0, k, -k, 0, L.h * k, -from * k); g.drawImage(sheet, 0, 0, L.w, L.h); return c;
 }

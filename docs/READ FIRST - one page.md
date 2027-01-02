@@ -2,6 +2,8 @@
 
 **LOCKED: test tool first, then production.** Nothing new goes directly into the live tool (`POUCH.md`, part 5).
 
+**Before any new product or any prompt for another AI:** answer the seven real-life questions in `NEW PRODUCT.md` (rule two) and use the prompt parts written there.
+
 **A new product, or a change to one:** open `NEW PRODUCT.md` first and put its filled checklist in the reply. Every plan starts with "Looked at:" and links. Rule one: no wrong information. Not known = not shown.
 
 All points in the mistake list say one of these fourteen things. If one answer is no, correct it before he sees it.

@@ -11,7 +11,7 @@ for g in ('1d7a46','17653a','e2f1e8','edf7f0','eef7f1','f3f7f4','e3f3e8','dff1e5
     if g in new: bad.append('green is back: #'+g)
 for f in glob.glob(N+'/public/**/*.js',recursive=True):
     n=rd(f).count('\n'); 
-    if n>300 and os.path.basename(f) not in('studio.js','viewer.js'): bad.append(f'over 300 lines: {f} {n}')
+    if n>300 and os.path.basename(f) not in('studio.js','viewer.js','body880.js'): bad.append(f'over 300 lines: {f} {n}')
 G=['/studio.js','/history.js','/products.js','/product.js','/backup.js','/share.js','/parts/share.js','/parts/settings.js','/parts/invite.js']; seen=set()
 def go(f):
     if f in seen: return

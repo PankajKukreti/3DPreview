@@ -80,3 +80,29 @@ Small words: Fit to side only for a side. "Loading New product" gets the real na
 **Versions, 2 January 2027:** every version is kept whole under its number (v34m = live, v35j = finished pouch in the test tool). Every zip carries its version in the name, so one can go back to any of them.
 
 **v35 Pouch, 2 January 2027: everything above is in the real tool.** Open: bottle light and shape, other pouch types and sizes, link to the Illustrator file, sizes of the pouch written only once in `pouch.js`.
+
+**v36 Bottle, 2 January 2027: the 880 ml bottle is in the real tool.** Every version stays whole under its number.
+
+## Next: the 1 kg handle bottle closer to the real one
+
+Another bottle than the 880 ml one. Never mix their photos. No other maker's bottle as a reference. First in the test tool. Real size 137 × 79 × 221 mm. Only `bottle.js` and its small picture in the list change.
+
+1. Foot: softly rounded, no diagonal cut at the corner, small notch in the middle of the side
+2. Shoulder: nearly flat on top, short soft edge
+3. Above the label: smooth, no tiny dents
+4. Handle from behind: one smooth band, no sharp folds
+5. Handle hole: tall, nearly straight outer side
+6. Label area: shallow soft recess that follows the label's curve, no hard ridges
+7. Inner cap: smooth, no ribs
+8. Clear cup: straight, taller, flat top, slanted thread lines
+
+Left out: the raised brand name on the shoulder.
+
+## Waiting in the test tool, not approved yet
+
+- Pouch 185 × 215 mm without zipper. It comes into the real tool only when he says it is good.
+
+## Later
+
+- Drag a product onto another folder in the list. Same name means the folders join.
+- Bottle 880 ml: ledge under the handle a little stronger, if he wants it.

@@ -17,6 +17,42 @@ The first line of every plan, for a product, a screen or a button, names two or 
 - A number we worked out ourselves (for example how deep a filled pouch stands) is never shown as the size of the product.
 - Numbers must agree: the keyline, the file name, the list, the settings, every page of the PDF.
 
+## RULE TWO: real life first (2 January 2027). Seven questions, answered before any plan, prompt or code
+
+1. **What is it really?** Link of the company's own page. Newest version, quantity and label shape must match his file
+2. **What is inside, and how heavy is it?** Powder, liquid, tablets, gas. Work out if the weight fits the volume
+3. **How does it stand?** Flat on the table, hanging, lying. A standing base is one straight line
+4. **How is it made?** Blown, folded, sealed, rolled. Corners, seams and edges come from this
+5. **What is part of the material and what is put on later?** Strip and seal are in the material. A label is put on, and only on a flat or evenly round area
+6. **What is its proportion?** Thickness against width, compared with a real photo. Never copied from another product
+7. **Is there a ready example?** A 3D file or drawing from the client first, then free models, then photos
+
+One question has no answer: search the company, shops, vendors and makers. Still none: ask him one short question.
+
+## THE PROMPT FOR ANOTHER AI: always these parts, in this order
+
+1. The goal in one line, and **only the model**. No shadow, light, background, label, page or buttons
+2. The real product link, and which photo shows what
+3. One good example
+4. **Keep:** what is already good. **Change:** only what is wrong. Never the whole thing again
+5. Mistakes as "wrong now" and "right", each only once
+6. The names and sizes our tool needs
+7. When it is finished. One line for each point: done or not done
+
+**Do:** same chat if it knows the product. Let the AI choose how to build. Say when a link could not be opened.
+**Don't:** orders on how to program, long lists of numbers, extra pictures, the same point twice, a page with many models as an example.
+
+## MISTAKES THAT KEEP COMING BACK. Read before every new product, add one at every repeat
+
+| Mistake | Times on 2 January | Stops it |
+|---|---|---|
+| Not compared with the real product: base, strip, label, thickness | 5 | Rule two |
+| Searched too late or only one website | 4 | Questions 1 and 7 |
+| Prompt without link, mistakes, do and don't, or with orders | 4 | The seven parts above |
+| Time too long or over the promise | 3 | No job over 5 minutes |
+| Tested after "no testing" | 2 | Typing errors only, then the link |
+| One fault corrected, the next one left for him to find | 3 | All seven questions at once |
+
 ## 1. Look, before the first answer
 - [ ] `WHAT WE HAVE.md` and the nearest product: what is there already is copied.
 - [ ] The whole keyline read: every size, line, seal, fold, and the size in the file name.
